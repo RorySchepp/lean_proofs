@@ -51,6 +51,12 @@ lake build
   (`TwoLevel.key`).
 - `LeanProofs/FourWires.lean` — `TwoLevel.relations_four`: Theorem B with four wires (defines
   `TwoLevel.EquivK`), assuming only Legendre's three-square theorem.
+- `LeanProofs/ThreeSquares/` — Legendre's three-square theorem, ported from
+  arclabs561/geometry-of-numbers (Ankeny's proof: Dirichlet + Minkowski); see `PORT.md` there for
+  provenance, license and the changes made. `Legendre` restates it as `GaussRat.legendre`.
+- `LeanProofs/Unconditional.lean` — proves the frozen hypothesis `TwoLevel.LegendreThreeSquares`
+  and states Theorems A, B, the three- and four-wire theorems and KEY without it
+  (`TwoLevel.Unconditional`); none of them has a remaining hypothesis.
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
