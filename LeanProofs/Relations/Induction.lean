@@ -1,11 +1,12 @@
-import LeanProofs.Relations.Commute
+import LeanProofs.Relations.KeyPush
 
 /-!
 # The induction step for Theorem B
 
-For a `Setup` on `S`: every word `w` on `S` is `Equiv5` to `col (w · e t) ++ L` with `L` on
-`S.erase t` (`good`, by pushing one letter at a time with `pass`).  Comparing two words with
-the same product and applying the induction hypothesis to the tails gives `eqOn : EqOn S`.
+For a `Setup` on `S`: every word `w` on `S` is `EquivK k`-related to `col (w · e t) ++ L` with
+`L` on `S.erase t` (`good`, by pushing one letter at a time with `pass`).  Comparing two words
+with the same product and applying the induction hypothesis to the tails gives
+`eqOn : EqOn k S`.
 -/
 
 namespace GaussRat
@@ -20,7 +21,7 @@ variable (D : Setup n)
 
 theorem flex {u : Fin n → GaussRat} (hu : D.UnitOn u) {N₁ : List (Mat n)} (hN : OnW D.Lo N₁)
     (hNV : N₁.prod *ᵥ D.V (u D.t) = u) :
-    ∃ L, OnW D.Lo L ∧ Equiv5 (N₁ ++ D.C (u D.t)) (D.col u ++ L) := by
+    ∃ L, OnW D.Lo L ∧ EquivK D.k (N₁ ++ D.C (u D.t)) (D.col u ++ L) := by
   have hNs := D.N_spec hu
   have hhU : (D.N u).prod ∈ unitaryGroup (Fin n) GaussRat := hNs.1.prod_mem
   obtain ⟨Mt, hMt, hMtp⟩ := exists_word_on D.hL
@@ -29,7 +30,7 @@ theorem flex {u : Fin n → GaussRat} (hu : D.UnitOn u) {N₁ : List (Mat n)} (h
   have hfix : Mt.prod *ᵥ D.V (u D.t) = D.V (u D.t) := by
     rw [hMtp, ← mulVec_mulVec, hNV]; exact ct_mulVec_of_mulVec hhU (D.N_mulVec hu)
   obtain ⟨M', hM', hE⟩ := D.commute_C hu.norm_le hMt hfix
-  have e1 : Equiv5 N₁ (D.N u ++ Mt) := D.IH _ _ hN (hNs.1.append hMt) (by
+  have e1 : EquivK D.k N₁ (D.N u ++ Mt) := D.IH _ _ hN (hNs.1.append hMt) (by
     rw [List.prod_append, hMtp, ← mul_assoc, unitary_mul_ct hhU, one_mul])
   refine ⟨M', hM', ?_⟩
   have s1 := e1.append_right (D.C (u D.t))
@@ -39,11 +40,12 @@ theorem flex {u : Fin n → GaussRat} (hu : D.UnitOn u) {N₁ : List (Mat n)} (h
 
 theorem flex' {u : Fin n → GaussRat} (hu : D.UnitOn u) {N₁ : List (Mat n)} (hN : OnW D.Lo N₁)
     (hNV : N₁.prod *ᵥ D.V (u D.t) = u) :
-    ∃ L, OnW D.Lo L ∧ Equiv5 (D.col u) (N₁ ++ D.C (u D.t) ++ L) := by
+    ∃ L, OnW D.Lo L ∧ EquivK D.k (D.col u) (N₁ ++ D.C (u D.t) ++ L) := by
   obtain ⟨L, hL, hE⟩ := D.flex hu hN hNV
   refine ⟨inv L, hL.inv, ?_⟩
-  have h1 : Equiv5 (D.col u) (D.col u ++ L ++ inv L) := by
-    have := (Equiv5.mul_inv (w := L) fun G hG => (hL G hG).1).append_left (D.col u)
+  have h1 : EquivK D.k (D.col u) (D.col u ++ L ++ inv L) := by
+    have := (EquivK.mul_inv (k := D.k) (by have := D.hk; omega) (w := L) fun G hG => (hL G hG).1).append_left
+      (D.col u)
     simp only [List.append_nil, List.append_assoc] at this ⊢
     exact this.symm
   exact h1.trans (hE.symm.append_right (inv L))
@@ -77,9 +79,9 @@ theorem classify {s : Mat n} (hs : OnW D.S [s]) :
     intro k hk
     exact D.mem_Lo.mpr ⟨fun h => ht (h ▸ hk), hXS hk⟩
 
-theorem local_fix {Z : Finset (Fin n)} (hZ : Z.card ≤ 5) {A B : List (Mat n)} (hA : OnW Z A)
+theorem local_fix {Z : Finset (Fin n)} (hZ : Z.card ≤ D.k) {A B : List (Mat n)} (hA : OnW Z A)
     (hB : OnW Z B) (h : A.prod *ᵥ e D.t = B.prod *ᵥ e D.t) :
-    ∃ L, OnW (Z.erase D.t) L ∧ Equiv5 B (A ++ L) := by
+    ∃ L, OnW (Z.erase D.t) L ∧ EquivK D.k B (A ++ L) := by
   have hAU := hA.prod_mem
   have hYU : A.prodᴴ * B.prod ∈ unitaryGroup (Fin n) GaussRat :=
     Submonoid.mul_mem _ (unitary_ct_mem hAU) hB.prod_mem
@@ -87,7 +89,7 @@ theorem local_fix {Z : Finset (Fin n)} (hZ : Z.card ≤ 5) {A B : List (Mat n)} 
     rw [← mulVec_mulVec, ← h]; exact ct_mulVec_of_mulVec hAU rfl
   obtain ⟨L, hL, hLp⟩ := exists_word_on D.hL hYU
     ((hA.prod_supportedOn.conjTranspose.mul hB.prod_supportedOn).erase_of_fixes hYU hYe)
-  refine ⟨L, hL, Equiv5.of_few hZ hB (hA.append (hL.mono (Finset.erase_subset _ _))) ?_⟩
+  refine ⟨L, hL, EquivK.of_few hZ hB (hA.append (hL.mono (Finset.erase_subset _ _))) ?_⟩
   rw [List.prod_append, hLp, ← mul_assoc, unitary_mul_ct hAU, one_mul]
 
 theorem exists_N {Z : Finset (Fin n)} (htqr : ({D.t, D.q, D.r} : Finset (Fin n)) ⊆ Z)
@@ -171,7 +173,7 @@ theorem exists_flat {u : Fin n → GaussRat} (hu : D.UnitOn u) {p a b : Fin n} (
   exact ⟨u₀, hu₀unit, hn, hu₀t, hsu₀, hagree⟩
 
 theorem pass {s : Mat n} (hs : OnW D.S [s]) {u : Fin n → GaussRat} (hu : D.UnitOn u) :
-    ∃ L, OnW D.Lo L ∧ Equiv5 (s :: D.col u) (D.col (s *ᵥ u) ++ L) := by
+    ∃ L, OnW D.Lo L ∧ EquivK D.k (s :: D.col u) (D.col (s *ᵥ u) ++ L) := by
   have hs' := onW_singleton.mp hs
   have hsU := hs'.1.1
   have hsuU : D.UnitOn (s *ᵥ u) := D.unitOn_mulVec hu hsU hs'.2
@@ -210,7 +212,8 @@ theorem pass {s : Mat n} (hs : OnW D.S [s]) {u : Fin n → GaussRat} (hu : D.Uni
     intro k hk
     simp only [Finset.mem_insert, Finset.mem_singleton] at hk
     rcases hk with rfl | rfl <;> simp [hZ]
-  have hZc : Z.card ≤ 5 := by
+  have hZc : Z.card ≤ D.k := by
+    refine le_trans ?_ D.hk
     simp only [hZ]
     refine (Finset.card_insert_le _ _).trans ?_
     refine Nat.succ_le_succ ((Finset.card_insert_le _ _).trans ?_)
@@ -260,7 +263,7 @@ theorem pass {s : Mat n} (hs : OnW D.S [s]) {u : Fin n → GaussRat} (hu : D.Uni
   rw [hsu_t] at hEb
   refine ⟨Lb ++ L₂ ++ La, (hLb.append (hL₂.mono hZt)).append hLa, ?_⟩
   have t1 := hEa.cons s
-  have t2 := (Equiv5.swap (onW_singleton.mpr ⟨hs'.1, hsp⟩) hL₁ hdisj).append_right
+  have t2 := (EquivK.swap D.hk (onW_singleton.mpr ⟨hs'.1, hsp⟩) hL₁ hdisj).append_right
     (N₀ ++ D.C (u D.t) ++ La)
   have t3 := eZ.congr L₁ La
   have t4 := hEb.append_right (L₂ ++ La)
@@ -268,7 +271,7 @@ theorem pass {s : Mat n} (hs : OnW D.S [s]) {u : Fin n → GaussRat} (hu : D.Uni
   exact t1.trans (t2.trans (t3.trans t4))
 
 theorem good {w : List (Mat n)} (hw : OnW D.S w) :
-    ∃ L, OnW D.Lo L ∧ Equiv5 w (D.col (w.prod *ᵥ e D.t) ++ L) := by
+    ∃ L, OnW D.Lo L ∧ EquivK D.k w (D.col (w.prod *ᵥ e D.t) ++ L) := by
   induction w with
   | nil =>
     refine ⟨[], OnW.nil, ?_⟩
@@ -291,7 +294,7 @@ theorem good {w : List (Mat n)} (hw : OnW D.S w) :
     simp only [List.cons_append, List.append_assoc] at s1 s2 ⊢
     exact s1.trans s2
 
-theorem eqOn : EqOn D.S := by
+theorem eqOn : EqOn D.k D.S := by
   intro w w' hw hw' hp
   obtain ⟨L, hL, hE⟩ := D.good hw
   obtain ⟨L', hL', hE'⟩ := D.good hw'

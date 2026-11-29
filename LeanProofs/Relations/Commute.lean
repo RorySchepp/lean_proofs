@@ -3,12 +3,11 @@ import LeanProofs.Relations.Setup
 /-!
 # Moving words past the column word `C c`
 
-`commute_C`: a word `M` on `S.erase t` that fixes `V c` can be pushed through `C c` up to
-`Equiv5`, i.e. `M ++ C c ≡ C c ++ M'` with `M'` again on `S.erase t`.  When `|c| = 1`
-the word `C c` lives on wire `t` alone and commutes directly.  Otherwise `straighten`
-writes the product of `M` as `g₁⁻¹ g₂⁻¹ m'` with `g₁`, `m'` supported away from `t, q, r`
-(so they commute with `C c`) and `g₂` on at most four wires including `q, r`, which is
-pushed through `C c` by a five-wire rewrite (`commute_C_small`).
+Toward `commute_C` (in `KeyPush`): a word `M` on `S.erase t` that fixes `V c` can be pushed
+through `C c` up to `EquivK k`.  `straighten` writes the product of `M` as `g₁⁻¹ g₂⁻¹ m'` with
+`g₁`, `m'` supported away from `t, q, r` (so they commute with `C c`) and `g₂` on the four
+wires `q, r, r₁, r₂`.  `commute_C_small` pushes a word on a set `W ∋ q, r` of wires fixing
+`V c` through `C c` by one rewrite on `W ∪ {t}`.
 -/
 
 namespace GaussRat
@@ -138,7 +137,8 @@ theorem straighten {c : GaussRat} (hc : c.norm < 1) {m : Mat n}
       g₁ ∈ unitaryGroup (Fin n) GaussRat ∧ SupportedOn g₁ D.Lo2 ∧
       g₂ ∈ unitaryGroup (Fin n) GaussRat ∧ SupportedOn g₂ W₂ ∧
       W₂.card ≤ 4 ∧ D.q ∈ W₂ ∧ D.r ∈ W₂ ∧ W₂ ⊆ D.Lo ∧
-      g₂ *ᵥ D.V c = D.V c ∧ SupportedOn (g₂ * g₁ * m) D.Lo2 := by
+      g₂ *ᵥ D.V c = D.V c ∧ SupportedOn (g₂ * g₁ * m) D.Lo2 ∧
+      ∃ r₁ r₂, r₁ ∈ D.Lo2 ∧ r₂ ∈ D.Lo2 ∧ r₁ ≠ r₂ ∧ W₂ = {D.q, D.r, r₁, r₂} := by
   obtain ⟨κ, y, hmzd, hsy⟩ := decomp hc hmU hmS hfix
   obtain ⟨r₁, hr₁, r₂, hr₂, h12⟩ := Finset.one_lt_card.mp D.one_lt_card_Lo2
   obtain ⟨P, hP⟩ : ∃ P, P = pack r₁ r₂ (nrmSq y) := ⟨_, rfl⟩
@@ -209,7 +209,7 @@ theorem straighten {c : GaussRat} (hc : c.norm < 1) {m : Mat n}
     Submonoid.mul_mem _ (Submonoid.mul_mem _ hg2U hg1U) hmU
   have hplane := fixes_qr hc hm'w hm'z
   refine ⟨g₁, g₂, W₂, hg1U, hg1S, hg2U, hg2S, hW₂card, by simp [hW₂], by simp [hW₂], hW₂Lo, hg2V,
-    ?_⟩
+    ?_, r₁, r₂, hr₁, hr₂, h12, rfl⟩
   refine (((hg2S.mono hW₂Lo).mul (hg1S.mono D.Lo2_sub)).mul hmS).sdiff_of_fixes hm'U
     fun k hk => ?_
   simp only [Finset.mem_insert, Finset.mem_singleton] at hk
@@ -218,9 +218,9 @@ theorem straighten {c : GaussRat} (hc : c.norm < 1) {m : Mat n}
   · exact hplane.2
 
 theorem commute_C_small {c : GaussRat} (hc : c.norm ≤ 1) {W₂ : Finset (Fin n)}
-    (hW : W₂.card ≤ 4) (hq : D.q ∈ W₂) (hr : D.r ∈ W₂) (hWLo : W₂ ⊆ D.Lo)
+    (hW : W₂.card + 1 ≤ D.k) (hq : D.q ∈ W₂) (hr : D.r ∈ W₂) (hWLo : W₂ ⊆ D.Lo)
     {G : List (Mat n)} (hG : OnW W₂ G) (hfix : G.prod *ᵥ D.V c = D.V c) :
-    ∃ G', OnW W₂ G' ∧ Equiv5 (G ++ D.C c) (D.C c ++ G') := by
+    ∃ G', OnW W₂ G' ∧ EquivK D.k (G ++ D.C c) (D.C c ++ G') := by
   have htW : D.t ∉ W₂ := fun h => D.t_not_Lo (hWLo h)
   have hCon := D.C_on hc
   set Cc := (D.C c).prod with hCc
@@ -246,45 +246,11 @@ theorem commute_C_small {c : GaussRat} (hc : c.norm ≤ 1) {W₂ : Finset (Fin n
     have := hXS.erase_of_fixes hXU hXe
     rwa [Finset.erase_insert htW] at this
   obtain ⟨G', hG', hG'p⟩ := exists_word_on D.hL hXU hXW
-  refine ⟨G', hG', Equiv5.of_few (W := insert D.t W₂) ((Finset.card_insert_le _ _).trans (by omega))
+  refine ⟨G', hG', EquivK.of_few (W := insert D.t W₂) ((Finset.card_insert_le _ _).trans hW)
     ((hG.mono hWW).append (hCon.mono htqrW)) ((hCon.mono htqrW).append (hG'.mono hWW)) ?_⟩
   rw [List.prod_append, List.prod_append, hG'p, ← hCc, hX]
   rw [show Cc * (Ccᴴ * G.prod * Cc) = (Cc * Ccᴴ) * G.prod * Cc by simp only [mul_assoc],
     unitary_mul_ct hCU, one_mul]
-
-theorem commute_C {c : GaussRat} (hc : c.norm ≤ 1) {M : List (Mat n)} (hM : OnW D.Lo M)
-    (hfix : M.prod *ᵥ D.V c = D.V c) :
-    ∃ M', OnW D.Lo M' ∧ Equiv5 (M ++ D.C c) (D.C c ++ M') := by
-  by_cases hc1 : c.norm = 1
-  · exact ⟨M, hM, Equiv5.swap hM (D.C_on_t hc1) D.disj_Lo_t⟩
-  have hmU := hM.prod_mem
-  obtain ⟨g₁, g₂, W₂, hg1U, hg1S, hg2U, hg2S, hW, hq, hr, hWLo, hg2V, hm'S⟩ :=
-    straighten (lt_of_le_of_ne hc hc1) hmU hM.prod_supportedOn hfix
-  have hm'U : g₂ * g₁ * M.prod ∈ unitaryGroup (Fin n) GaussRat :=
-    Submonoid.mul_mem _ (Submonoid.mul_mem _ hg2U hg1U) hmU
-  obtain ⟨G₁, hG₁, hG₁p⟩ := exists_word_on D.hL (unitary_ct_mem hg1U) hg1S.conjTranspose
-  obtain ⟨G₂, hG₂, hG₂p⟩ := exists_word_on D.hL (unitary_ct_mem hg2U) hg2S.conjTranspose
-  obtain ⟨M'', hM'', hM''p⟩ := exists_word_on D.hL hm'U hm'S
-  have hCon := D.C_on hc
-  obtain ⟨G₂', hG₂', e3⟩ := commute_C_small hc hW hq hr hWLo hG₂
-    (by rw [hG₂p]; exact ct_mulVec_of_mulVec hg2U hg2V)
-  have e1 : Equiv5 M (G₁ ++ G₂ ++ M'') := by
-    refine D.IH _ _ hM (((hG₁.mono D.Lo2_sub).append (hG₂.mono hWLo)).append
-      (hM''.mono D.Lo2_sub)) ?_
-    rw [List.prod_append, List.prod_append, hG₁p, hG₂p, hM''p,
-      show g₁ᴴ * g₂ᴴ * (g₂ * g₁ * M.prod) = g₁ᴴ * ((g₂ᴴ * g₂) * g₁) * M.prod by
-        simp only [mul_assoc],
-      unitary_ct_mul hg2U, one_mul, unitary_ct_mul hg1U, one_mul]
-  have e2 : Equiv5 (M'' ++ D.C c) (D.C c ++ M'') := Equiv5.swap hM'' hCon D.disj_Lo2_tqr
-  have e4 : Equiv5 (G₁ ++ D.C c) (D.C c ++ G₁) := Equiv5.swap hG₁ hCon D.disj_Lo2_tqr
-  refine ⟨G₁ ++ G₂' ++ M'', ((hG₁.mono D.Lo2_sub).append (hG₂'.mono hWLo)).append
-    (hM''.mono D.Lo2_sub), ?_⟩
-  have s1 := e1.append_right (D.C c)
-  have s2 := e2.append_left (G₁ ++ G₂)
-  have s3 := e3.congr G₁ M''
-  have s4 := e4.append_right (G₂' ++ M'')
-  simp only [List.append_assoc] at s1 s2 s3 s4 ⊢
-  exact s1.trans (s2.trans (s3.trans s4))
 
 end Setup
 

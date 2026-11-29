@@ -1,12 +1,12 @@
 import LeanProofs.Generation.NormalForm
 
 /-!
-# Words on a set of wires and the relation `Equiv5`
+# Words on a set of wires and the relations `EquivK k`
 
 * `OnW S w`: every letter of `w` is a two-level unitary supported on `S`.
-* `FewStep x y`: `x` and `y` lie on a common set of at most five wires and have the same
-  product; `Equiv5` is the congruence it generates.
-* Letters on disjoint wires commute up to `Equiv5` (`Equiv5.swap`).
+* `FewStepK k x y`: `x` and `y` lie on a common set of at most `k` wires and have the same
+  product; `EquivK k` is the congruence it generates, and `Equiv5 = EquivK 5`.
+* Letters on disjoint wires commute up to `EquivK k` for `k ≥ 4` (`EquivK.swap`).
 -/
 
 namespace GaussRat
@@ -18,12 +18,16 @@ variable {n : ℕ}
 def OnW (S : Finset (Fin n)) (w : List (Mat n)) : Prop :=
   ∀ G ∈ w, TwoLevelUnitary G ∧ SupportedOn G S
 
-def FewStep (x y : List (Mat n)) : Prop :=
-  ∃ W : Finset (Fin n), W.card ≤ 5 ∧ OnW W x ∧ OnW W y ∧ x.prod = y.prod
+def FewStepK (k : ℕ) (x y : List (Mat n)) : Prop :=
+  ∃ W : Finset (Fin n), W.card ≤ k ∧ OnW W x ∧ OnW W y ∧ x.prod = y.prod
 
-abbrev Equiv5 : List (Mat n) → List (Mat n) → Prop := WordEquiv FewStep
+abbrev EquivK (k : ℕ) : List (Mat n) → List (Mat n) → Prop := WordEquiv (FewStepK k)
 
-variable {S T A B : Finset (Fin n)} {w w' : List (Mat n)}
+abbrev FewStep : List (Mat n) → List (Mat n) → Prop := FewStepK 5
+
+abbrev Equiv5 : List (Mat n) → List (Mat n) → Prop := EquivK 5
+
+variable {k : ℕ} {S T A B : Finset (Fin n)} {w w' : List (Mat n)}
 
 theorem OnW.mono (h : OnW S w) (hST : S ⊆ T) : OnW T w :=
   fun G hG => ⟨(h G hG).1, (h G hG).2.mono hST⟩
@@ -53,14 +57,14 @@ theorem OnW.prod_mem (h : OnW S w) : w.prod ∈ unitaryGroup (Fin n) GaussRat :=
 theorem OnW.prod_supportedOn (h : OnW S w) : SupportedOn w.prod S :=
   supportedOn_list_prod w fun G hG => (h G hG).2
 
-theorem FewStep.prod_eq {x y : List (Mat n)} (h : FewStep x y) : x.prod = y.prod := by
+theorem FewStepK.prod_eq {x y : List (Mat n)} (h : FewStepK k x y) : x.prod = y.prod := by
   obtain ⟨_, _, _, _, h⟩ := h; exact h
 
-theorem Equiv5.prod_eq (h : Equiv5 w w') : w.prod = w'.prod :=
-  WordEquiv.prod_eq (fun _ _ h => FewStep.prod_eq h) h
+theorem EquivK.prod_eq (h : EquivK k w w') : w.prod = w'.prod :=
+  WordEquiv.prod_eq (fun _ _ h => FewStepK.prod_eq h) h
 
-theorem Equiv5.of_few {W : Finset (Fin n)} (hW : W.card ≤ 5) {l l' : List (Mat n)} (hl : OnW W l) (hl' : OnW W l')
-    (h : l.prod = l'.prod) : Equiv5 l l' :=
+theorem EquivK.of_few {W : Finset (Fin n)} (hW : W.card ≤ k) {l l' : List (Mat n)} (hl : OnW W l)
+    (hl' : OnW W l') (h : l.prod = l'.prod) : EquivK k l l' :=
   .rel ⟨W, hW, hl, hl', h⟩
 
 theorem OnW.inv (h : OnW S w) : OnW S (inv w) := by
@@ -68,19 +72,22 @@ theorem OnW.inv (h : OnW S w) : OnW S (inv w) := by
   obtain ⟨H, hH, rfl⟩ := List.mem_map.mp (List.mem_reverse.mp hG)
   exact ⟨(h H hH).1.conjTranspose, (h H hH).2.conjTranspose⟩
 
-theorem fewStep_cancel {G : Mat n} (hG : TwoLevelUnitary G) : FewStep [Gᴴ, G] [] := by
+theorem fewStep_cancel (hk : 2 ≤ k) {G : Mat n} (hG : TwoLevelUnitary G) :
+    FewStepK k [Gᴴ, G] [] := by
   obtain ⟨S₀, hc, hS₀⟩ := hG.2
   refine ⟨S₀, by omega, ?_, OnW.nil, ?_⟩
   · rw [onW_cons, onW_singleton]
     exact ⟨⟨hG.conjTranspose, hS₀.conjTranspose⟩, hG, hS₀⟩
   · simp [unitary_ct_mul hG.1]
 
-theorem Equiv5.inv_mul (hw : ∀ G ∈ w, TwoLevelUnitary G) : Equiv5 (inv w ++ w) [] :=
-  WordEquiv.inv_mul fun G hG => .rel (fewStep_cancel (hw G hG))
+theorem EquivK.inv_mul (hk : 2 ≤ k) (hw : ∀ G ∈ w, TwoLevelUnitary G) :
+    EquivK k (inv w ++ w) [] :=
+  WordEquiv.inv_mul fun G hG => .rel (fewStep_cancel hk (hw G hG))
 
-theorem Equiv5.mul_inv (hw : ∀ G ∈ w, TwoLevelUnitary G) : Equiv5 (w ++ inv w) [] :=
+theorem EquivK.mul_inv (hk : 2 ≤ k) (hw : ∀ G ∈ w, TwoLevelUnitary G) :
+    EquivK k (w ++ inv w) [] :=
   WordEquiv.mul_inv fun G hG => by
-    simpa using WordEquiv.rel (fewStep_cancel (hw G hG).conjTranspose)
+    simpa using WordEquiv.rel (fewStep_cancel hk (hw G hG).conjTranspose)
 
 theorem SupportedOn.inter {G : Mat n} (h₁ : SupportedOn G A) (h₂ : SupportedOn G B) :
     SupportedOn G (A ∩ B) := by
@@ -107,39 +114,39 @@ theorem SupportedOn.commute {G H : Mat n} (hG : SupportedOn G A) (hH : Supported
   rw [← sub_eq_zero, show G * H - H * G = (G - 1) * (H - 1) - (H - 1) * (G - 1) by noncomm_ring,
     sub_one_mul_sub_one hG hH hAB, sub_one_mul_sub_one hH hG hAB.symm, sub_zero]
 
-theorem Equiv5.swap_one {G H : Mat n} (hG : OnW A [G]) (hH : OnW B [H]) (hAB : Disjoint A B) :
-    Equiv5 [G, H] [H, G] := by
+theorem EquivK.swap_one (hk : 4 ≤ k) {G H : Mat n} (hG : OnW A [G]) (hH : OnW B [H])
+    (hAB : Disjoint A B) : EquivK k [G, H] [H, G] := by
   rw [onW_singleton] at hG hH
   obtain ⟨S₀, hc₀, h₀⟩ := hG.1.2
   obtain ⟨S₁, hc₁, h₁⟩ := hH.1.2
   have hG' := h₀.inter hG.2
   have hH' := h₁.inter hH.2
-  have hW : (S₀ ∩ A ∪ S₁ ∩ B).card ≤ 5 := by
+  have hW : (S₀ ∩ A ∪ S₁ ∩ B).card ≤ k := by
     have := Finset.card_union_le (S₀ ∩ A) (S₁ ∩ B)
     have := Finset.card_le_card (Finset.inter_subset_left (s₁ := S₀) (s₂ := A))
     have := Finset.card_le_card (Finset.inter_subset_left (s₁ := S₁) (s₂ := B))
     omega
   have hGW := hG'.mono (Finset.subset_union_left (s₂ := S₁ ∩ B))
   have hHW := hH'.mono (Finset.subset_union_right (s₁ := S₀ ∩ A))
-  refine Equiv5.of_few hW ?_ ?_ ?_
+  refine EquivK.of_few hW ?_ ?_ ?_
   · rw [onW_cons, onW_singleton]; exact ⟨⟨hG.1, hGW⟩, hH.1, hHW⟩
   · rw [onW_cons, onW_singleton]; exact ⟨⟨hH.1, hHW⟩, hG.1, hGW⟩
   · simp [(hG'.commute hH' (Finset.disjoint_of_subset_left Finset.inter_subset_right
       (Finset.disjoint_of_subset_right Finset.inter_subset_right hAB)))]
 
-theorem Equiv5.swap {x y : List (Mat n)} (hx : OnW A x) (hy : OnW B y) (hAB : Disjoint A B) :
-    Equiv5 (x ++ y) (y ++ x) := by
-  have one : ∀ G, OnW A [G] → ∀ y : List (Mat n), OnW B y → Equiv5 (G :: y) (y ++ [G]) := by
+theorem EquivK.swap (hk : 4 ≤ k) {x y : List (Mat n)} (hx : OnW A x) (hy : OnW B y)
+    (hAB : Disjoint A B) : EquivK k (x ++ y) (y ++ x) := by
+  have one : ∀ G, OnW A [G] → ∀ y : List (Mat n), OnW B y → EquivK k (G :: y) (y ++ [G]) := by
     intro G hG y hy
     induction y with
     | nil => exact .refl
     | cons H y ih =>
       rw [onW_cons] at hy
-      have h1 : Equiv5 (G :: H :: y) (H :: G :: y) := by
-        simpa using (Equiv5.swap_one hG (onW_singleton.mpr hy.1) hAB).append_right y
+      have h1 : EquivK k (G :: H :: y) (H :: G :: y) := by
+        simpa using (EquivK.swap_one hk hG (onW_singleton.mpr hy.1) hAB).append_right y
       exact h1.trans ((ih hy.2).cons H)
   induction x with
-  | nil => simpa using (WordEquiv.refl : Equiv5 y y)
+  | nil => simpa using (WordEquiv.refl : EquivK k y y)
   | cons G x ih =>
     rw [onW_cons] at hx
     have h1 := (ih hx.2).cons G
