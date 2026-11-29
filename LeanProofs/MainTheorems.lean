@@ -1,13 +1,13 @@
 import Mathlib
 import LeanProofs.Bridge
 import LeanProofs.ThreeWire.Circuits
+import LeanProofs.QuasiReflectionBridge
 
 /-!
 # Two-level unitaries generate `U_n(ℚ(i))` — main statements
 
-**This file is frozen.**  Do not change anything in it except replacing the
-`sorry` in `relations_three_wires` with a proof.  Supporting lemmas go in
-other files, which this file may import.
+**This file is frozen.**  Do not change anything in it unless the user asks.
+Supporting lemmas go in other files, which this file imports.
 
 This file contains everything needed to *state* the two main theorems of
 "Two-level unitaries generate U_n(Q(i)): a diagrammatic account":
@@ -24,6 +24,13 @@ among 3-wire gates over ℚ(i) have length at most 12" (see that paper's Remarks
 
 * `TwoLevel.relations_three_wires`: on three wires, any two words with the same
   matrix are related by relations of length at most 15 (`EquivLen 15`).
+
+Finally, it states that the quasi-reflections over `ℚ(i)` on any number of wires
+present `U_n(ℚ(i))` with relations of length at most 2 (no Legendre hypothesis):
+
+* `TwoLevel.quasiRefl_generation`: every unitary is a word in quasi-reflections;
+* `TwoLevel.quasiRefl_relations`: any two such words with the same matrix are
+  related by the rules of `QEquiv` (merge, cancel, exchange).
 
 Conventions.
 * `ℚ(i)` is modelled inside `ℂ`: a complex number is *Gaussian rational* when its
@@ -225,5 +232,70 @@ theorem relations_three_wires (hL : LegendreThreeSquares) (w w' : Word 3)
         exact Or.inl ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, rfl⟩
       | phase j c hc hc1 => exact Or.inr ⟨j, c, hc, hc1, rfl⟩)
     w w' h
+
+/-! ## Quasi-reflections on any number of wires -/
+
+/-- A quasi-reflection on `n` wires: `Q_v(μ) = I + (μ - 1) v v* / (v* v)` along a nonzero
+Gaussian-rational vector `v`, with eigenvalue `μ ≠ 1`, `|μ| = 1`, Gaussian rational. -/
+structure QGate (n : ℕ) where
+  v : Fin n → ℂ
+  hv : v ≠ 0
+  hvG : ∀ i, IsGaussianRat (v i)
+  μ : ℂ
+  hμ : IsGaussianRat μ
+  hμ1 : ‖μ‖ = 1
+  hμne : μ ≠ 1
+
+/-- The matrix of a quasi-reflection. -/
+noncomputable def QGate.mat {n : ℕ} (g : QGate n) : Matrix (Fin n) (Fin n) ℂ :=
+  Gate.quasiReflection g.v g.μ
+
+/-- Words in quasi-reflections, read left to right. -/
+abbrev QWord (n : ℕ) := List (QGate n)
+
+/-- The matrix of a word: `[g₁, …, gₖ] ↦ gₖ ⋯ g₁`. -/
+noncomputable def QWord.mat {n : ℕ} : QWord n → Matrix (Fin n) (Fin n) ℂ
+  | [] => 1
+  | g :: w => QWord.mat w * g.mat
+
+/-- The relations among quasi-reflections, all between words of length at most 2,
+closed under concatenation:
+
+* `mul`: two quasi-reflections along the same line merge,
+  `Q_v(λ), Q_{cv}(μ) ~ Q_{c'v}(λμ)`;
+* `inv`: `Q_v(λ), Q_{cv}(λ̄) ~ []`;
+* `exchange`: two pairs with the same product are interchangeable when the first pair's
+  directions are linearly independent. -/
+inductive QEquiv {n : ℕ} : QWord n → QWord n → Prop
+  | mul (g h k : QGate n) (hgh : ∃ c : ℂ, h.v = c • g.v) (hk : ∃ c : ℂ, k.v = c • g.v)
+      (hμ : k.μ = g.μ * h.μ) : QEquiv [g, h] [k]
+  | inv (g h : QGate n) (hgh : ∃ c : ℂ, h.v = c • g.v) (hμ : h.μ = star g.μ) : QEquiv [g, h] []
+  | exchange (g h g' h' : QGate n) (hind : LinearIndependent ℂ ![g.v, h.v])
+      (hmat : QWord.mat [g, h] = QWord.mat [g', h']) : QEquiv [g, h] [g', h']
+  | refl (w : QWord n) : QEquiv w w
+  | symm {w w' : QWord n} : QEquiv w w' → QEquiv w' w
+  | trans {w w' w'' : QWord n} : QEquiv w w' → QEquiv w' w'' → QEquiv w w''
+  | append_left (p : QWord n) {w w' : QWord n} : QEquiv w w' → QEquiv (p ++ w) (p ++ w')
+  | append_right (q : QWord n) {w w' : QWord n} : QEquiv w w' → QEquiv (w ++ q) (w' ++ q)
+
+/-- **Generation by quasi-reflections.**  Every `M ∈ U_n(ℚ(i))` is a word in
+quasi-reflections. -/
+theorem quasiRefl_generation {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ)
+    (hM : IsGaussianUnitary M) : ∃ w : QWord n, QWord.mat w = M := by
+  exact Bridge.QSys.generation
+    (⟨QGate.v, QGate.μ, QGate.hv, QGate.hvG, QGate.hμ, QGate.hμ1, QGate.hμne, QGate.mk,
+      by intros; rfl, by intros; rfl⟩ : Bridge.QSys n (QGate n))
+    QWord.mat rfl (fun _ _ => rfl) M hM.1 hM.2
+
+/-- **Presentation by quasi-reflections.**  Two words in quasi-reflections with the same
+matrix are related by the length-2 relations `mul`, `inv`, `exchange`. -/
+theorem quasiRefl_relations {n : ℕ} (w w' : QWord n) (h : QWord.mat w = QWord.mat w') :
+    QEquiv w w' := by
+  exact Bridge.QSys.relations
+    (⟨QGate.v, QGate.μ, QGate.hv, QGate.hvG, QGate.hμ, QGate.hμ1, QGate.hμne, QGate.mk,
+      by intros; rfl, by intros; rfl⟩ : Bridge.QSys n (QGate n))
+    QWord.mat rfl (fun _ _ => rfl) QEquiv QEquiv.mul QEquiv.inv QEquiv.exchange QEquiv.refl
+    (fun h => QEquiv.symm h) (fun h h' => QEquiv.trans h h')
+    (fun p _ _ h => QEquiv.append_left p h) (fun q _ _ h => QEquiv.append_right q h) w w' h
 
 end TwoLevel

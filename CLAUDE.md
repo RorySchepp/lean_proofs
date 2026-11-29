@@ -4,9 +4,9 @@ Lean 4 + Mathlib formalisation of "Two-level unitaries generate U_n(Q(i))".
 
 ## Rules
 
-- `LeanProofs/MainTheorems.lean` is **frozen**. All three of its theorems
-  (`TwoLevel.generation`, `TwoLevel.relations`, `TwoLevel.relations_three_wires`) are
-  proved; do not change anything in it (definitions, statements, docstrings, notation,
+- `LeanProofs/MainTheorems.lean` is **frozen**. All of its theorems
+  (`TwoLevel.generation`, `TwoLevel.relations`, `TwoLevel.relations_three_wires`,
+  `TwoLevel.quasiRefl_generation`, `TwoLevel.quasiRefl_relations`) are proved; do not change anything in it (definitions, statements, docstrings, notation,
   imports or proofs) unless the user asks.
 - Put all supporting definitions and lemmas in other files under `LeanProofs/`.
 
@@ -22,6 +22,8 @@ lake build
 - `LeanProofs/MainTheorems.lean` — frozen definitions and statements; each proof instantiates
   a generic theorem for the abstract gate system `Bridge.GateSys`.
 - `LeanProofs/Bridge.lean` — Theorems A and B for `GateSys` (avoids a circular import).
+- `LeanProofs/QuasiReflectionBridge.lean` — generation and the length-2 presentation by
+  quasi-reflections, for the abstract system `QSys` (from the archive's `QuasiReflection/`).
 - `LeanProofs/Archive/` — prior `GaussRat` development (generation by two-level unitaries and
   the five-wire presentation), imported essentially unchanged.
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
