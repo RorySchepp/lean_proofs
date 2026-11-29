@@ -1,6 +1,7 @@
 import LeanProofs.Bounded.Level
 import LeanProofs.Bounded.Pair
 import LeanProofs.ThreeSquares.Legendre
+import LeanProofs.Relations.Words
 
 /-!
 # Short words for four-wire unitaries of level at most `1`
@@ -203,5 +204,107 @@ theorem integral_mix {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, 
   by_cases hic : i = c
   · rw [hic, update_update_right]; exact (show IsInt σ from ⟨hY, hZ⟩).mul (hint _)
   rw [update_update_ne hib hic]; exact hint i
+
+/-! ## Steering columns -/
+
+theorem succAbove_two {b : Fin 4} (hb : b ≠ 3) : b.succAbove 2 = 3 := by
+  fin_cases b <;> first | rfl | exact absurd rfl hb
+
+/-- An integral unit vector with a zero coordinate reaches `e₃` in at most four moves. -/
+theorem steer_zero {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt (x i)) {b : Fin 4}
+    (hb : x b = 0) : RN Finset.univ 4 x (GaussRat.e 3) := by
+  have h := (steer_three hx hint hb).mono_set (Finset.subset_univ _)
+  by_cases hb3 : b = 3
+  · subst hb3
+    have s : Step Finset.univ (GaussRat.e (2 : Fin 4)) (GaussRat.e 3) := by
+      refine Step.of_agree (isUnitVec_single _) (isUnitVec_single _) (p := 2) (q := 3)
+        (fun k h2 h3 => ?_) (Finset.mem_univ _) (Finset.mem_univ _)
+      simp [GaussRat.e, h2, h3]
+    exact h.trans (RN.single s)
+  · rw [succAbove_two hb3] at h
+    exact h.mono (by omega)
+
+/-- **Steering on four wires.**  An integral unit vector reaches `e₃` in at most six moves. -/
+theorem steer4 {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt (x i)) :
+    RN Finset.univ 6 x (GaussRat.e 3) := by
+  by_cases hz : ∃ b, x b = 0
+  · obtain ⟨b, hb⟩ := hz
+    exact (steer_zero hx hint hb).mono (by omega)
+  push Not at hz
+  obtain ⟨b, x', h₁, hb, hint'⟩ := integral_mix hx hint hz
+  exact h₁.trans (steer_zero (h₁.unit hx) hint' hb)
+
+/-- A column of level `1` reaches `e₃` in at most eight moves. -/
+theorem steer_level_one {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt (piG * x i)) :
+    RN Finset.univ 8 x (GaussRat.e 3) := by
+  obtain ⟨x', h₁, -, hint'⟩ := rounds (S := Finset.univ) 1 hx (Finset.subset_univ _)
+    (fun i => by rw [pow_one]; exact hint i)
+  have h₁' : RN Finset.univ 2 x x' := h₁.mono (by simp)
+  exact h₁'.trans (steer4 (h₁.unit hx) hint')
+
+/-- A unit vector of level `ℓ` vanishing at `3` reaches `e₂` in at most `ℓ + 3` moves on wires
+`0, 1, 2`. -/
+theorem steer_three_wires (ℓ : ℕ) {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (h3 : x 3 = 0)
+    (hint : ∀ i, IsInt (piG ^ ℓ * x i)) :
+    RN (Finset.univ.erase 3) (ℓ + 3) x (GaussRat.e 2) := by
+  have hS : supp x ⊆ Finset.univ.erase 3 := by
+    intro i hi
+    refine Finset.mem_erase.mpr ⟨?_, Finset.mem_univ _⟩
+    rintro rfl; exact mem_supp.mp hi h3
+  obtain ⟨x', h₁, hS', hint'⟩ := rounds ℓ hx hS hint
+  have h₁' : RN (Finset.univ.erase 3) ℓ x x' := h₁.mono (by simp)
+  have h3' : x' 3 = 0 := by
+    by_contra h; simpa using hS' (mem_supp.mpr h)
+  have h₂ := steer_three (h₁.unit hx) hint' h3'
+  exact h₁'.trans h₂
+
+/-! ## Short words -/
+
+theorem twoLevel_conjTranspose {G : Mat 4} (h : TwoLevelUnitary G) : TwoLevelUnitary Gᴴ := by
+  obtain ⟨hU, S, hS, hG⟩ := h
+  exact ⟨unitary_ct_mem hU, S, hS, hG.conjTranspose⟩
+
+theorem prod_ct (l : List (Mat 4)) : ((l.map (·ᴴ)).reverse).prod = l.prodᴴ :=
+  (conjTranspose_list_prod l).symm
+
+/-- **Short words.**  A unitary on four wires with `π g` integral is a product of at most `21`
+two-level unitaries. -/
+theorem short_level_one {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) GaussRat) (hg : LevLe 1 g) :
+    ∃ l : List (Mat 4), l.length ≤ 21 ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod = g := by
+  -- column `3`
+  have hx : IsUnitVec (g *ᵥ GaussRat.e 3) := isUnitVec_unitary hU (isUnitVec_single 3)
+  obtain ⟨W₁, hl₁, hW₁, hW₁x⟩ := (steer_level_one hx fun i => by
+    rw [TwoLevel.Bridge.mulVec_e_apply]; simpa using hg i 3).word
+  have hW₁U : W₁.prod ∈ unitaryGroup (Fin 4) GaussRat := OnW.prod_mem hW₁
+  set g₁ := W₁.prod * g
+  have hg₁U : g₁ ∈ unitaryGroup (Fin 4) GaussRat := Submonoid.mul_mem _ hW₁U hU
+  have hfix₁ : g₁ *ᵥ GaussRat.e 3 = GaussRat.e 3 := by rw [← mulVec_mulVec, hW₁x]
+  have hlev₁ : LevLe 9 g₁ :=
+    ((levLe_list_prod fun G hG => twoLevel_levLe (hW₁ G hG).1).mono hl₁).mul hg
+  have hS₁ := TwoLevel.Bridge.supportedOn_erase hg₁U (supportedOn_univ g₁) hfix₁
+  -- column `2`, on wires `0, 1, 2`
+  have hx₂ : IsUnitVec (g₁ *ᵥ GaussRat.e 2) := isUnitVec_unitary hg₁U (isUnitVec_single 2)
+  have h3 : (g₁ *ᵥ GaussRat.e 2) 3 = 0 := by
+    rw [TwoLevel.Bridge.mulVec_e_apply, hS₁ 3 2 (Or.inl (by simp))]; rfl
+  obtain ⟨W₂, hl₂, hW₂, hW₂x⟩ := (steer_three_wires 9 hx₂ h3 fun i => by
+    rw [TwoLevel.Bridge.mulVec_e_apply]; exact hlev₁ i 2).word
+  have hW₂U : W₂.prod ∈ unitaryGroup (Fin 4) GaussRat := OnW.prod_mem hW₂
+  set g₂ := W₂.prod * g₁
+  have hg₂U : g₂ ∈ unitaryGroup (Fin 4) GaussRat := Submonoid.mul_mem _ hW₂U hg₁U
+  have hfix₂ : g₂ *ᵥ GaussRat.e 2 = GaussRat.e 2 := by rw [← mulVec_mulVec, hW₂x]
+  have hS₂ := TwoLevel.Bridge.supportedOn_erase hg₂U ((OnW.prod_supportedOn hW₂).mul hS₁) hfix₂
+  have hg₂ : TwoLevelUnitary g₂ := ⟨hg₂U, _, by decide, hS₂⟩
+  -- assemble
+  refine ⟨(W₁.map (·ᴴ)).reverse ++ (W₂.map (·ᴴ)).reverse ++ [g₂], by simp; omega, ?_, ?_⟩
+  · intro G hG
+    simp only [List.mem_append, List.mem_reverse, List.mem_map, List.mem_singleton] at hG
+    rcases hG with (⟨G', hG', rfl⟩ | ⟨G', hG', rfl⟩) | rfl
+    · exact twoLevel_conjTranspose (hW₁ G' hG').1
+    · exact twoLevel_conjTranspose (hW₂ G' hG').1
+    · exact hg₂
+  · rw [List.prod_append, List.prod_append, List.prod_singleton, prod_ct, prod_ct]
+    simp only [g₂, g₁]
+    rw [← Matrix.mul_assoc, Matrix.mul_assoc _ _ W₂.prod, unitary_ct_mul hW₂U, Matrix.mul_one,
+      ← Matrix.mul_assoc, unitary_ct_mul hW₁U, Matrix.one_mul]
 
 end TwoLevel.Bounded

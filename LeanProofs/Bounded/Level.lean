@@ -118,45 +118,57 @@ theorem twoLevel_levLe {G : Mat n} (hG : TwoLevelUnitary G) : LevLe 1 G := by
 
 open Function
 
-/-- `RN k x y`: `y` is reached from `x` by at most `k` two-wire moves of unit vectors. -/
-inductive RN : ℕ → (Fin n → GaussRat) → (Fin n → GaussRat) → Prop
-  | refl (k : ℕ) (x : Fin n → GaussRat) : RN k x x
-  | step {k : ℕ} {x y z : Fin n → GaussRat} : Step Finset.univ x y → RN k y z → RN (k + 1) x z
+/-- `RN S k x y`: `y` is reached from `x` by at most `k` two-wire moves of unit vectors inside
+`S`. -/
+inductive RN (S : Finset (Fin n)) : ℕ → (Fin n → GaussRat) → (Fin n → GaussRat) → Prop
+  | refl (k : ℕ) (x : Fin n → GaussRat) : RN S k x x
+  | step {k : ℕ} {x y z : Fin n → GaussRat} : Step S x y → RN S k y z → RN S (k + 1) x z
 
-theorem RN.mono {k l : ℕ} {x y : Fin n → GaussRat} (h : RN k x y) (hkl : k ≤ l) : RN l x y := by
+variable {S : Finset (Fin n)}
+
+theorem RN.mono {k l : ℕ} {x y : Fin n → GaussRat} (h : RN S k x y) (hkl : k ≤ l) :
+    RN S l x y := by
   induction h generalizing l with
   | refl => exact .refl _ _
   | step hs _ ih =>
     obtain ⟨l', rfl⟩ : ∃ l', l = l' + 1 := ⟨l - 1, by omega⟩
     exact .step hs (ih (by omega))
 
-theorem RN.trans {a b : ℕ} {x y z : Fin n → GaussRat} (h₁ : RN a x y) (h₂ : RN b y z) :
-    RN (a + b) x z := by
+theorem RN.trans {a b : ℕ} {x y z : Fin n → GaussRat} (h₁ : RN S a x y) (h₂ : RN S b y z) :
+    RN S (a + b) x z := by
   induction h₁ with
   | refl k x => exact h₂.mono (Nat.le_add_left _ _)
   | @step k x y' z' hs _ ih =>
     rw [show k + 1 + b = (k + b) + 1 by omega]
     exact .step hs (ih h₂)
 
-theorem RN.single {x y : Fin n → GaussRat} (h : Step Finset.univ x y) : RN 1 x y :=
+theorem RN.single {x y : Fin n → GaussRat} (h : Step S x y) : RN S 1 x y :=
   .step h (.refl 0 _)
 
-/-- `k` moves are a word of at most `k` two-level unitaries. -/
-theorem RN.word {k : ℕ} {x y : Fin n → GaussRat} (h : RN k x y) :
-    ∃ l : List (Mat n), l.length ≤ k ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod *ᵥ x = y := by
+theorem RN.mono_set {T : Finset (Fin n)} (hST : S ⊆ T) {k : ℕ} {x y : Fin n → GaussRat}
+    (h : RN S k x y) : RN T k x y := by
+  induction h with
+  | refl k x => exact .refl _ _
+  | step hs _ ih => exact .step (hs.mono hST) ih
+
+/-- `k` moves are a word of at most `k` two-level unitaries supported on `S`. -/
+theorem RN.word {k : ℕ} {x y : Fin n → GaussRat} (h : RN S k x y) :
+    ∃ l : List (Mat n), l.length ≤ k ∧ (∀ G ∈ l, TwoLevelUnitary G ∧ SupportedOn G S) ∧
+      l.prod *ᵥ x = y := by
   induction h with
   | refl k x => exact ⟨[], by simp, by simp, by simp⟩
   | @step k x y z hxy _ ih =>
     obtain ⟨l, hl, hG, hw⟩ := ih
     by_cases he : x = y
     · exact ⟨l, by omega, hG, he ▸ hw⟩
-    obtain ⟨hx, hy, hc, -⟩ := hxy
+    obtain ⟨hx, hy, hc, hS⟩ := hxy
     have hi := inner_self_eq_of_unit hx hy
     refine ⟨l ++ [gate x y], by simp; omega, fun G hG' => ?_, ?_⟩
     · rcases List.mem_append.mp hG' with hG' | hG'
       · exact hG G hG'
       · rw [List.mem_singleton.mp hG']
-        exact ⟨gate_mem_unitaryGroup he hi, (gate_isLevel x y).mono hc⟩
+        exact ⟨⟨gate_mem_unitaryGroup he hi, (gate_isLevel x y).mono hc⟩,
+          (gate_supportedOn x y).mono hS⟩
     · rw [List.prod_append, List.prod_singleton, ← mulVec_mulVec, gate_mulVec he hi, hw]
 
 /-! ## Integralizing a vector, one level at a time -/
@@ -236,8 +248,8 @@ theorem even_card_unitsOf {ℓ : ℕ} {x : Fin n → GaussRat} (hx : IsUnitVec x
 /-- One Hadamard-type move on two unit coordinates `p, q` of `π^(ℓ+1) x`. -/
 theorem hadamard_move {ℓ : ℕ} {x : Fin n → GaussRat} (hx : IsUnitVec x)
     (hint : ∀ i, IsInt (piG ^ (ℓ + 1) * x i)) {p q : Fin n} (hpq : p ≠ q)
-    (hp : p ∈ unitsOf ℓ x) (hq : q ∈ unitsOf ℓ x) :
-    ∃ x', Step Finset.univ x x' ∧ (∀ k, k ≠ p → k ≠ q → x' k = x k) ∧
+    (hp : p ∈ unitsOf ℓ x) (hq : q ∈ unitsOf ℓ x) (hpS : p ∈ S) (hqS : q ∈ S) :
+    ∃ x', Step S x x' ∧ (∀ k, k ≠ p → k ≠ q → x' k = x k) ∧
       (∀ i, IsInt (piG ^ (ℓ + 1) * x' i)) ∧ unitsOf ℓ x' = ((unitsOf ℓ x).erase p).erase q := by
   classical
   simp only [unitsOf, Finset.mem_filter, Finset.mem_univ, true_and] at hp hq
@@ -259,7 +271,7 @@ theorem hadamard_move {ℓ : ℕ} {x : Fin n → GaussRat} (hx : IsUnitVec x)
     have := norm_add_add_norm_sub (x p) (c * x q)
     rw [norm_mul, hc1, one_mul] at this
     linarith
-  refine ⟨update (update x p a) q b, step_update hx hpq (Finset.mem_univ _) (Finset.mem_univ _)
+  refine ⟨update (update x p a) q b, step_update hx hpq hpS hqS
     hnorm, fun k hkp hkq => update_update_ne hkp hkq, fun i => ?_, ?_⟩
   · by_cases hip : i = p
     · subst hip; rw [update_update_left hpq, ea]; exact isInt_piG.mul hw
@@ -281,13 +293,13 @@ theorem hadamard_move {ℓ : ℕ} {x : Fin n → GaussRat} (hx : IsUnitVec x)
 
 /-- **One integralizing round**: from level `ℓ + 1` to level `ℓ` with at most `|S| / 2` moves,
 keeping the support in `S`. -/
-theorem round {ℓ : ℕ} {S : Finset (Fin n)} {x : Fin n → GaussRat} (hx : IsUnitVec x)
+theorem round {ℓ : ℕ} {x : Fin n → GaussRat} (hx : IsUnitVec x)
     (hS : supp x ⊆ S) (hint : ∀ i, IsInt (piG ^ (ℓ + 1) * x i)) :
-    ∃ x', RN (S.card / 2) x x' ∧ supp x' ⊆ S ∧ ∀ i, IsInt (piG ^ ℓ * x' i) := by
+    ∃ x', RN S (S.card / 2) x x' ∧ supp x' ⊆ S ∧ ∀ i, IsInt (piG ^ ℓ * x' i) := by
   classical
   have key : ∀ m (x : Fin n → GaussRat), IsUnitVec x → supp x ⊆ S →
       (∀ i, IsInt (piG ^ (ℓ + 1) * x i)) → (unitsOf ℓ x).card = m →
-      ∃ x', RN (m / 2) x x' ∧ supp x' ⊆ S ∧ ∀ i, IsInt (piG ^ ℓ * x' i) := by
+      ∃ x', RN S (m / 2) x x' ∧ supp x' ⊆ S ∧ ∀ i, IsInt (piG ^ ℓ * x' i) := by
     intro m
     induction m using Nat.strong_induction_on with
     | _ m ih =>
@@ -309,11 +321,6 @@ theorem round {ℓ : ℕ} {S : Finset (Fin n)} {x : Fin n → GaussRat} (hx : Is
       have h2 : 2 ≤ (unitsOf ℓ x).card := by
         obtain ⟨r, hr⟩ := hev; omega
       obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.mp (by omega : 1 < (unitsOf ℓ x).card)
-      obtain ⟨x₁, hs, hagree, hint₁, hu₁⟩ := hadamard_move hx hint hpq hp hq
-      have hc₁ : (unitsOf ℓ x₁).card = m - 2 := by
-        rw [hu₁, Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hpq.symm, hq⟩),
-          Finset.card_erase_of_mem hp]
-        omega
       have hpS : p ∈ S := by
         by_contra h
         have : x p = 0 := by
@@ -324,6 +331,11 @@ theorem round {ℓ : ℕ} {S : Finset (Fin n)} {x : Fin n → GaussRat} (hx : Is
         have : x q = 0 := by
           by_contra h'; exact h (hS (mem_supp.mpr h'))
         simp [unitsOf, this] at hq
+      obtain ⟨x₁, hs, hagree, hint₁, hu₁⟩ := hadamard_move hx hint hpq hp hq hpS hqS
+      have hc₁ : (unitsOf ℓ x₁).card = m - 2 := by
+        rw [hu₁, Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨hpq.symm, hq⟩),
+          Finset.card_erase_of_mem hp]
+        omega
       have hS₁ : supp x₁ ⊆ S := by
         intro k hk
         by_cases hkp : k = p
@@ -342,5 +354,22 @@ theorem round {ℓ : ℕ} {S : Finset (Fin n)} {x : Fin n → GaussRat} (hx : Is
       by_contra h'; exact h (hS (mem_supp.mpr h'))
     simp [unitsOf, this] at hi
   exact ⟨x', hr.mono (Nat.div_le_div_right hle), hS', hi'⟩
+
+theorem RN.unit {k : ℕ} {x y : Fin n → GaussRat} (h : RN S k x y) (hx : IsUnitVec x) :
+    IsUnitVec y := by
+  induction h with
+  | refl => exact hx
+  | step hs _ ih => exact ih hs.2.1
+
+/-- **Integralizing**: a unit vector of level `ℓ` supported on `S` reaches an integral one in at
+most `ℓ · (|S| / 2)` moves inside `S`. -/
+theorem rounds : ∀ (ℓ : ℕ) {x : Fin n → GaussRat}, IsUnitVec x → supp x ⊆ S →
+    (∀ i, IsInt (piG ^ ℓ * x i)) →
+    ∃ x', RN S (ℓ * (S.card / 2)) x x' ∧ supp x' ⊆ S ∧ ∀ i, IsInt (x' i)
+  | 0, x, _, hS, hint => ⟨x, .refl _ _, hS, fun i => by simpa using hint i⟩
+  | ℓ + 1, x, hx, hS, hint => by
+    obtain ⟨x₁, h₁, hS₁, hint₁⟩ := round hx hS hint
+    obtain ⟨x', h', hS', hint'⟩ := rounds ℓ (h₁.unit hx) hS₁ hint₁
+    exact ⟨x', (h₁.trans h').mono (by rw [Nat.succ_mul]; omega), hS', hint'⟩
 
 end TwoLevel.Bounded
