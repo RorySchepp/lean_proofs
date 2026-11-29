@@ -31,3 +31,5 @@ lake build
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
   `PingPong`, `ShortWords` (integral unitaries are ≤ 5 gates), `NormalForm` (layered normal
   form and its uniqueness), `Circuits` (push/closure rewriting and the final theorem).
+- `LeanProofs/Targets/` — open targets, stated with `sorry` and not imported by
+  `LeanProofs.lean`. `FourWires.lean`: Theorem B with four wires (status notes inside).
