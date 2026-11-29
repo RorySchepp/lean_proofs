@@ -4,11 +4,10 @@ Lean 4 + Mathlib formalisation of "Two-level unitaries generate U_n(Q(i))".
 
 ## Rules
 
-- `LeanProofs/MainTheorems.lean` is **frozen**. Do not change anything in it except
-  replacing the two `sorry`s (in `TwoLevel.generation` and `TwoLevel.relations`)
-  with proofs. That includes definitions, statements, docstrings, notation and
-  imports — the one allowed import change is adding imports of this project's own
-  files that hold supporting lemmas.
+- `LeanProofs/MainTheorems.lean` is **frozen**. All three of its theorems
+  (`TwoLevel.generation`, `TwoLevel.relations`, `TwoLevel.relations_three_wires`) are
+  proved; do not change anything in it (definitions, statements, docstrings, notation,
+  imports or proofs) unless the user asks.
 - Put all supporting definitions and lemmas in other files under `LeanProofs/`.
 
 ## Build
@@ -17,3 +16,16 @@ Lean 4 + Mathlib formalisation of "Two-level unitaries generate U_n(Q(i))".
 lake exe cache get   # download prebuilt Mathlib
 lake build
 ```
+
+## Layout
+
+- `LeanProofs/MainTheorems.lean` — frozen definitions and statements; each proof instantiates
+  a generic theorem for the abstract gate system `Bridge.GateSys`.
+- `LeanProofs/Bridge.lean` — Theorems A and B for `GateSys` (avoids a circular import).
+- `LeanProofs/Archive/` — prior `GaussRat` development (generation by two-level unitaries and
+  the five-wire presentation), imported essentially unchanged.
+- `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
+  `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
+  decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
+  `PingPong`, `ShortWords` (integral unitaries are ≤ 5 gates), `NormalForm` (layered normal
+  form and its uniqueness), `Circuits` (push/closure rewriting and the final theorem).
