@@ -40,6 +40,11 @@ lake build
     are complete (`Main.equiv5_of_prod_eq`), by induction on the number of wires.
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
+- `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
+  by its two-level elements), with Legendre and Hasse–Minkowski (`HasseMinkowski4`) as
+  hypotheses: `Geometry` (good vectors, the path criterion), `Statement` (definitions,
+  transport to standard `U₃`, `key_of_cert`), `Arithmetic` (the certificate via Dirichlet and
+  local zeros), `Main` (`TwoLevel.key`).
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
