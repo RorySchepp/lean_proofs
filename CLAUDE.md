@@ -21,9 +21,11 @@ lake build
 
 - `LeanProofs/MainTheorems.lean` — frozen definitions and statements; each proof instantiates
   a generic theorem for the abstract gate system `Bridge.GateSys`.
-- `LeanProofs/Bridge.lean` — Theorems A and B for `GateSys` (avoids a circular import).
-- `LeanProofs/QuasiReflectionBridge.lean` — generation and the length-2 presentation by
-  quasi-reflections, for the abstract system `QSys` (from `QuasiReflection/`).
+- `LeanProofs/Bridge/` — transfers the `GaussRat` results to abstract gate systems shaped
+  like the frozen definitions (this avoids a circular import):
+  - `GateSys` — Theorems A and B for `GateSys`.
+  - `QuasiReflection` — generation and the length-2 presentation by quasi-reflections, for
+    the abstract system `QSys` (from `QuasiReflection/`).
 - The `GaussRat` development, over an explicit model of `ℚ(i)` (words are `List (Mat n)`
   with `List.prod`, so the last letter acts first):
   - `LeanProofs/GaussRat/` — the field `GaussRat` (`Basic`), vectors and inner products

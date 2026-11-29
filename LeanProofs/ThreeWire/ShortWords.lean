@@ -1,4 +1,4 @@
-import LeanProofs.Bridge
+import LeanProofs.Bridge.GateSys
 import LeanProofs.ThreeWire.PingPong
 
 /-!
