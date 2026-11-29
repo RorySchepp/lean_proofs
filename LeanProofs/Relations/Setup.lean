@@ -1,11 +1,13 @@
 import LeanProofs.Relations.Pack
+import LeanProofs.Key.Statement
 
 /-!
 # The inductive setup for Theorem B
 
-`EqOn S`: words on `S` with equal products are `Equiv5`-related.  A `Setup` fixes a set `S`
-of at least six wires, a wire `t ∈ S`, two further wires `q ≠ r`, and the induction
-hypothesis `EqOn (S.erase t)`.
+`EqOn k S`: words on `S` with equal products are `EquivK k`-related.  A `Setup` fixes a wire
+bound `k ≥ 4`, a set `S` of more than `k` wires, a wire `t ∈ S`, two further wires `q ≠ r`, and
+the induction hypothesis `EqOn k (S.erase t)`.  For `k = 4` it also carries KEY (`KeyAll`), which
+replaces the one five-wire rewrite of the straightening step.
 
 For a unit vector `u` on `S` we build a canonical word `col u` on `S` with
 `col u · e t = u`: first `C c` moves `e t` to the vector `V c = c·e t + pack q r (1 - |c|²)`
@@ -18,11 +20,17 @@ open Matrix
 
 variable {n : ℕ}
 
-def EqOn (S : Finset (Fin n)) : Prop :=
-  ∀ w w' : List (Mat n), OnW S w → OnW S w' → w.prod = w'.prod → Equiv5 w w'
+def EqOn (k : ℕ) (S : Finset (Fin n)) : Prop :=
+  ∀ w w' : List (Mat n), OnW S w → OnW S w' → w.prod = w'.prod → EquivK k w w'
+
+/-- KEY for every positive `N`. -/
+def KeyAll : Prop := ∀ N : ℚ, 0 < N → Key.KeyStatement N
 
 structure Setup (n : ℕ) where
   hL : Legendre
+  k : ℕ
+  hk : 4 ≤ k
+  hK : 5 ≤ k ∨ KeyAll
   S : Finset (Fin n)
   t : Fin n
   q : Fin n
@@ -31,8 +39,8 @@ structure Setup (n : ℕ) where
   hq : q ∈ S.erase t
   hr : r ∈ S.erase t
   hqr : q ≠ r
-  big : 6 ≤ S.card
-  IH : EqOn (S.erase t)
+  big : k + 1 ≤ S.card
+  IH : EqOn k (S.erase t)
 
 namespace Setup
 
@@ -89,6 +97,7 @@ theorem one_lt_card_Lo2 : 1 < D.Lo2.card := by
     · exact D.hr
   have h3 : ({D.q, D.r} : Finset (Fin n)).card = 2 := Finset.card_pair D.hqr
   have := D.big
+  have := D.hk
   omega
 
 theorem exists_Lo2 : ∃ x, x ∈ D.Lo2 := by

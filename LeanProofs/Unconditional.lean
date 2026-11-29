@@ -1,5 +1,6 @@
 import LeanProofs.MainTheorems
 import LeanProofs.Key.Main
+import LeanProofs.FourWires
 import LeanProofs.ThreeSquares.Legendre
 
 /-!
@@ -8,7 +9,8 @@ import LeanProofs.ThreeSquares.Legendre
 `MainTheorems.lean` is frozen and states Theorems A and B with Legendre's three-square theorem as
 an explicit hypothesis `TwoLevel.LegendreThreeSquares`.  That hypothesis is now proved
 (`TwoLevel.legendreThreeSquares`, from the port in `LeanProofs/ThreeSquares/`), so here are the
-same theorems with it discharged.  KEY still assumes Hasse–Minkowski for quaternary forms.
+same theorems with it discharged.  KEY and the four-wire theorem still assume Hasse–Minkowski
+for quaternary forms.
 -/
 
 namespace TwoLevel
@@ -30,6 +32,11 @@ theorem relations {n : ℕ} (w w' : Word n) (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : w �
 /-- **Theorem (three wires, length 15)**, unconditionally. -/
 theorem relations_three_wires (w w' : Word 3) (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : EquivLen 15 w w' :=
   TwoLevel.relations_three_wires legendreThreeSquares w w' h
+
+/-- **Theorem B with four wires**, assuming only Hasse–Minkowski for diagonal quaternary forms. -/
+theorem relations_four (hHM : GaussRat.Key.HasseMinkowski4) {n : ℕ} (w w' : Word n)
+    (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : EquivK 4 w w' :=
+  TwoLevel.relations_four legendreThreeSquares hHM w w' h
 
 /-- **KEY**, assuming only Hasse–Minkowski for diagonal quaternary forms. -/
 theorem key (hHM : GaussRat.Key.HasseMinkowski4) {N : ℚ} (hN : 0 < N) :
