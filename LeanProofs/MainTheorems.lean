@@ -3,6 +3,10 @@ import Mathlib
 /-!
 # Two-level unitaries generate `U_n(ℚ(i))` — main statements
 
+**This file is frozen.**  Do not change anything in it except replacing the two
+`sorry`s (in `generation` and `relations`) with proofs.  Supporting lemmas go in
+other files, which this file may import.
+
 This file contains everything needed to *state* the two main theorems of
 "Two-level unitaries generate U_n(Q(i)): a diagrammatic account":
 
