@@ -54,6 +54,22 @@ imported by `LeanProofs.lean`, so `lake build` stays `sorry`-free.  Build it wit
   `U(⟨N,1,1⟩)`.  Neighbours of `ω'` in `Γ` exist (rational points on a quadric through a
   known point), but maximality is itself a deep question for anisotropic groups.
 
+## Other approaches considered
+
+* Choosing the distinguished wire per matrix (an entry `U_st` with `1 − |U_st|²` a sum of
+  two squares): fails, since some rows (e.g. `|·|² = 1/4, 1/4, 1/4, 1/8, 1/8`) have no
+  such entry.
+* Normal forms tracking two columns: the middle piece then needs five wires.
+* Letting stabiliser pieces use wire `t`: the induction hypothesis only relates words
+  avoiding `t`, so the pieces cannot be glued back to `h`.
+* Adjusting the eigenvalue `κ` before packing, or a Schreier / coset-complex
+  presentation of `U₅` from `U₄`: both reduce to KEY again.
+* KEY via Dirichlet's theorem (in Mathlib) and prime-valued intermediate numbers: the
+  search shows no fixed short path shape (with intermediate denominators ≤ 220, some
+  targets for `N = 6/7` still need more than 3 moves; for `N = 21/22` the first move
+  already needs denominators above 40), so this would need a Hasse–Minkowski-type
+  existence argument, which Mathlib lacks.
+
 In every form, the remaining step is to find rationals that satisfy several
 "sum of two squares" conditions at once, which amounts to the Hasse principle for an
 intersection of two quadrics of Châtelet type.
