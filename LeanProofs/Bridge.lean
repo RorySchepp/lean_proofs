@@ -1,11 +1,11 @@
-import LeanProofs.Archive.Complex
-import LeanProofs.Archive.Relations.Main
+import LeanProofs.GaussRat.Complex
+import LeanProofs.Relations.Main
 
 /-!
 # Bridge from the `GaussRat` development to the statements in `MainTheorems`
 
-The files under `LeanProofs/Archive/` prove, over the explicit field `GaussRat`
-(a model of `ℚ(i)`):
+The files under `LeanProofs/GaussRat/`, `Words/`, `Generation/` and `Relations/` prove,
+over the explicit field `GaussRat` (a model of `ℚ(i)`):
 
 * `GaussRat.main_list`: every unitary is a product of two-level unitaries;
 * `GaussRat.equiv5_of_prod_eq`: two words in two-level unitaries with the same
@@ -15,8 +15,8 @@ The files under `LeanProofs/Archive/` prove, over the explicit field `GaussRat`
 entries, with a specific gate set (two-wire quasi-reflections and one-wire
 phases, each with declared wires) and its own relation `≡₅`.
 
-Since `MainTheorems.lean` is frozen (only its two `sorry`s may be replaced), this
-file cannot import it.  So we prove the two theorems here for an *abstract* gate
+Since `MainTheorems.lean` is frozen and imports this file, this file cannot import
+it.  So we prove the two theorems here for an *abstract* gate
 system `GateSys`, whose fields are exactly the shape of the gate data in
 `MainTheorems`; the proofs there just instantiate it.
 -/
@@ -489,7 +489,7 @@ theorem relations (hL : GaussRat.Legendre)
           (by rw [S.wm_single wm hnil hcons, hspec.1, hLmat])
       rw [e1, show g :: w = [g] ++ w from rfl]
       exact htrans (hright w hg) (hleft _ ih)
-  -- words equivalent in the archive translate to related words
+  -- words equivalent over `GaussRat` translate to related words
   have fwd : ∀ x y, GaussRat.Equiv5 x y →
       R (S.tr wm hnil hcons x) (S.tr wm hnil hcons y) := by
     intro x y hxy

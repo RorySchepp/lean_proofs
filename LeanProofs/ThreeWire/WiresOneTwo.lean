@@ -1,5 +1,5 @@
 import LeanProofs.ThreeWire.Cosets
-import LeanProofs.Archive.Level
+import LeanProofs.GaussRat.Level
 
 /-!
 # Unitaries on wires `0, 1` preserve `V` (the paper's Lemma "generators on wires 1, 2 lie in B")

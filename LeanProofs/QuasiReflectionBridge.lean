@@ -1,10 +1,10 @@
 import LeanProofs.Bridge
-import LeanProofs.Archive.QuasiReflection.Main
+import LeanProofs.QuasiReflection.Main
 
 /-!
 # Bridge for quasi-reflections
 
-The archive (`LeanProofs/Archive/QuasiReflection/`) proves over `GaussRat` that the
+`LeanProofs/QuasiReflection/` proves over `GaussRat` that the
 quasi-reflections generate `U_n(ℚ(i))` (`exists_qr_word`) and that any two words in them
 with the same product are related by the length-2 relations `Table1`
 (`tequiv_of_prod_eq`).  As for Theorems A and B, we transfer these to an abstract system
@@ -246,7 +246,7 @@ theorem relations (R : List γ → List γ → Prop)
     have r2 : R [g, k] [] := hinv g k (by rw [hkv]; exact hpar) hkμ
     have := htrans (hleft [g] (hsymm r1)) (hright [g''] r2)
     simpa using this
-  -- each archive relation step translates to related words
+  -- each `Table1` step translates to related words
   have fwd : ∀ x y, GaussRat.TEquiv x y → R (S.tr x) (S.tr y) := by
     intro x y hxy
     induction hxy with
@@ -290,7 +290,7 @@ theorem relations (R : List γ → List γ → Prop)
     | append _ _ ih₁ ih₂ =>
       rw [S.tr_append, S.tr_append]
       exact htrans (hright _ ih₂) (hleft _ ih₁)
-  -- lift words to the archive
+  -- lift words to `GaussRat`
   choose A L hL hA hLμ using S.data
   let lift : List γ → List (Mat n) := fun w => (w.map fun g => quasiRefl (A g) (L g)).reverse
   have lift_cons : ∀ g w, lift (g :: w) = lift w ++ [quasiRefl (A g) (L g)] := by
