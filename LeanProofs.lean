@@ -1,2 +1,2 @@
 import LeanProofs.MainTheorems
-import LeanProofs.ThreeWire.CosetCorollary
+import LeanProofs.ThreeWire.PingPong
