@@ -23,6 +23,8 @@ lake build
   a generic theorem for the abstract gate system `Bridge.GateSys`.
 - `LeanProofs/Bridge/` — transfers the `GaussRat` results to abstract gate systems shaped
   like the frozen definitions (this avoids a circular import):
+  - `Bridge` — the single file `MainTheorems.lean` imports; it re-exports the others and
+    `ThreeWire.Circuits`.
   - `GateSys` — Theorems A and B for `GateSys`.
   - `QuasiReflection` — generation and the length-2 presentation by quasi-reflections, for
     the abstract system `QSys` (from `QuasiReflection/`).
