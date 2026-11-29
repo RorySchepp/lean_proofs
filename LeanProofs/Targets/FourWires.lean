@@ -36,6 +36,27 @@ imported by `LeanProofs.lean`, so `lake build` stays `sorry`-free.  Build it wit
   So a proof of KEY needs either a local–global (Hasse-type) argument for the resulting
   systems of norm equations, which Mathlib lacks, or an explicit construction that has
   not been found.
+
+## Reformulations of KEY
+
+* Since `⟨N,1,1⟩ ≅ N·⟨1,1,1⟩`, the lines of norm `N` correspond to the lines `[u]` spanned
+  by unit vectors of the standard `ℚ(i)³`.  Let `Γ` be the graph on these lines with
+  `[u] ~ [w]` iff `1 − |⟨u,w⟩|²` is `0` or `N` times a sum of two squares.
+  KEY holds if `Γ` is connected; the subgroups `U(span{ℓ, f})` (`ℓ` in the orbit,
+  `f` a unit vector `⊥ ℓ`) realise exactly the edges.
+* `Γ` is invariant under all of `U₃(ℚ(i))`, and the 2-level unitaries generate `U₃`.  So
+  `Γ` is connected iff every unit vector `(a, b, 0)` of one coordinate plane is
+  connected to `e₀`.
+* Reflection trick: if `w ⊥ e₀ − u` then `|⟨w,e₀⟩| = |⟨w,u⟩|`, so a single `w` adjacent to
+  `e₀` is also adjacent to `u`.  In small searches this one-step path exists for about
+  half the vectors `u`.
+* KEY would also follow if the stabiliser of the line `[ω']` were a maximal subgroup of
+  `U(⟨N,1,1⟩)`.  Neighbours of `ω'` in `Γ` exist (rational points on a quadric through a
+  known point), but maximality is itself a deep question for anisotropic groups.
+
+In every form, the remaining step is to find rationals that satisfy several
+"sum of two squares" conditions at once, which amounts to the Hasse principle for an
+intersection of two quadrics of Châtelet type.
 -/
 
 namespace TwoLevel
