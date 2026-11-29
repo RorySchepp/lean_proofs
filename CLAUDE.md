@@ -4,10 +4,14 @@ Lean 4 + Mathlib formalisation of "Two-level unitaries generate U_n(Q(i))".
 
 ## Rules
 
-- `LeanProofs/MainTheorems.lean` is **frozen**. All of its theorems
-  (`TwoLevel.generation`, `TwoLevel.relations`, `TwoLevel.relations_three_wires`,
-  `TwoLevel.quasiRefl_generation`, `TwoLevel.quasiRefl_relations`) are proved; do not change anything in it (definitions, statements, docstrings, notation,
-  imports or proofs) unless the user asks.
+- `LeanProofs/MainTheorems.lean` is the statement file and is **locked**. It states and proves
+  every main result with no hypothesis (`TwoLevel.generation`, `TwoLevel.relations`,
+  `TwoLevel.relations_four`, `TwoLevel.key`, `TwoLevel.relations_three_wires`,
+  `TwoLevel.quasiRefl_generation`, `TwoLevel.quasiRefl_relations`,
+  `TwoLevel.legendreThreeSquares`); `#print axioms` on each shows only `propext`,
+  `Classical.choice` and `Quot.sound`. Do not change it (definitions, statements, docstrings,
+  notation, imports or proofs) unless the user asks, e.g. to add a newly proved main result.
+  Keep its proofs short: each instantiates a generic theorem from `Bridge/`.
 - Put all supporting definitions and lemmas in other files under `LeanProofs/`.
 
 ## Build
@@ -19,13 +23,14 @@ lake build
 
 ## Layout
 
-- `LeanProofs/MainTheorems.lean` — frozen definitions and statements; each proof instantiates
-  a generic theorem for the abstract gate system `Bridge.GateSys`.
+- `LeanProofs/MainTheorems.lean` — the definitions and statements of all main theorems; each
+  proof instantiates a generic theorem from `Bridge/`.
 - `LeanProofs/Bridge/` — transfers the `GaussRat` results to abstract gate systems shaped
-  like the frozen definitions (this avoids a circular import):
+  like the definitions in `MainTheorems` (this avoids a circular import):
   - `Bridge` — the single file `MainTheorems.lean` imports; it re-exports the others and
     `ThreeWire.Circuits`.
-  - `GateSys` — Theorems A and B for `GateSys`.
+  - `GateSys` — Theorems A and B (with `k` wires) for `GateSys`.
+  - `Key` — KEY for complex matrices with Gaussian-rational entries.
   - `QuasiReflection` — generation and the length-2 presentation by quasi-reflections, for
     the abstract system `QSys` (from `QuasiReflection/`).
 - The `GaussRat` development, over an explicit model of `ℚ(i)` (words are `List (Mat n)`
@@ -43,20 +48,16 @@ lake build
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
-  by its two-level elements), with Legendre's three-square theorem as the only hypothesis:
+  by its two-level elements), with no hypothesis:
   `Geometry` (good vectors, the path criterion), `Statement` (definitions, transport to
   standard `U₃`, `key_of_cert`), `Arithmetic` (norms, the quaternary form), `Ternary`
   (Legendre's theorem on ternary forms, by pigeonhole), `Global` (a rational zero of the
   quaternary form via Dirichlet and quadratic reciprocity, and the certificate), `Main`
-  (`TwoLevel.key`).
-- `LeanProofs/FourWires.lean` — `TwoLevel.relations_four`: Theorem B with four wires (defines
-  `TwoLevel.EquivK`), assuming only Legendre's three-square theorem.
+  (`GaussRat.Key.keyStatement`).
 - `LeanProofs/ThreeSquares/` — Legendre's three-square theorem, ported from
   arclabs561/geometry-of-numbers (Ankeny's proof: Dirichlet + Minkowski); see `PORT.md` there for
-  provenance, license and the changes made. `Legendre` restates it as `GaussRat.legendre`.
-- `LeanProofs/Unconditional.lean` — proves the frozen hypothesis `TwoLevel.LegendreThreeSquares`
-  and states Theorems A, B, the three- and four-wire theorems and KEY without it
-  (`TwoLevel.Unconditional`); none of them has a remaining hypothesis.
+  provenance, license and the changes made. `Legendre` restates it as `GaussRat.legendre`
+  and `GaussRat.legendreThreeSquares_nat`.
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
