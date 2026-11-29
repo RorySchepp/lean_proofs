@@ -1,2 +1,2 @@
 import LeanProofs.MainTheorems
-import LeanProofs.ThreeWire.PingPong
+import LeanProofs.ThreeWire.ShortWords

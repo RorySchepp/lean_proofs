@@ -308,9 +308,9 @@ theorem wm_single (g : γ) : wm [g] = S.mat g := by
 /-- A unitary supported on at most one wire `j` is a word on `{j}`. -/
 theorem dec_one {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Finset (Fin n)}
     (hT : T.card ≤ 1) (hS : SupportedOn G T) :
-    ∃ u : List γ, wm u = G.map toC ∧ ∀ g ∈ u, S.wires g ⊆ T := by
+    ∃ u : List γ, wm u = G.map toC ∧ (∀ g ∈ u, S.wires g ⊆ T) ∧ u.length ≤ 1 := by
   rcases T.eq_empty_or_nonempty with rfl | ⟨j, hj⟩
-  · refine ⟨[], ?_, by simp⟩
+  · refine ⟨[], ?_, by simp, by simp⟩
     have : G = 1 := Matrix.ext fun a b => by exact hS a b (Or.inl (Finset.notMem_empty a))
     rw [hnil, this, Matrix.map_one _ (map_zero _) (map_one _)]
   · have hTj : T = {j} := Finset.eq_singleton_iff_unique_mem.mpr
@@ -318,15 +318,16 @@ theorem dec_one {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Fins
     subst hTj
     obtain ⟨hG, hc⟩ := eq_diag_of_supportedOn_single hU hS
     obtain ⟨g, hg, hw⟩ := S.exists_phase_gate j hc
-    refine ⟨[g], ?_, by simp [hw]⟩
+    refine ⟨[g], ?_, by simp [hw], by simp⟩
     rw [S.wm_single wm hnil hcons, hg, ← hG]
 
 /-- A unitary supported on at most two wires is a word on those wires. -/
 theorem dec_two {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Finset (Fin n)}
     (hT : T.card ≤ 2) (hS : SupportedOn G T) :
-    ∃ u : List γ, wm u = G.map toC ∧ ∀ g ∈ u, S.wires g ⊆ T := by
+    ∃ u : List γ, wm u = G.map toC ∧ (∀ g ∈ u, S.wires g ⊆ T) ∧ u.length ≤ 2 := by
   rcases Nat.lt_or_ge T.card 2 with hlt | hge
-  · exact S.dec_one wm hnil hcons hU (by omega) hS
+  · obtain ⟨u, hu, hw, hl⟩ := S.dec_one wm hnil hcons hU (by omega) hS
+    exact ⟨u, hu, hw, by omega⟩
   obtain ⟨j, k, hjk, rfl⟩ := Finset.card_eq_two.mp (le_antisymm hT hge)
   have hk : k ∈ ({j, k} : Finset (Fin n)) := by simp
   set x := G *ᵥ GaussRat.e k with hx
@@ -341,13 +342,14 @@ theorem dec_two {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Fins
   -- reduce to the case of a unitary fixing `e k`
   have hfinish : ∀ H : Mat n, H ∈ unitaryGroup (Fin n) GaussRat → SupportedOn H {j, k} →
       H *ᵥ GaussRat.e k = GaussRat.e k →
-      ∃ u : List γ, wm u = H.map toC ∧ ∀ g ∈ u, S.wires g ⊆ {j, k} := by
+      ∃ u : List γ, wm u = H.map toC ∧ (∀ g ∈ u, S.wires g ⊆ {j, k}) ∧ u.length ≤ 1 := by
     intro H hHU hHS hHfix
-    obtain ⟨u, hu, hw⟩ := S.dec_one wm hnil hcons hHU
+    obtain ⟨u, hu, hw, hl⟩ := S.dec_one wm hnil hcons hHU
       (by rw [Finset.card_erase_of_mem hk, Finset.card_pair hjk]) (supportedOn_erase hHU hHS hHfix)
-    exact ⟨u, hu, fun g hg => (hw g hg).trans (Finset.erase_subset _ _)⟩
+    exact ⟨u, hu, fun g hg => (hw g hg).trans (Finset.erase_subset _ _), hl⟩
   by_cases hxe : x = GaussRat.e k
-  · exact hfinish G hU hS hxe
+  · obtain ⟨u, hu, hw, hl⟩ := hfinish G hU hS hxe
+    exact ⟨u, hu, hw, by omega⟩
   have hne : x ≠ GaussRat.e k := hxe
   have hxy : GaussRat.inner x x = GaussRat.inner (GaussRat.e k) (GaussRat.e k) := by
     rw [GaussRat.inner_self, GaussRat.inner_self, hxunit, GaussRat.isUnitVec_single k]
@@ -362,7 +364,7 @@ theorem dec_two {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Fins
     exact hi (by rw [GaussRat.eq_zero_of_not_mem_supp hxsupp hiT,
       GaussRat.eq_zero_of_not_mem_supp hesupp hiT])
   have hQS : SupportedOn Q {j, k} := (GaussRat.gate_supportedOn _ _).mono hdiff
-  obtain ⟨u, hu, hw⟩ := hfinish (Q * G) (Submonoid.mul_mem _ hQU hU) (hQS.mul hS)
+  obtain ⟨u, hu, hw, hl⟩ := hfinish (Q * G) (Submonoid.mul_mem _ hQU hU) (hQS.mul hS)
     (by rw [← mulVec_mulVec, ← hx]; exact GaussRat.gate_mulVec hne hxy)
   -- the inverse of `Q` is a map
   have hd0 : GaussRat.e k - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
@@ -374,7 +376,7 @@ theorem dec_two {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Fins
       = 1 := by
     rw [star_star, mul_comm]; exact GaussRat.star_gateMu_mul_self hne hxy
   obtain ⟨g, hg, hgw⟩ := S.exists_map_gate hjk hdsupp hd0 hμ
-  refine ⟨u ++ [g], ?_, ?_⟩
+  refine ⟨u ++ [g], ?_, ?_, by simp; omega⟩
   · have hQinv : Qᴴ = GaussRat.quasiRefl (GaussRat.e k - x)
         (star (GaussRat.gateMu x (GaussRat.e k))) := GaussRat.quasiRefl_conjTranspose _ _
     rw [S.wm_append wm hnil hcons, S.wm_single wm hnil hcons, hu, hg, ← hQinv,
@@ -398,7 +400,7 @@ theorem dec_spec {G : Mat n} (h : TwoLevelUnitary G) :
   have hs := Classical.choose_spec
     (S.dec_two wm hnil hcons h.1 (card_asupp h) (supportedOn_asupp G))
   simp only [dec, dif_pos h]
-  exact ⟨hs.1, fun W hW g hg => (hs.2 g hg).trans (asupp_subset hW)⟩
+  exact ⟨hs.1, fun W hW g hg => (hs.2.1 g hg).trans (asupp_subset hW)⟩
 
 /-- Translate a list of two-level unitaries (product taken left to right) into a word. -/
 noncomputable def tr : List (Mat n) → List γ
