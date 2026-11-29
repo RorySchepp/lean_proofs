@@ -1,4 +1,4 @@
-import LeanProofs.Archive.InnerProduct
+import LeanProofs.GaussRat.InnerProduct
 
 /-!
 # 2-integral Gaussian rationals and reduction mod `π = 1 + i`

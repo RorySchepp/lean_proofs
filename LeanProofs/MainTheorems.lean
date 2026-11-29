@@ -1,7 +1,5 @@
 import Mathlib
-import LeanProofs.Bridge
-import LeanProofs.ThreeWire.Circuits
-import LeanProofs.QuasiReflectionBridge
+import LeanProofs.Bridge.Bridge
 
 /-!
 # Two-level unitaries generate `U_n(ℚ(i))` — main statements

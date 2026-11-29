@@ -21,11 +21,25 @@ lake build
 
 - `LeanProofs/MainTheorems.lean` — frozen definitions and statements; each proof instantiates
   a generic theorem for the abstract gate system `Bridge.GateSys`.
-- `LeanProofs/Bridge.lean` — Theorems A and B for `GateSys` (avoids a circular import).
-- `LeanProofs/QuasiReflectionBridge.lean` — generation and the length-2 presentation by
-  quasi-reflections, for the abstract system `QSys` (from the archive's `QuasiReflection/`).
-- `LeanProofs/Archive/` — prior `GaussRat` development (generation by two-level unitaries and
-  the five-wire presentation), imported essentially unchanged.
+- `LeanProofs/Bridge/` — transfers the `GaussRat` results to abstract gate systems shaped
+  like the frozen definitions (this avoids a circular import):
+  - `Bridge` — the single file `MainTheorems.lean` imports; it re-exports the others and
+    `ThreeWire.Circuits`.
+  - `GateSys` — Theorems A and B for `GateSys`.
+  - `QuasiReflection` — generation and the length-2 presentation by quasi-reflections, for
+    the abstract system `QSys` (from `QuasiReflection/`).
+- The `GaussRat` development, over an explicit model of `ℚ(i)` (words are `List (Mat n)`
+  with `List.prod`, so the last letter acts first):
+  - `LeanProofs/GaussRat/` — the field `GaussRat` (`Basic`), vectors and inner products
+    (`InnerProduct`), supports and two-level unitaries (`Level`), the embedding into `ℂ`
+    (`Complex`).
+  - `LeanProofs/Words/` — words, `WordEquiv`, and presentations of the unitary group.
+  - `LeanProofs/Generation/` — Theorem A over `GaussRat`: two-level unitaries generate
+    (`NormalForm.main_list`), via 2-adic halving and Legendre's theorem.
+  - `LeanProofs/Relations/` — Theorem B over `GaussRat`: the five-wire relations `Equiv5`
+    are complete (`Main.equiv5_of_prod_eq`), by induction on the number of wires.
+  - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
+    length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
