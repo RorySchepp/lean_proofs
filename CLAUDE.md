@@ -36,8 +36,10 @@ lake build
   - `LeanProofs/Words/` — words, `WordEquiv`, and presentations of the unitary group.
   - `LeanProofs/Generation/` — Theorem A over `GaussRat`: two-level unitaries generate
     (`NormalForm.main_list`), via 2-adic halving and Legendre's theorem.
-  - `LeanProofs/Relations/` — Theorem B over `GaussRat`: the five-wire relations `Equiv5`
-    are complete (`Main.equiv5_of_prod_eq`), by induction on the number of wires.
+  - `LeanProofs/Relations/` — Theorem B over `GaussRat`: the relations `EquivK k` on `k` wires
+    are complete for `k ≥ 5` (`Main.equiv5_of_prod_eq`), and for `k = 4` given KEY
+    (`Main.equivK4_of_prod_eq`), by induction on the number of wires.  `KeyPush` holds the one
+    step that needs KEY with four wires.
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
@@ -45,6 +47,8 @@ lake build
   hypotheses: `Geometry` (good vectors, the path criterion), `Statement` (definitions,
   transport to standard `U₃`, `key_of_cert`), `Arithmetic` (the certificate via Dirichlet and
   local zeros), `Main` (`TwoLevel.key`).
+- `LeanProofs/FourWires.lean` — `TwoLevel.relations_four`: Theorem B with four wires (defines
+  `TwoLevel.EquivK`), assuming Legendre and `HasseMinkowski4`.
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),

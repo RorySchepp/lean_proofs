@@ -445,13 +445,16 @@ theorem generation (hL : GaussRat.Legendre) (M : Matrix (Fin n) (Fin n) ℂ)
   obtain ⟨l, hl, hp⟩ := GaussRat.main_list hL hU'
   exact ⟨S.tr wm hnil hcons l, by rw [S.wm_tr wm hnil hcons hl, hp, hmap]⟩
 
-/-- **Theorem B** for an abstract gate system and any relation with the closure
-properties of `≡₅`. -/
-theorem relations (hL : GaussRat.Legendre)
+/-- **Theorem B** with `k` wires for an abstract gate system and any relation with the
+closure properties of `≡₅` (with `k` in place of `5`), given Theorem B with `k` wires over
+`GaussRat` (`hE`). -/
+theorem relationsK (k : ℕ) (hk : 2 ≤ k)
+    (hE : ∀ {x y : List (Mat n)}, (∀ G ∈ x, TwoLevelUnitary G) → (∀ G ∈ y, TwoLevelUnitary G) →
+      x.prod = y.prod → GaussRat.EquivK k x y)
     (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
       (∃ j c hc hc1, g = S.mkPhase j c hc hc1))
     (R : List γ → List γ → Prop)
-    (hrw : ∀ (s s' : List γ) (T : Finset (Fin n)), T.card ≤ 5 → (∀ g ∈ s, S.wires g ⊆ T) →
+    (hrw : ∀ (s s' : List γ) (T : Finset (Fin n)), T.card ≤ k → (∀ g ∈ s, S.wires g ⊆ T) →
       (∀ g ∈ s', S.wires g ⊆ T) → wm s = wm s' → R s s')
     (hrefl : ∀ w, R w w) (hsymm : ∀ {w w'}, R w w' → R w' w)
     (htrans : ∀ {w w' w''}, R w w' → R w' w'' → R w w'')
@@ -484,13 +487,13 @@ theorem relations (hL : GaussRat.Legendre)
         rw [lift_cons, S.tr_append]; simp [tr]
       have hspec := S.dec_spec wm hnil hcons (hL2 g)
       have hg : R [g] (S.dec wm hnil hcons (L g)) :=
-        hrw _ _ (S.wires g) ((S.card_wires hcases g).trans (by norm_num))
+        hrw _ _ (S.wires g) ((S.card_wires hcases g).trans hk)
           (by simp) (hspec.2 _ (hLS g))
           (by rw [S.wm_single wm hnil hcons, hspec.1, hLmat])
       rw [e1, show g :: w = [g] ++ w from rfl]
       exact htrans (hright w hg) (hleft _ ih)
   -- words equivalent over `GaussRat` translate to related words
-  have fwd : ∀ x y, GaussRat.Equiv5 x y →
+  have fwd : ∀ x y, GaussRat.EquivK k x y →
       R (S.tr wm hnil hcons x) (S.tr wm hnil hcons y) := by
     intro x y hxy
     induction hxy with
@@ -508,8 +511,24 @@ theorem relations (hL : GaussRat.Legendre)
   have hprod : (lift w).prod = (lift w').prod := by
     exact Matrix.map_injective GaussRat.toComplex_injective
       (show (lift w).prod.map toC = (lift w').prod.map toC by rw [lift_prod, lift_prod, h])
-  have h5 := GaussRat.equiv5_of_prod_eq hL (lift_two w) (lift_two w') hprod
+  have h5 := hE (lift_two w) (lift_two w') hprod
   exact htrans (back w) (htrans (fwd _ _ h5) (hsymm (back w')))
+
+/-- **Theorem B** for an abstract gate system and any relation with the closure
+properties of `≡₅`. -/
+theorem relations (hL : GaussRat.Legendre)
+    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
+      (∃ j c hc hc1, g = S.mkPhase j c hc hc1))
+    (R : List γ → List γ → Prop)
+    (hrw : ∀ (s s' : List γ) (T : Finset (Fin n)), T.card ≤ 5 → (∀ g ∈ s, S.wires g ⊆ T) →
+      (∀ g ∈ s', S.wires g ⊆ T) → wm s = wm s' → R s s')
+    (hrefl : ∀ w, R w w) (hsymm : ∀ {w w'}, R w w' → R w' w)
+    (htrans : ∀ {w w' w''}, R w w' → R w' w'' → R w w'')
+    (hleft : ∀ (p : List γ) {w w'}, R w w' → R (p ++ w) (p ++ w'))
+    (hright : ∀ (q : List γ) {w w'}, R w w' → R (w ++ q) (w' ++ q))
+    (w w' : List γ) (h : wm w = wm w') : R w w' :=
+  S.relationsK wm hnil hcons 5 (by norm_num) (GaussRat.equiv5_of_prod_eq hL) hcases R hrw hrefl
+    hsymm htrans hleft hright w w' h
 
 end Words
 
