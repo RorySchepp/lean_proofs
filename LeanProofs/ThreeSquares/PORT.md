@@ -65,7 +65,6 @@ internal to `Ankeny.lean`.
 
 `Legendre.lean` (not ported, written for this repository) restates
 `GeometryOfNumbers.sum_three_squares_iff` as `GaussRat.legendre : GaussRat.Legendre` and as
-`GaussRat.legendreThreeSquares_nat`. `LeanProofs/Unconditional.lean` proves the frozen
-hypothesis `TwoLevel.LegendreThreeSquares`. It also gives Theorems A and B, the three- and
-four-wire theorems and KEY without that hypothesis, in the namespace `TwoLevel.Unconditional`.
-`MainTheorems.lean` is unchanged.
+`GaussRat.legendreThreeSquares_nat`. The main theorems in `LeanProofs/MainTheorems.lean` use it
+directly, so none of them has a hypothesis, and that file restates it as
+`TwoLevel.legendreThreeSquares`.

@@ -7,9 +7,8 @@ import LeanProofs.ThreeSquares.Main
 `GeometryOfNumbers.sum_three_squares_iff` (ported from arclabs561/geometry-of-numbers, see
 `LeanProofs/ThreeSquares/PORT.md`) proves Legendre's three-square theorem.  This file restates
 it as `GaussRat.Legendre`, the hypothesis used by Theorem A and KEY internally, and as
-`legendreThreeSquares_nat`, which has exactly the shape of the frozen
-`TwoLevel.LegendreThreeSquares` (that definition lives in `MainTheorems.lean`, so the
-statement with that name is in `LeanProofs/Unconditional.lean`).
+`legendreThreeSquares_nat`, which `MainTheorems.lean` restates as
+`TwoLevel.legendreThreeSquares`.
 -/
 
 namespace GaussRat

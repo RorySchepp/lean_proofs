@@ -15,7 +15,7 @@ over the explicit field `GaussRat` (a model of `ℚ(i)`):
 entries, with a specific gate set (two-wire quasi-reflections and one-wire
 phases, each with declared wires) and its own relation `≡₅`.
 
-Since `MainTheorems.lean` is frozen and imports this file, this file cannot import
+Since `MainTheorems.lean` imports this file, this file cannot import
 it.  So we prove the two theorems here for an *abstract* gate
 system `GateSys`, whose fields are exactly the shape of the gate data in
 `MainTheorems`; the proofs there just instantiate it.
