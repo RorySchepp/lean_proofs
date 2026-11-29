@@ -1,4 +1,5 @@
 import Mathlib
+import LeanProofs.Bridge
 
 /-!
 # Two-level unitaries generate `U_n(ℚ(i))` — main statements
@@ -159,13 +160,27 @@ in maps and phases whose matrix is `M`. -/
 theorem generation (hL : LegendreThreeSquares) {n : ℕ}
     (M : Matrix (Fin n) (Fin n) ℂ) (hM : IsGaussianUnitary M) :
     ∃ w : Word n, ⟦w⟧ₘ = M := by
-  sorry
+  exact Bridge.GateSys.generation
+    (⟨Gate.mat, Gate.wires, Gate.map, by intros; rfl, by intros; rfl, Gate.phase, by intros; rfl,
+      by intros; rfl⟩ : Bridge.GateSys n (Gate n))
+    Word.mat rfl (fun _ _ => rfl) (fun m _ h => hL m h) M hM.1 hM.2
 
 /-- **Theorem B (Relations).** Two words that are equal as matrices are related by
 `≡₅`.  So the gates, together with all relations among gates on at most five
 wires, present `U_n(ℚ(i))`. -/
 theorem relations (hL : LegendreThreeSquares) {n : ℕ} (w w' : Word n)
     (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : w ≡₅ w' := by
-  sorry
+  exact Bridge.GateSys.relations
+    (⟨Gate.mat, Gate.wires, Gate.map, by intros; rfl, by intros; rfl, Gate.phase, by intros; rfl,
+      by intros; rfl⟩ : Bridge.GateSys n (Gate n))
+    Word.mat rfl (fun _ _ => rfl) (fun m _ h => hL m h)
+    (fun g => by
+      cases g with
+      | map j k hjk a b hab ha hb μ hμ hμ1 =>
+        exact Or.inl ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, rfl⟩
+      | phase j c hc hc1 => exact Or.inr ⟨j, c, hc, hc1, rfl⟩)
+    Equiv5 (fun _ _ T hT hs hs' hm => Equiv5.rewrite T hT hs hs' hm) Equiv5.refl
+    (fun h => Equiv5.symm h) (fun h h' => Equiv5.trans h h')
+    (fun p _ _ h => Equiv5.append_left p h) (fun q _ _ h => Equiv5.append_right q h) w w' h
 
 end TwoLevel
