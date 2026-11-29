@@ -1,2 +1,1 @@
 import LeanProofs.MainTheorems
-import LeanProofs.ThreeWire.ShortWords

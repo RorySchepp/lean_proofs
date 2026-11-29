@@ -1,5 +1,6 @@
 import Mathlib
 import LeanProofs.Bridge
+import LeanProofs.ThreeWire.Circuits
 
 /-!
 # Two-level unitaries generate `U_n(ℚ(i))` — main statements
@@ -211,6 +212,18 @@ inductive EquivLen {n : ℕ} (L : ℕ) : Word n → Word n → Prop
 phases with the same matrix are related by relations of length at most 15. -/
 theorem relations_three_wires (hL : LegendreThreeSquares) (w w' : Word 3)
     (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : EquivLen 15 w w' := by
-  sorry
+  exact ThreeWire.relations_three
+    (⟨Gate.mat, Gate.wires, Gate.map, by intros; rfl, by intros; rfl, Gate.phase, by intros; rfl,
+      by intros; rfl⟩ : Bridge.GateSys 3 (Gate 3))
+    Word.mat rfl (fun _ _ => rfl) (fun m _ h => hL m h) (R := EquivLen 15)
+    ⟨fun _ _ hl hm => EquivLen.rewrite hl hm, EquivLen.refl, fun h => EquivLen.symm h,
+      fun h h' => EquivLen.trans h h', fun p _ _ h => EquivLen.append_left p h,
+      fun q _ _ h => EquivLen.append_right q h⟩
+    (fun g => by
+      cases g with
+      | map j k hjk a b hab ha hb μ hμ hμ1 =>
+        exact Or.inl ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, rfl⟩
+      | phase j c hc hc1 => exact Or.inr ⟨j, c, hc, hc1, rfl⟩)
+    w w' h
 
 end TwoLevel
