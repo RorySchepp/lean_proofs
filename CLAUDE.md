@@ -45,6 +45,11 @@ lake build
   hypotheses: `Geometry` (good vectors, the path criterion), `Statement` (definitions,
   transport to standard `U₃`, `key_of_cert`), `Arithmetic` (the certificate via Dirichlet and
   local zeros), `Main` (`TwoLevel.key`).
+- `LeanProofs/ThreeSquares/` — Legendre's three-square theorem, ported from
+  arclabs561/geometry-of-numbers (Ankeny's proof: Dirichlet + Minkowski); see `PORT.md` there for
+  provenance, license and the changes made. `Legendre` restates it as `GaussRat.legendre`.
+- `LeanProofs/Unconditional.lean` — proves the frozen hypothesis `TwoLevel.LegendreThreeSquares`
+  and states Theorems A, B, the three-wire theorem and KEY without it (`TwoLevel.Unconditional`).
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),
