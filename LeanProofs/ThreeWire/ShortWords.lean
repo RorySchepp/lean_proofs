@@ -218,7 +218,7 @@ theorem step_gate {x y : Fin 3 → GaussRat} (h : Step Finset.univ x y) :
   have hd0 : y - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hxy)
   have hμ : star (star (gateMu x y)) * star (gateMu x y) = 1 := by
     rw [star_star, mul_comm]; exact star_gateMu_mul_self hxy hi
-  obtain ⟨g, hg, -⟩ := S.exists_map_gate hpq hd hd0 hμ
+  obtain ⟨g, hg, -⟩ := S.exists_map_gate hpq hd hd0 hμ (star_gateMu_ne_one hxy hi)
   refine ⟨gate x y, gate_mem_unitaryGroup hxy hi, gate_mulVec hxy hi, [g], by simp, ?_⟩
   rw [S.wm_single wm hnil hcons, hg, gate, quasiRefl_conjTranspose]
 

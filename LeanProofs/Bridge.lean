@@ -11,14 +11,15 @@ The files under `LeanProofs/Archive/` prove, over the explicit field `GaussRat`
 * `GaussRat.equiv5_of_prod_eq`: two words in two-level unitaries with the same
   product are related by rewrites on at most five wires.
 
-`MainTheorems.lean` works instead with complex matrices with Gaussian-rational
+The main theorems (`LeanProofs/MainTheorems.lean`, with definitions in
+`LeanProofs/Defs.lean`) work instead with complex matrices with Gaussian-rational
 entries, with a specific gate set (two-wire quasi-reflections and one-wire
 phases, each with declared wires) and its own relation `≡₅`.
 
-Since `MainTheorems.lean` is frozen (only its two `sorry`s may be replaced), this
-file cannot import it.  So we prove the two theorems here for an *abstract* gate
+These proofs predate the split of the definitions into `Defs.lean`, so they are
+stated for an *abstract* gate
 system `GateSys`, whose fields are exactly the shape of the gate data in
-`MainTheorems`; the proofs there just instantiate it.
+`LeanProofs/Defs.lean`; `LeanProofs/MainProofs.lean` instantiates it.
 -/
 
 open Matrix
@@ -35,7 +36,7 @@ variable {n : ℕ}
 def IsGR (z : ℂ) : Prop :=
   ∃ a b : ℚ, z = (a : ℂ) + (b : ℂ) * Complex.I
 
-/-- Same as `TwoLevel.Gate.quasiReflection`. -/
+/-- Same as `TwoLevel.quasiReflection`. -/
 noncomputable def qr (v : Fin n → ℂ) (μ : ℂ) : Matrix (Fin n) (Fin n) ℂ :=
   1 + ((μ - 1) / (star v ⬝ᵥ v)) • vecMulVec v (star v)
 
@@ -198,19 +199,29 @@ theorem eq_diag_of_supportedOn_single {G : Mat n} (hU : G ∈ unitaryGroup (Fin 
   have := congrFun (diagonal_injective h1) j
   simpa using this
 
+/-- The inverse of `gate x y` (for `x ≠ y`) is not the identity: its eigenvalue
+`star (gateMu x y)` is not `1`. -/
+theorem star_gateMu_ne_one {x y : Fin n → GaussRat} (hne : x ≠ y)
+    (hxy : GaussRat.inner x x = GaussRat.inner y y) : star (GaussRat.gateMu x y) ≠ 1 := by
+  intro h
+  have h1 : GaussRat.gateMu x y = 1 := by rw [← star_star (GaussRat.gateMu x y), h, star_one]
+  have := GaussRat.gate_mulVec hne hxy
+  rw [GaussRat.gate, h1, GaussRat.quasiRefl_one, one_mulVec] at this
+  exact hne this
+
 /-! ## Abstract gate systems -/
 
-/-- The shape of the gate data in `MainTheorems`: maps on two wires and phases on one
+/-- The shape of the gate data in `Defs`: maps on two wires and phases on one
 wire, with their matrices and declared wires. -/
 structure GateSys (n : ℕ) (γ : Type) where
   mat : γ → Matrix (Fin n) (Fin n) ℂ
   wires : γ → Finset (Fin n)
   mkMap : ∀ (j k : Fin n), j ≠ k → ∀ a b : ℂ, (a ≠ 0 ∨ b ≠ 0) → IsGR a → IsGR b →
-    ∀ μ : ℂ, IsGR μ → ‖μ‖ = 1 → γ
-  mat_map : ∀ j k hjk a b hab ha hb μ hμ hμ1,
-    mat (mkMap j k hjk a b hab ha hb μ hμ hμ1) = qr (mv j k a b) μ
-  wires_map : ∀ j k hjk a b hab ha hb μ hμ hμ1,
-    wires (mkMap j k hjk a b hab ha hb μ hμ hμ1) = {j, k}
+    ∀ μ : ℂ, IsGR μ → ‖μ‖ = 1 → μ ≠ 1 → γ
+  mat_map : ∀ j k hjk a b hab ha hb μ hμ hμ1 hμne,
+    mat (mkMap j k hjk a b hab ha hb μ hμ hμ1 hμne) = qr (mv j k a b) μ
+  wires_map : ∀ j k hjk a b hab ha hb μ hμ hμ1 hμne,
+    wires (mkMap j k hjk a b hab ha hb μ hμ hμ1 hμne) = {j, k}
   mkPhase : ∀ (j : Fin n) (c : ℂ), IsGR c → ‖c‖ = 1 → γ
   mat_phase : ∀ j c hc hc1, mat (mkPhase j c hc hc1) = ph j c
   wires_phase : ∀ j c hc hc1, wires (mkPhase j c hc hc1) = {j}
@@ -220,7 +231,8 @@ namespace GateSys
 variable {γ : Type} (S : GateSys n γ)
 
 theorem exists_map_gate {j k : Fin n} (hjk : j ≠ k) {d : Fin n → GaussRat}
-    (hd : GaussRat.supp d ⊆ {j, k}) (hd0 : d ≠ 0) {μ : GaussRat} (hμ : star μ * μ = 1) :
+    (hd : GaussRat.supp d ⊆ {j, k}) (hd0 : d ≠ 0) {μ : GaussRat} (hμ : star μ * μ = 1)
+    (hμne : μ ≠ 1) :
     ∃ g : γ, S.mat g = (GaussRat.quasiRefl d μ).map toC ∧ S.wires g = {j, k} := by
   have hout : ∀ i, i ≠ j → i ≠ k → d i = 0 := fun i hij hik =>
     GaussRat.eq_zero_of_not_mem_supp hd (by simp [hij, hik])
@@ -235,7 +247,8 @@ theorem exists_map_gate {j k : Fin n} (hjk : j ≠ k) {d : Fin n → GaussRat}
     · subst hik; exact (map_eq_zero_iff _ GaussRat.toComplex_injective).mp h.2
     exact hout i hij hik
   refine ⟨S.mkMap j k hjk (toC (d j)) (toC (d k)) hab (isGR_toC _) (isGR_toC _) (toC μ)
-    (isGR_toC _) (norm_toC_eq_one hμ), ?_, S.wires_map ..⟩
+    (isGR_toC _) (norm_toC_eq_one hμ)
+    (fun h => hμne (GaussRat.toComplex_injective (by rw [h, map_one]))), ?_, S.wires_map ..⟩
   rw [S.mat_map, map_quasiRefl]
   congr 1
   funext i
@@ -255,10 +268,11 @@ theorem exists_phase_gate (j : Fin n) {c : GaussRat} (hc : star c * c = 1) :
 /-- Every gate is the image of a two-level unitary over `GaussRat` supported on its
 declared wires. -/
 theorem lift_gate
-    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
+    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1 hμne,
+        g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1 hμne) ∨
       (∃ j c hc hc1, g = S.mkPhase j c hc hc1)) (g : γ) :
     ∃ G : Mat n, TwoLevelUnitary G ∧ SupportedOn G (S.wires g) ∧ G.map toC = S.mat g := by
-  rcases hcases g with ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, rfl⟩ | ⟨j, c, hc, hc1, rfl⟩
+  rcases hcases g with ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, -, rfl⟩ | ⟨j, c, hc, hc1, rfl⟩
   · obtain ⟨a', rfl⟩ := exists_of_isGR ha
     obtain ⟨b', rfl⟩ := exists_of_isGR hb
     obtain ⟨μ', rfl⟩ := exists_of_isGR hμ
@@ -285,9 +299,10 @@ theorem lift_gate
     rw [S.mat_phase, map_diag_update]
 
 theorem card_wires
-    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
+    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1 hμne,
+        g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1 hμne) ∨
       (∃ j c hc hc1, g = S.mkPhase j c hc hc1)) (g : γ) : (S.wires g).card ≤ 2 := by
-  rcases hcases g with ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, rfl⟩ | ⟨j, c, hc, hc1, rfl⟩
+  rcases hcases g with ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, -, rfl⟩ | ⟨j, c, hc, hc1, rfl⟩
   · rw [S.wires_map]; exact Finset.card_le_two
   · rw [S.wires_phase]; simp
 
@@ -375,7 +390,7 @@ theorem dec_two {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Fins
   have hμ : star (star (GaussRat.gateMu x (GaussRat.e k))) * star (GaussRat.gateMu x (GaussRat.e k))
       = 1 := by
     rw [star_star, mul_comm]; exact GaussRat.star_gateMu_mul_self hne hxy
-  obtain ⟨g, hg, hgw⟩ := S.exists_map_gate hjk hdsupp hd0 hμ
+  obtain ⟨g, hg, hgw⟩ := S.exists_map_gate hjk hdsupp hd0 hμ (star_gateMu_ne_one hne hxy)
   refine ⟨u ++ [g], ?_, ?_, by simp; omega⟩
   · have hQinv : Qᴴ = GaussRat.quasiRefl (GaussRat.e k - x)
         (star (GaussRat.gateMu x (GaussRat.e k))) := GaussRat.quasiRefl_conjTranspose _ _
@@ -448,7 +463,8 @@ theorem generation (hL : GaussRat.Legendre) (M : Matrix (Fin n) (Fin n) ℂ)
 /-- **Theorem B** for an abstract gate system and any relation with the closure
 properties of `≡₅`. -/
 theorem relations (hL : GaussRat.Legendre)
-    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
+    (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1 hμne,
+        g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1 hμne) ∨
       (∃ j c hc hc1, g = S.mkPhase j c hc hc1))
     (R : List γ → List γ → Prop)
     (hrw : ∀ (s s' : List γ) (T : Finset (Fin n)), T.card ≤ 5 → (∀ g ∈ s, S.wires g ⊆ T) →

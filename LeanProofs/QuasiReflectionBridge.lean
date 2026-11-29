@@ -8,7 +8,7 @@ The archive (`LeanProofs/Archive/QuasiReflection/`) proves over `GaussRat` that 
 quasi-reflections generate `U_n(ℚ(i))` (`exists_qr_word`) and that any two words in them
 with the same product are related by the length-2 relations `Table1`
 (`tequiv_of_prod_eq`).  As for Theorems A and B, we transfer these to an abstract system
-of quasi-reflection gates `QSys`, whose shape matches `QGate` in `MainTheorems`.
+of quasi-reflection gates `QSys`, whose shape matches `QGate` in `Defs`.
 -/
 
 open Matrix
@@ -94,7 +94,7 @@ theorem isGR_star {z : ℂ} (h : IsGR z) : IsGR (star z) := by
 
 /-! ## Abstract quasi-reflection gates -/
 
-/-- The shape of `QGate` in `MainTheorems`. -/
+/-- The shape of `QGate` in `Defs`. -/
 structure QSys (n : ℕ) (γ : Type) where
   v : γ → Fin n → ℂ
   μ : γ → ℂ

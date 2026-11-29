@@ -5,7 +5,7 @@ import LeanProofs.ThreeWire.ShortWords
 # Circuit rewriting: relations among 3-wire circuits have length at most 15
 
 For an abstract gate system on three wires (`GateSys 3 γ`, the shape of the gates of
-`MainTheorems`), with circuits read left to right:
+`Defs`), with circuits read left to right:
 
 * the **normal-form circuit** of `U = t₁ ⋯ t_m · c` is `ω(c)` followed by the layer
   circuits of `t_m, …, t₁`, where `ω(c)` has at most 5 gates and each layer at most 2;
@@ -406,7 +406,8 @@ theorem absorb {l : List (Bool × Mat 3)} {c : Mat 3} (hn : IsNF l c) {G : Mat 3
     exact hR.trans (hR.right _ (hR.right _ hR1)) (hR.trans (hR.right _ hR2) hR3)
 
 variable
-  (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
+  (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1 hμne,
+        g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1 hμne) ∨
     (∃ j c hc hc1, g = S.mkPhase j c hc hc1))
 include hcases hL
 

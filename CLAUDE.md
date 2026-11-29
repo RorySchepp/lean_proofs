@@ -4,10 +4,13 @@ Lean 4 + Mathlib formalisation of "Two-level unitaries generate U_n(Q(i))".
 
 ## Rules
 
-- `LeanProofs/MainTheorems.lean` is **frozen**. All of its theorems
-  (`TwoLevel.generation`, `TwoLevel.relations`, `TwoLevel.relations_three_wires`,
-  `TwoLevel.quasiRefl_generation`, `TwoLevel.quasiRefl_relations`) are proved; do not change anything in it (definitions, statements, docstrings, notation,
-  imports or proofs) unless the user asks.
+- `LeanProofs/Defs.lean` and `LeanProofs/MainTheorems.lean` are **frozen**: they hold the
+  definitions and the statements of the main theorems (`TwoLevel.generation`,
+  `TwoLevel.relations`, `TwoLevel.relations_three_wires`, `TwoLevel.quasiRefl_generation`,
+  `TwoLevel.quasiRefl_relations`), all proved.  Do not change anything in them
+  (definitions, statements, docstrings, notation, imports or proofs) unless the user asks.
+- `Defs.lean` imports only Mathlib.  Each theorem in `MainTheorems.lean` is a one-line
+  call to its proof in `LeanProofs/MainProofs.lean`.
 - Put all supporting definitions and lemmas in other files under `LeanProofs/`.
 
 ## Build
@@ -19,9 +22,12 @@ lake build
 
 ## Layout
 
-- `LeanProofs/MainTheorems.lean` — frozen definitions and statements; each proof instantiates
-  a generic theorem for the abstract gate system `Bridge.GateSys`.
-- `LeanProofs/Bridge.lean` — Theorems A and B for `GateSys` (avoids a circular import).
+- `LeanProofs/Defs.lean` — frozen definitions (gates, words, `RewriteClosure`, `≡₅`,
+  `EquivLen`, quasi-reflections, `QEquiv`, `LegendreThreeSquares`).
+- `LeanProofs/MainTheorems.lean` — frozen statements of the main theorems.
+- `LeanProofs/MainProofs.lean` — proves them by instantiating the generic theorems for the
+  abstract systems `Bridge.GateSys` and `Bridge.QSys` at the gates of `Defs`.
+- `LeanProofs/Bridge.lean` — Theorems A and B for the abstract gate system `GateSys`.
 - `LeanProofs/QuasiReflectionBridge.lean` — generation and the length-2 presentation by
   quasi-reflections, for the abstract system `QSys` (from the archive's `QuasiReflection/`).
 - `LeanProofs/Archive/` — prior `GaussRat` development (generation by two-level unitaries and
