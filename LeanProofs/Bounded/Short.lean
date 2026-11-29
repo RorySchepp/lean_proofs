@@ -307,4 +307,51 @@ theorem short_level_one {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) GaussRat) (
     rw [← Matrix.mul_assoc, Matrix.mul_assoc _ _ W₂.prod, unitary_ct_mul hW₂U, Matrix.mul_one,
       ← Matrix.mul_assoc, unitary_ct_mul hW₁U, Matrix.one_mul]
 
+/-- A unit vector of level `ℓ` reaches `e₃` in at most `2 ℓ + 6` moves. -/
+theorem steer_level (ℓ : ℕ) {x : Fin 4 → GaussRat} (hx : IsUnitVec x)
+    (hint : ∀ i, IsInt (piG ^ ℓ * x i)) : RN Finset.univ (2 * ℓ + 6) x (GaussRat.e 3) := by
+  obtain ⟨x', h₁, -, hint'⟩ := rounds (S := Finset.univ) ℓ hx (Finset.subset_univ _) hint
+  have h₁' : RN Finset.univ (2 * ℓ) x x' := h₁.mono (by simp; omega)
+  exact h₁'.trans (steer4 (h₁.unit hx) hint')
+
+/-- **Short words.**  A unitary on four wires with `πˡ g` integral is a product of at most
+`5 ℓ + 16` two-level unitaries. -/
+theorem short_level (ℓ : ℕ) {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) GaussRat) (hg : LevLe ℓ g) :
+    ∃ l : List (Mat 4), l.length ≤ 5 * ℓ + 16 ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod = g := by
+  -- column `3`
+  have hx : IsUnitVec (g *ᵥ GaussRat.e 3) := isUnitVec_unitary hU (isUnitVec_single 3)
+  obtain ⟨W₁, hl₁, hW₁, hW₁x⟩ := (steer_level ℓ hx fun i => by
+    rw [TwoLevel.Bridge.mulVec_e_apply]; simpa using hg i 3).word
+  have hW₁U : W₁.prod ∈ unitaryGroup (Fin 4) GaussRat := OnW.prod_mem hW₁
+  set g₁ := W₁.prod * g
+  have hg₁U : g₁ ∈ unitaryGroup (Fin 4) GaussRat := Submonoid.mul_mem _ hW₁U hU
+  have hfix₁ : g₁ *ᵥ GaussRat.e 3 = GaussRat.e 3 := by rw [← mulVec_mulVec, hW₁x]
+  have hlev₁ : LevLe (2 * ℓ + 6 + ℓ) g₁ :=
+    ((levLe_list_prod fun G hG => twoLevel_levLe (hW₁ G hG).1).mono hl₁).mul hg
+  have hS₁ := TwoLevel.Bridge.supportedOn_erase hg₁U (supportedOn_univ g₁) hfix₁
+  -- column `2`, on wires `0, 1, 2`
+  have hx₂ : IsUnitVec (g₁ *ᵥ GaussRat.e 2) := isUnitVec_unitary hg₁U (isUnitVec_single 2)
+  have h3 : (g₁ *ᵥ GaussRat.e 2) 3 = 0 := by
+    rw [TwoLevel.Bridge.mulVec_e_apply, hS₁ 3 2 (Or.inl (by simp))]; rfl
+  obtain ⟨W₂, hl₂, hW₂, hW₂x⟩ := (steer_three_wires (2 * ℓ + 6 + ℓ) hx₂ h3 fun i => by
+    rw [TwoLevel.Bridge.mulVec_e_apply]; exact hlev₁ i 2).word
+  have hW₂U : W₂.prod ∈ unitaryGroup (Fin 4) GaussRat := OnW.prod_mem hW₂
+  set g₂ := W₂.prod * g₁
+  have hg₂U : g₂ ∈ unitaryGroup (Fin 4) GaussRat := Submonoid.mul_mem _ hW₂U hg₁U
+  have hfix₂ : g₂ *ᵥ GaussRat.e 2 = GaussRat.e 2 := by rw [← mulVec_mulVec, hW₂x]
+  have hS₂ := TwoLevel.Bridge.supportedOn_erase hg₂U ((OnW.prod_supportedOn hW₂).mul hS₁) hfix₂
+  have hg₂ : TwoLevelUnitary g₂ := ⟨hg₂U, _, by decide, hS₂⟩
+  -- assemble
+  refine ⟨(W₁.map (·ᴴ)).reverse ++ (W₂.map (·ᴴ)).reverse ++ [g₂], by simp; omega, ?_, ?_⟩
+  · intro G hG
+    simp only [List.mem_append, List.mem_reverse, List.mem_map, List.mem_singleton] at hG
+    rcases hG with (⟨G', hG', rfl⟩ | ⟨G', hG', rfl⟩) | rfl
+    · exact twoLevel_conjTranspose (hW₁ G' hG').1
+    · exact twoLevel_conjTranspose (hW₂ G' hG').1
+    · exact hg₂
+  · rw [List.prod_append, List.prod_append, List.prod_singleton, prod_ct, prod_ct]
+    simp only [g₂, g₁]
+    rw [← Matrix.mul_assoc, Matrix.mul_assoc _ _ W₂.prod, unitary_ct_mul hW₂U, Matrix.mul_one,
+      ← Matrix.mul_assoc, unitary_ct_mul hW₁U, Matrix.one_mul]
+
 end TwoLevel.Bounded
