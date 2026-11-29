@@ -43,18 +43,20 @@ lake build
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
-  by its two-level elements), with Legendre and Hasse–Minkowski (`HasseMinkowski4`) as
-  hypotheses: `Geometry` (good vectors, the path criterion), `Statement` (definitions,
-  transport to standard `U₃`, `key_of_cert`), `Arithmetic` (the certificate via Dirichlet and
-  local zeros), `Main` (`TwoLevel.key`).
+  by its two-level elements), with Legendre's three-square theorem as the only hypothesis:
+  `Geometry` (good vectors, the path criterion), `Statement` (definitions, transport to
+  standard `U₃`, `key_of_cert`), `Arithmetic` (norms, the quaternary form), `Ternary`
+  (Legendre's theorem on ternary forms, by pigeonhole), `Global` (a rational zero of the
+  quaternary form via Dirichlet and quadratic reciprocity, and the certificate), `Main`
+  (`TwoLevel.key`).
 - `LeanProofs/FourWires.lean` — `TwoLevel.relations_four`: Theorem B with four wires (defines
-  `TwoLevel.EquivK`), assuming Legendre and `HasseMinkowski4`.
+  `TwoLevel.EquivK`), assuming only Legendre's three-square theorem.
 - `LeanProofs/ThreeSquares/` — Legendre's three-square theorem, ported from
   arclabs561/geometry-of-numbers (Ankeny's proof: Dirichlet + Minkowski); see `PORT.md` there for
   provenance, license and the changes made. `Legendre` restates it as `GaussRat.legendre`.
 - `LeanProofs/Unconditional.lean` — proves the frozen hypothesis `TwoLevel.LegendreThreeSquares`
   and states Theorems A, B, the three- and four-wire theorems and KEY without it
-  (`TwoLevel.Unconditional`).
+  (`TwoLevel.Unconditional`); none of them has a remaining hypothesis.
 - `LeanProofs/ThreeWire/` — the three-wire, length-15 theorem, as a circuit argument:
   `Integral` (2-integral arithmetic, reduction mod π), `Cosets`/`CosetCorollary` (coset
   decompositions of `A`, `B`), `WiresOneTwo` (unitaries on wires 1,2 preserve `V`),

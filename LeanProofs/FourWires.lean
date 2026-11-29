@@ -13,8 +13,7 @@ wires `q, r, r₁, r₂` that fixes the column vector `V c` must be pushed throu
 (`TwoLevel.key`, in `Key/Main`) into unitaries on `{r₁, r₂}`, `{q, r, r₁}` or `{q, r, r₂}` fixing
 `V c`, each of which is pushed through by a rewrite on four wires (`Relations/KeyPush`).
 
-Hypotheses: Legendre's three-square theorem (as for the main theorems) and, through KEY, the
-Hasse–Minkowski theorem for diagonal quaternary forms (`GaussRat.Key.HasseMinkowski4`).
+Hypothesis: Legendre's three-square theorem, as for the main theorems.
 -/
 
 namespace TwoLevel
@@ -33,13 +32,13 @@ inductive EquivK {n : ℕ} (k : ℕ) : Word n → Word n → Prop
 
 /-- **Theorem B with four wires.**  Two words that are equal as matrices are related by
 rewrites on at most four wires. -/
-theorem relations_four (hL : LegendreThreeSquares) (hHM : GaussRat.Key.HasseMinkowski4) {n : ℕ}
-    (w w' : Word n) (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : EquivK 4 w w' := by
+theorem relations_four (hL : LegendreThreeSquares) {n : ℕ} (w w' : Word n)
+    (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) : EquivK 4 w w' := by
   exact Bridge.GateSys.relationsK
     (⟨Gate.mat, Gate.wires, Gate.map, by intros; rfl, by intros; rfl, Gate.phase, by intros; rfl,
       by intros; rfl⟩ : Bridge.GateSys n (Gate n))
     Word.mat rfl (fun _ _ => rfl) 4 (by norm_num)
-    (GaussRat.equivK4_of_prod_eq (fun m _ h => hL m h) fun _ hN => key hL hHM hN)
+    (GaussRat.equivK4_of_prod_eq (fun m _ h => hL m h) fun _ hN => key hL hN)
     (fun g => by
       cases g with
       | map j k hjk a b hab ha hb μ hμ hμ1 =>
