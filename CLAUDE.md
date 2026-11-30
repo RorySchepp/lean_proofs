@@ -51,11 +51,11 @@ lake build
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Bounded/` — four-wire relations of bounded length (`Bounded.four :
-  GaussRat.FourW 48`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
+  GaussRat.FourW 44`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
   counts a two-level unitary as 1 or 2 gates, `Generation/Weight` has `IsGt`, `wt`, `wlen`),
   `Peak` (abstract peak reduction), `PeakSq` (peak reduction with squares and letter costs),
   `Level`/`Short`/`ShortW`/`RoundW` (unitaries of 2-adic level `ℓ` are `≤ 5ℓ+16` two-level
-  unitaries, `≤ 4ℓ+12` gates, since each integralizing round has level one and three-wire steering works at level 3, `Steer3`), `Lattice`
+  unitaries, `≤ 4ℓ+10` gates: each integralizing round has level one, a low-level row is steered from the right, and three-wire steering works at level 3, `Steer3`), `Lattice`
   (`O2`, hermitian duals), `E0`/`Step` (the base lattice and the step lattice), `Codes`,
   `Neighbours`, `NbrCert*`, `Near1` (two-level unitaries are 1-close to `E0`),
   `CodesData`/`CodesAll`/`OddCert*`/`OddRealize` (the 105 odd self-dual neighbours of `E0` are
