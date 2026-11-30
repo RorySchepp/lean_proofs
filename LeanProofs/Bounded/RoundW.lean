@@ -1,5 +1,6 @@
 import LeanProofs.Bounded.ShortW
 import LeanProofs.Bounded.StepWords
+import LeanProofs.Bounded.Steer3
 
 /-!
 # Integralizing rounds have level one
@@ -12,7 +13,8 @@ to `e₃` by a word of level `ℓ + 5` (`steer_level_w`), and the second column 
 level `2 ℓ + 5` instead of `3 ℓ + 6`:
 
 * `short_level_w4`: a unitary on four wires with `πˡ g` integral has a word of weight at most
-  `4 ℓ + 16`.
+  `4 ℓ + 13`: the second column, of level `2 ℓ + 5`, needs only `2 ℓ + 2` rounds before the
+  three-wire steering, which works at level `3` (`Steer3.lean`).
 -/
 
 namespace TwoLevel.Bounded
@@ -268,10 +270,10 @@ theorem steer_level_w (ℓ : ℕ) {x : Fin 4 → GaussRat} (hx : IsUnitVec x)
   · rw [List.prod_append, ← mulVec_mulVec, h4, hw₂]
 
 /-- **Short words, in gates, with level-one rounds.**  A unitary on four wires with `πˡ g`
-integral is a product of two-level unitaries of total weight at most `4 ℓ + 16`. -/
+integral is a product of two-level unitaries of total weight at most `4 ℓ + 13`. -/
 theorem short_level_w4 (ℓ : ℕ) {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) GaussRat)
     (hg : LevLe ℓ g) :
-    ∃ l : List (Mat 4), wlen l ≤ 4 * ℓ + 16 ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod = g := by
+    ∃ l : List (Mat 4), wlen l ≤ 4 * ℓ + 13 ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod = g := by
   -- column `3`
   have hx : IsUnitVec (g *ᵥ GaussRat.e 3) := isUnitVec_unitary hU (isUnitVec_single 3)
   obtain ⟨W₁, hl₁, hW₁, hlevW₁, hW₁x⟩ := steer_level_w ℓ hx fun i => by
@@ -287,8 +289,9 @@ theorem short_level_w4 (ℓ : ℕ) {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) 
   have hx₂ : IsUnitVec (g₁ *ᵥ GaussRat.e 2) := isUnitVec_unitary hg₁U (isUnitVec_single 2)
   have h3 : (g₁ *ᵥ GaussRat.e 2) 3 = 0 := by
     rw [TwoLevel.Bridge.mulVec_e_apply, hS₁ 3 2 (Or.inl (by simp))]; rfl
-  obtain ⟨W₂, hl₂, hW₂, hW₂x⟩ := (steer_three_wires (ℓ + 5 + ℓ) hx₂ h3 fun i => by
-    rw [TwoLevel.Bridge.mulVec_e_apply]; exact hlev₁ i 2).wordG
+  obtain ⟨W₂, hl₂, hW₂, hW₂x⟩ := (steer_three_wires3 (2 * ℓ + 2) hx₂ h3 fun i => by
+    rw [TwoLevel.Bridge.mulVec_e_apply, show 2 * ℓ + 2 + 3 = ℓ + 5 + ℓ by omega]
+    exact hlev₁ i 2).wordG
   have hW₂' : OnW (Finset.univ.erase 3) W₂ := fun G hG => ⟨(hW₂ G hG).1, (hW₂ G hG).2.1⟩
   have hW₂U : W₂.prod ∈ unitaryGroup (Fin 4) GaussRat := OnW.prod_mem hW₂'
   set g₂ := W₂.prod * g₁
