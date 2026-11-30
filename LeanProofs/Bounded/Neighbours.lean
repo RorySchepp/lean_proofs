@@ -120,11 +120,14 @@ theorem exists_code {u : V4} (hu : u ∈ Lstd) : ∃ c < 256, Cong2 u (cvec c) :
 
 /-! ### Neighbour lattices and their code sets -/
 
-/-- The hypotheses on a neighbour lattice `Z` of `E0`. -/
-structure NbrHyp (Z : Submodule O2 V4) : Prop where
+/-- The hypotheses on a self-dual neighbour lattice `Z` of `E0`. -/
+structure NbrHyp0 (Z : Submodule O2 V4) : Prop where
   lo : actM piM E0 ≤ Z
   hi : Z ≤ actM piIM E0
   sd : hdual Z = Z
+
+/-- The hypotheses on an even self-dual neighbour lattice `Z` of `E0`. -/
+structure NbrHyp (Z : Submodule O2 V4) : Prop extends NbrHyp0 Z where
   ev : IsEvenL Z
 
 /-- The codes of `π Z` modulo `2 E0`. -/
@@ -132,7 +135,7 @@ def SZ (Z : Submodule O2 V4) (c : ℕ) : Prop := c < 256 ∧ piIM *ᵥ (eB *ᵥ 
 
 theorem piInv_two : piInv * 2 = piG * -I := by ext <;> simp [piInv, piG, I]
 
-theorem two_shift_mem {Z : Submodule O2 V4} (hZ : NbrHyp Z) {w : V4} (hw : w ∈ Lstd) :
+theorem two_shift_mem {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {w : V4} (hw : w ∈ Lstd) :
     piIM *ᵥ (eB *ᵥ ((2 : GaussRat) • w)) ∈ Z := by
   apply hZ.lo
   refine ⟨eB *ᵥ ((-I) • w), mem_E0.2 ?_, ?_⟩
@@ -142,19 +145,19 @@ theorem two_shift_mem {Z : Submodule O2 V4} (hZ : NbrHyp Z) {w : V4} (hw : w ∈
     rw [piM, piIM, sM_mulVec, sM_mulVec, mulVec_smul, mulVec_smul, smul_smul, smul_smul,
       piInv_two]
 
-theorem mem_iff_of_cong {Z : Submodule O2 V4} (hZ : NbrHyp Z) {u v : V4} (h : Cong2 u v) :
+theorem mem_iff_of_cong {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {u v : V4} (h : Cong2 u v) :
     piIM *ᵥ (eB *ᵥ u) ∈ Z ↔ piIM *ᵥ (eB *ᵥ v) ∈ Z := by
   obtain ⟨w, hw, rfl⟩ := h
   rw [mulVec_add, mulVec_add]
   exact Submodule.add_mem_iff_left _ (two_shift_mem hZ hw)
 
-theorem SZ_xor {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c d : ℕ} (hc : SZ Z c) (hd : SZ Z d) :
+theorem SZ_xor {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {c d : ℕ} (hc : SZ Z c) (hd : SZ Z d) :
     SZ Z (c ^^^ d) := by
   refine ⟨Nat.xor_lt_two_pow (n := 8) hc.1 hd.1, ?_⟩
   rw [← mem_iff_of_cong hZ (cong_xor c d), mulVec_add, mulVec_add]
   exact Z.add_mem hc.2 hd.2
 
-theorem SZ_ti {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c : ℕ} (hc : SZ Z c) : SZ Z (ti c) := by
+theorem SZ_ti {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {c : ℕ} (hc : SZ Z c) : SZ Z (ti c) := by
   have hlt : ti c < 256 := by
     have : ((List.range 256).all fun c => decide (ti c < 256)) = true := by decide +kernel
     simp only [List.all_eq_true, List.mem_range, decide_eq_true_eq] at this
@@ -184,7 +187,7 @@ theorem int_even_of_half {n : ℤ} (h : IsIntQ ((n : ℚ) / 2)) : n % 2 = 0 := b
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at this
   omega
 
-theorem SZ_iso {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c d : ℕ} (hc : SZ Z c) (hd : SZ Z d) :
+theorem SZ_iso {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {c d : ℕ} (hc : SZ Z c) (hd : SZ Z d) :
     BZ c d = true := by
   have h := (hZ.sd.ge hc.2) _ hd.2
   rw [dot_lift] at h
@@ -212,7 +215,7 @@ theorem SZ_sing {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c : ℕ} (hc : SZ Z c) : 
   simp only [Q, beq_iff_eq]
   omega
 
-theorem SZ_max {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c : ℕ} (hc : c < 256)
+theorem SZ_max {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {c : ℕ} (hc : c < 256)
     (h : ∀ s, SZ Z s → BZ c s = true) : SZ Z c := by
   refine ⟨hc, ?_⟩
   rw [← hZ.sd]
@@ -256,7 +259,7 @@ theorem SZ_max {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c : ℕ} (hc : c < 256)
 code sets. -/
 theorem exists_nbrData {Z : Submodule O2 V4} (hZ : NbrHyp Z) :
     ∃ p ∈ nbrData, ∀ g ∈ p.2, SZ Z g :=
-  classify (SZ Z) (fun _ h => h.1) (fun _ _ => SZ_xor hZ) (fun _ => SZ_ti hZ)
-    (fun _ _ => SZ_iso hZ) (fun _ => SZ_sing hZ) (fun _ hc h => SZ_max hZ hc h)
+  classify (SZ Z) (fun _ h => h.1) (fun _ _ => SZ_xor hZ.1) (fun _ => SZ_ti hZ.1)
+    (fun _ _ => SZ_iso hZ.1) (fun _ => SZ_sing hZ) (fun _ hc h => SZ_max hZ.1 hc h)
 
 end TwoLevel.Bounded

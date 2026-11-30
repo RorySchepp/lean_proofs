@@ -1,5 +1,6 @@
 import LeanProofs.GaussRat.Complex
 import LeanProofs.Relations.Main
+import LeanProofs.Generation.Weight
 
 /-!
 # Bridge from the `GaussRat` development to the statements in `MainTheorems`
@@ -150,6 +151,25 @@ theorem asupp_subset {G : Mat n} {W : Finset (Fin n)} (h : SupportedOn G W) : as
   rcases hb with hb | hb
   · exact hb (h a b (Or.inl haW))
   · exact hb (h b a (Or.inr haW))
+
+/-- A nontrivial quasi-reflection moves every coordinate of its vector. -/
+theorem supp_subset_asupp {d : Fin n → GaussRat} {μ : GaussRat}
+    (h1 : GaussRat.quasiRefl d μ ≠ 1) : GaussRat.supp d ⊆ asupp (GaussRat.quasiRefl d μ) := by
+  intro i hi
+  by_contra hia
+  have hii := supportedOn_asupp (GaussRat.quasiRefl d μ) i i (Or.inl hia)
+  rw [GaussRat.quasiRefl_apply, add_eq_left] at hii
+  have hdi : d i ≠ 0 := GaussRat.mem_supp.mp hi
+  have hd0 : d ≠ 0 := fun h => hdi (by rw [h]; rfl)
+  have hD := GaussRat.inner_self_ne_zero hd0
+  have hsd : star (d i) ≠ 0 := by rwa [ne_eq, star_eq_zero]
+  rcases mul_eq_zero.mp hii with h | h
+  · rcases div_eq_zero_iff.mp h with h | h
+    · apply h1
+      rw [sub_eq_zero.mp h]
+      simp [GaussRat.quasiRefl]
+    · exact hD h
+  · exact mul_ne_zero hdi hsd h
 
 theorem card_asupp {G : Mat n} (h : TwoLevelUnitary G) : (asupp G).card ≤ 2 := by
   obtain ⟨-, S, hS, hG⟩ := h
@@ -386,21 +406,56 @@ theorem dec_two {G : Mat n} (hU : G ∈ unitaryGroup (Fin n) GaussRat) {T : Fins
     · exact hw g' h
     · rw [List.mem_singleton.mp h, hgw]
 
+/-- A two-level unitary is a word of at most `wt G` gates (one when it is a gate) on its actual
+support. -/
+theorem dec_wt {G : Mat n} (h : TwoLevelUnitary G) :
+    ∃ u : List γ, wm u = G.map toC ∧ (∀ g ∈ u, S.wires g ⊆ asupp G) ∧ u.length ≤ GaussRat.wt G := by
+  classical
+  by_cases hG : GaussRat.IsGt G
+  · rw [GaussRat.wt_of_isGt hG]
+    by_cases hc : (asupp G).card ≤ 1
+    · exact S.dec_one wm hnil hcons h.1 hc (supportedOn_asupp G)
+    obtain ⟨d, μ, hμ, hd, rfl⟩ := hG
+    have h1 : GaussRat.quasiRefl d μ ≠ 1 := by
+      rintro h1; rw [h1] at hc
+      apply hc
+      have : asupp (1 : Mat n) = ∅ := Finset.subset_empty.mp
+        (asupp_subset (fun a b _ => rfl))
+      simp [this]
+    have hsub := supp_subset_asupp h1
+    have hsub' := asupp_subset (GaussRat.quasiRefl_supportedOn_supp d μ)
+    have heq : GaussRat.supp d = asupp (GaussRat.quasiRefl d μ) := le_antisymm hsub hsub'
+    have h2 : (GaussRat.supp d).card = 2 := by rw [heq] at hd ⊢; omega
+    obtain ⟨j, k, hjk, hjk'⟩ := Finset.card_eq_two.mp h2
+    have hd0 : d ≠ 0 := by
+      intro h0; rw [h0] at h2; simp [GaussRat.supp] at h2
+    obtain ⟨g, hg, hgw⟩ := S.exists_map_gate hjk hjk'.le hd0 hμ
+    refine ⟨[g], by rw [S.wm_single wm hnil hcons, hg], ?_, by simp⟩
+    intro g' hg'
+    rw [List.mem_singleton.mp hg', hgw, ← hjk', heq]
+  · obtain ⟨u, hu, hw, hl⟩ := S.dec_two wm hnil hcons h.1 (card_asupp h) (supportedOn_asupp G)
+    refine ⟨u, hu, hw, ?_⟩
+    simp only [GaussRat.wt, hG, ↓reduceIte]; exact hl
+
 /-- Decomposition of a two-level unitary into gates on its actual support. -/
 noncomputable def dec (G : Mat n) : List γ := by
   classical
-  exact if h : TwoLevelUnitary G then
-    Classical.choose (S.dec_two wm hnil hcons h.1 (card_asupp h) (supportedOn_asupp G))
-  else []
+  exact if h : TwoLevelUnitary G then Classical.choose (S.dec_wt wm hnil hcons h) else []
 
 theorem dec_spec {G : Mat n} (h : TwoLevelUnitary G) :
     wm (S.dec wm hnil hcons G) = G.map toC ∧
       ∀ W, SupportedOn G W → ∀ g ∈ S.dec wm hnil hcons G, S.wires g ⊆ W := by
   classical
-  have hs := Classical.choose_spec
-    (S.dec_two wm hnil hcons h.1 (card_asupp h) (supportedOn_asupp G))
+  have hs := Classical.choose_spec (S.dec_wt wm hnil hcons h)
   simp only [dec, dif_pos h]
   exact ⟨hs.1, fun W hW g hg => (hs.2.1 g hg).trans (asupp_subset hW)⟩
+
+theorem dec_length_wt {G : Mat n} (h : TwoLevelUnitary G) :
+    (S.dec wm hnil hcons G).length ≤ GaussRat.wt G := by
+  classical
+  have hs := Classical.choose_spec (S.dec_wt wm hnil hcons h)
+  simp only [dec, dif_pos h]
+  exact hs.2.2
 
 /-- Translate a list of two-level unitaries (product taken left to right) into a word. -/
 noncomputable def tr : List (Mat n) → List γ

@@ -17,9 +17,10 @@ there instantiate:
 * `GaussRat.legendre`, `GaussRat.legendreThreeSquares_nat` (`ThreeSquares/Legendre.lean`);
 * `ThreeWire.relations_three` (`ThreeWire/Circuits.lean`);
 * `Bridge.GateSys.relationsBounded` (`Bridge/Bounded.lean`): bounded four-wire relations on
-  any number of wires, from a bound on four wires (`GaussRat.Four`, `Bounded/Reduce.lean`);
+  any number of wires, from a weighted bound on four wires (`GaussRat.FourW`,
+  `Bounded/Weight.lean`);
 * `Bounded.four` (`Bounded/Gates.lean`): on four wires every relation follows from relations
-  of length at most `287` (`GaussRat.Four 287`), by peak reduction (`Bounded/Peak.lean`) on
-  the lattices `g E0` (`Bounded/Local.lean`);
+  of weight at most `42` gates (`GaussRat.FourW 42`), by square peak reduction
+  (`Bounded/PeakSq.lean`) on the lattices `g E0` (`Bounded/Local.lean`);
 * `Bridge.QSys.generation`, `Bridge.QSys.relations` (`Bridge/QuasiReflection.lean`).
 -/

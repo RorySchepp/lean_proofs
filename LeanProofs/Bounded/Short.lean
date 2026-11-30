@@ -102,7 +102,7 @@ theorem norm_natCast' (D : ℕ) : (D : GaussRat).norm = (D : ℚ) ^ 2 := by
 from an integral unit vector with a zero coordinate. -/
 theorem integral_mix {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt (x i))
     (h0 : ∀ i, x i ≠ 0) :
-    ∃ b x', RN Finset.univ 2 x x' ∧ x' b = 0 ∧ ∀ i, IsInt (x' i) := by
+    ∃ b x', RN Finset.univ 2 x x' ∧ x' b = 0 ∧ b ≠ 3 ∧ ∀ i, IsInt (x' i) := by
   classical
   set D := denProd x
   have hDodd : Odd D :=
@@ -134,7 +134,13 @@ theorem integral_mix {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, 
     exact_mod_cast this
   have hodd : Odd (∑ k, 2 ^ e k * u k) := by
     simp only [← hnu]; rw [hsum]; exact hDodd.pow
-  obtain ⟨a, b, c, hab, hac, hbc, hdvd, hobs⟩ := exists_good e u hu4 hodd
+  obtain ⟨a, b₀, c₀, hab₀, hac₀, hbc₀, hg₀⟩ := exists_good e u hu4 hodd
+  -- the Mix is symmetric in `b, c`, so the zero can avoid wire `3`
+  obtain ⟨b, c, hab, hac, hbc, hb3, hdvd, hobs⟩ :
+      ∃ b c, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ b ≠ 3 ∧ Good e u a b c := by
+    by_cases h : b₀ = 3
+    · exact ⟨c₀, b₀, hac₀, hab₀, hbc₀.symm, fun h' => hbc₀ (h.trans h'.symm), hg₀.comm⟩
+    · exact ⟨b₀, c₀, hab₀, hac₀, hbc₀, h, hg₀⟩
   simp only [← hnu] at hdvd hobs
   obtain ⟨t, ht⟩ := hdvd
   have hobs' : ¬ Obstructed (u a * t) := by
@@ -192,7 +198,7 @@ theorem integral_mix {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, 
     rw [e_a, e_b, GaussRat.norm_zero, norm_mul, norm_mul, norm_ratCast]
     simp only [norm_apply, re_add, im_add, re_ratCast, im_ratCast, re_I, im_I, ρ]
     ring
-  refine ⟨b, w₂, (RN.single s₁).trans (RN.single s₂), update_update_right, fun i => ?_⟩
+  refine ⟨b, w₂, (RN.single s₁).trans (RN.single s₂), update_update_right, hb3, fun i => ?_⟩
   simp only [w₂]
   by_cases hib : i = b
   · rw [hib, update_update_right]; exact isInt_zero
@@ -231,7 +237,7 @@ theorem steer4 {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt 
   · obtain ⟨b, hb⟩ := hz
     exact (steer_zero hx hint hb).mono (by omega)
   push Not at hz
-  obtain ⟨b, x', h₁, hb, hint'⟩ := integral_mix hx hint hz
+  obtain ⟨b, x', h₁, hb, -, hint'⟩ := integral_mix hx hint hz
   exact h₁.trans (steer_zero (h₁.unit hx) hint' hb)
 
 /-- A column of level `1` reaches `e₃` in at most eight moves. -/

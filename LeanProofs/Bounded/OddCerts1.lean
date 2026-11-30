@@ -1,0 +1,1257 @@
+import LeanProofs.Bounded.OddCert
+
+/-! # Odd neighbour certificates, part 1 -/
+
+set_option linter.style.longLine false
+
+namespace TwoLevel.Bounded
+
+open GaussRat TwoLevel.ThreeWire Matrix Codes
+
+theorem ocert0 : OddCertL [1, 8, 14, 7] [og33, og2, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 1⟩],
+    by simp [isGt_og33, isGt_og2, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og33 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og33] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩]) * og4 =
+        !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert1 : OddCertL [1, 50, 16, 35] [og17, og10, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩],
+    by simp [isGt_og17, isGt_og10, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og17 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og17] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-3, 0⟩]) * og10 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩]) * og0 =
+        !![⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-2, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩],
+    by simp [isGt_og17, isGt_og10, isGt_og30, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og17 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og17] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-3, 0⟩]) * og10 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩]) * og30 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 2⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h3]
+    have h4 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 2⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩]) * og0 =
+        !![⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-2, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h4]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩],
+    by simp [isGt_og33, isGt_og2, isGt_og22, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og33 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og33] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩]) * og22 =
+        !![⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨2, 1⟩, ⟨1, 0⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-2, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og22] <;> norm_num
+    rw [h3]
+    have h4 : (!![⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨2, 1⟩, ⟨1, 0⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-2, 0⟩]) * og4 =
+        !![⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h4]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩],
+    by simp [isGt_og25, isGt_og6, isGt_og30, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og25 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og25] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩]) * og6 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, 2⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨-2, 0⟩, ⟨-2, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h3]
+    have h4 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, 2⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨-2, 0⟩, ⟨-2, 0⟩]) * og0 =
+        !![⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨2, 1⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h4]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert5 : OddCertL [1, 62, 40, 23] [og25, og6, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩],
+    by simp [isGt_og25, isGt_og6, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og25 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og25] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩]) * og6 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩]) * og0 =
+        !![⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩],
+    by simp [isGt_og25, isGt_og6, isGt_og28, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og25 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og25] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩]) * og6 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩]) * og28 =
+        !![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, -2⟩, ⟨-2, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og28] <;> norm_num
+    rw [h3]
+    have h4 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, -2⟩, ⟨-2, 0⟩]) * og0 =
+        !![⟨-1, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, -2⟩, ⟨-2, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h4]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert7 : OddCertL [200, 8, 124, 112] [og2] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩],
+    by simp [isGt_og2], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h1]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert8 : OddCertL [200, 8, 187, 183] [og28, og2] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og28, isGt_og2], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og28 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -1⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, -1⟩, ⟨-2, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og28] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -1⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, -1⟩, ⟨-2, -1⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-2, -1⟩, ⟨1, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, -1⟩, ⟨-2, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert9 : OddCertL [64, 76, 203, 11] [og30] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og30], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h1]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert10 : OddCertL [132, 136, 203, 11] [og30, og0] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og30, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩]) * og0 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h2]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert11 : OddCertL [202, 8, 201, 11] [og30, og2, og4] := by
+  refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩],
+    !![⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og30, isGt_og2, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩]) * og4 =
+        !![⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert12 : OddCertL [66, 196, 141, 11] [og30, og3, og4] := by
+  refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩],
+    !![⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og30, isGt_og3, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩]) * og3 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og3] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, -1⟩, ⟨-2, -2⟩]) * og4 =
+        !![⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert13 : OddCertL [137, 196, 74, 7] [og33, og3, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 1⟩],
+    by simp [isGt_og33, isGt_og3, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og33 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og33] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩]) * og3 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og3] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩]) * og4 =
+        !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨3, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
+      ⟨0, -1⟩, ⟨1, -1⟩, ⟨-1, 0⟩, ⟨-2, 2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert14 : OddCertL [177, 8, 126, 199] [og31, og2, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨1, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
+      ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩],
+    by simp [isGt_og31, isGt_og2, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og31 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, -2⟩, ⟨-1, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og31] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, -2⟩, ⟨-1, 1⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, -2⟩, ⟨-1, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, -2⟩, ⟨-1, 1⟩]) * og4 =
+        !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨2, -2⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
+      ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
+      ⟨0, 3⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert15 : OddCertL [186, 8, 121, 203] [og32, og2, og4] := by
+  refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨-1, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og32, isGt_og2, isGt_og4], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og32 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, 2⟩, ⟨-1, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og32] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, 2⟩, ⟨-1, -1⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨-1, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨-1, -1⟩]) * og4 =
+        !![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩;
+      ⟨2, 1⟩, ⟨0, -1⟩, ⟨2, -1⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩;
+      ⟨-2, 1⟩, ⟨0, 0⟩, ⟨-1, 2⟩, ⟨-1, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert16 : OddCertL [200, 8, 203, 11] [og30, og2] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og30, isGt_og2], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩]) * og2 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+    rw [h2]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, -1⟩, ⟨0, -1⟩],
+    by simp [isGt_og22, isGt_og6, isGt_og30, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og22 =
+        !![⟨0, 0⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og22] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 3⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨-2, -2⟩]) * og6 =
+        !![⟨0, 0⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 3⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 3⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩]) * og30 =
+        !![⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h3]
+    have h4 : (!![⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩]) * og0 =
+        !![⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩;
+      ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h4]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert18 : OddCertL [50, 13, 212, 235] [og24, og7, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨1, 1⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
+      ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og24, isGt_og7, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og24 =
+        !![⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨0, -3⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨1, 0⟩, ⟨2, 2⟩, ⟨1, 0⟩, ⟨-1, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og24] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 0⟩, ⟨0, -3⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨1, 0⟩, ⟨2, 2⟩, ⟨1, 0⟩, ⟨-1, -1⟩]) * og7 =
+        !![⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨1, 0⟩, ⟨0, -3⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨2, 2⟩, ⟨1, -1⟩, ⟨-1, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og7] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨1, 0⟩, ⟨0, -3⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨2, 2⟩, ⟨1, -1⟩, ⟨-1, -1⟩]) * og0 =
+        !![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨2, 2⟩, ⟨1, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-2, 0⟩, ⟨0, 2⟩, ⟨1, -1⟩, ⟨-1, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert19 : OddCertL [62, 13, 224, 211] [og16, og11, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩],
+    !![⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨-1, -1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩],
+    by simp [isGt_og16, isGt_og11, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og16 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og16] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-3, 0⟩]) * og11 =
+        !![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 0⟩;
+      ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨2, -2⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og11] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 0⟩;
+      ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨2, -2⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 1⟩]) * og0 =
+        !![⟨0, -1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, -2⟩, ⟨2, 0⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨2, 0⟩, ⟨0, 2⟩, ⟨1, 1⟩, ⟨-1, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩],
+    by simp [isGt_og14, isGt_og10, isGt_og30, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og14 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og14] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩]) * og10 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-2, -2⟩]) * og30 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 2⟩, ⟨0, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+    rw [h3]
+    have h4 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 2⟩, ⟨0, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, -2⟩, ⟨0, -2⟩]) * og0 =
+        !![⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 2⟩, ⟨0, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h4]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert21 : OddCertL [64, 224, 32, 112] [og14] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩],
+    by simp [isGt_og14], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og14 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og14] <;> norm_num
+    rw [h1]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert22 : OddCertL [147, 224, 32, 163] [og14, og8] := by
+  refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩],
+    !![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 1⟩;
+      ⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩],
+    by simp [isGt_og14, isGt_og8], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og14 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og14] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩]) * og8 =
+        !![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-2, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨2, -1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-2, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og8] <;> norm_num
+    rw [h2]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert23 : OddCertL [227, 76, 124, 35] [og10] := by
+  refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 1⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩],
+    by simp [isGt_og10], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og10 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+    rw [h1]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert24 : OddCertL [227, 156, 172, 35] [og12, og10] := by
+  refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+      ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩],
+    !![⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩],
+    by simp [isGt_og12, isGt_og10], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og12 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og12] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-3, 0⟩]) * og10 =
+        !![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨0, 2⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨0, 2⟩;
+      ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-2, -2⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+    rw [h2]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert25 : OddCertL [182, 137, 156, 163] [og13, og8, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
+    !![⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩;
+      ⟨-1, -1⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
+      ⟨1, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨-1, -1⟩],
+    by simp [isGt_og13, isGt_og8, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og13 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og13] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩]) * og8 =
+        !![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨0, 2⟩;
+      ⟨-1, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨2, -1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-2, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og8] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨0, 2⟩;
+      ⟨-1, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨2, -1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-2, -1⟩]) * og0 =
+        !![⟨0, -1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
+      ⟨-1, -2⟩, ⟨0, -1⟩, ⟨-1, 1⟩, ⟨0, 2⟩;
+      ⟨-1, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
+      ⟨2, 1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨-2, -1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+theorem ocert26 : OddCertL [133, 186, 172, 147] [og12, og9, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
+      ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
+    !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩],
+    by simp [isGt_og12, isGt_og9, isGt_og0], by simp, ?_, ?_, ?_⟩
+  · simp only [List.prod_cons, List.prod_nil, mul_one, ← Matrix.mul_assoc]
+    rw [piG_eBinv]
+    have h1 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩]) * og12 =
+        !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-3, 0⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og12] <;> norm_num
+    rw [h1]
+    have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
+      ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-3, 0⟩]) * og9 =
+        !![⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -2⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨2, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-2, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og9] <;> norm_num
+    rw [h2]
+    have h3 : (!![⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨0, -2⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 0⟩;
+      ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨2, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-2, 1⟩]) * og0 =
+        !![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+      ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, -1⟩, ⟨2, 0⟩;
+      ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
+      ⟨0, 1⟩, ⟨-2, 1⟩, ⟨0, 1⟩, ⟨-2, 1⟩] := by
+      ext i j <;> fin_cases i <;> fin_cases j <;>
+        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+    rw [h3]
+    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
+  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+
+end TwoLevel.Bounded

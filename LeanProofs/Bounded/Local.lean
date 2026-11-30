@@ -208,7 +208,12 @@ theorem eq_of_close_zero {A B : Submodule O2 V4} (h : Close 0 A B) : A = B := by
 theorem Zg_spec (g : U4) :
     Classical.choose (Zg_realized g.2) ∈ unitaryGroup (Fin 4) GaussRat ∧
       Zg g = actM (Classical.choose (Zg_realized g.2)) E0 :=
-  Classical.choose_spec (Zg_realized g.2)
+  ⟨(Classical.choose_spec (Zg_realized g.2)).1, (Classical.choose_spec (Zg_realized g.2)).2.1⟩
+
+/-- The step is a word of at most four gates. -/
+theorem Zg_word (g : U4) : ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧
+    l.prod = Classical.choose (Zg_realized g.2) :=
+  (Classical.choose_spec (Zg_realized g.2)).2.2
 
 /-- The step from `g` towards the base point. -/
 noncomputable def X (g : U4) : U4 := g * ⟨Classical.choose (Zg_realized g.2), (Zg_spec g).1⟩

@@ -51,11 +51,21 @@ lake build
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Bounded/` — four-wire relations of bounded length (`Bounded.four :
-  GaussRat.Four 287`): `Reduce` (from four wires to `n`), `Peak` (abstract peak reduction),
-  `Level`/`Short` (unitaries of 2-adic level `ℓ` are `≤ 5ℓ+16` two-level gates), `Lattice`
+  GaussRat.FourW 42`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
+  counts a two-level unitary as 1 or 2 gates, `Generation/Weight` has `IsGt`, `wt`, `wlen`),
+  `Peak` (abstract peak reduction), `PeakSq` (peak reduction with squares and letter costs),
+  `Level`/`Short`/`ShortW`/`RoundW` (unitaries of 2-adic level `ℓ` are `≤ 5ℓ+16` two-level
+  unitaries, `≤ 4ℓ+10` gates: each integralizing round has level one, a low-level row is steered from the right, and three-wire steering works at level 3, `Steer3`), `Lattice`
   (`O2`, hermitian duals), `E0`/`Step` (the base lattice and the step lattice), `Codes`,
-  `Neighbours`, `NbrCert*`, `Realize` (every step lattice is `y E0`, by a kernel-checked
-  classification of 46 cases), `Local` (heights and the local peak lemma), `Gates` (assembly).
+  `Neighbours`, `NbrCert*`, `Near1` (two-level unitaries are 1-close to `E0`),
+  `CodesData`/`CodesAll`/`OddCert*`/`OddRealize` (the 105 odd self-dual neighbours of `E0` are
+  `w Lstd` for words `w` of at most 4 gates, so a height-0 letter is `≤ 4` gates times an
+  integral unitary), `Realize` (every step lattice is `y E0`, by a kernel-checked
+  classification of 46 cases), `StepWords` (each of the 46 is reached by at most 4 gates), `Local` (heights, the step `X`),
+  `PairModel`/`PairGates`/`PairDefs`/`PairCerts*`/`PairRealize` (a `Near 1` letter is at most 6
+  gates times an integral unitary: 4830 certificates, one per even neighbour `Y E0` and odd
+  neighbour `w Lstd`, checked by the kernel in a computable model of dyadic Gaussian matrices),
+  `Gates` (costs, squares, assembly).
 - `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
   by its two-level elements), with no hypothesis:
   `Geometry` (good vectors, the path criterion), `Statement` (definitions, transport to
