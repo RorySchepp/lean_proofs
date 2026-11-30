@@ -6,12 +6,13 @@ import LeanProofs.ThreeWire.Circuits
 # Bounded four-wire relations for an abstract gate system
 
 `relationsBounded`: if on four wires every relation (over `GaussRat`) follows from relations
-of length at most `L` (`GaussRat.Four L`), then for an abstract gate system on any number of
-wires, two words with the same matrix are related by rewrites on at most four wires of total
-length at most `2 L + 15`.
+of length at most `L` (`GaussRat.Four L`, with `L ≥ 8`), then for an abstract gate system on
+any number of wires, two words with the same matrix are related by rewrites on at most four
+wires of total length at most `2 L`.  The factor `2` is the change of alphabet: a two-level
+unitary is at most two gates.
 
 * `n ≥ 4`: `GaussRat.equivKL_of_prod_eq`, then each two-level letter becomes at most two gates;
-* `n = 3`: the three-wire theorem (length `15`);
+* `n = 3`: the three-wire theorem (length `15 ≤ 2 L`);
 * `n ≤ 2`: every word is related to its product (`GaussRat.equivKL_small`).
 -/
 
@@ -53,12 +54,12 @@ theorem tr_length (l : List (Mat n)) : (S.tr wm hnil hcons l).length ≤ 2 * l.l
 
 /-- **Bounded four-wire relations** for an abstract gate system, given the bound `L` on four
 wires over `GaussRat`. -/
-theorem relationsBounded (hL : GaussRat.Legendre) {L : ℕ} (hF : GaussRat.Four L)
+theorem relationsBounded (hL : GaussRat.Legendre) {L : ℕ} (hF : GaussRat.Four L) (h8 : 8 ≤ L)
     (hcases : ∀ g : γ, (∃ j k hjk a b hab ha hb μ hμ hμ1, g = S.mkMap j k hjk a b hab ha hb μ hμ hμ1) ∨
       (∃ j c hc hc1, g = S.mkPhase j c hc hc1))
     (R : List γ → List γ → Prop)
     (hrw : ∀ (s s' : List γ) (T : Finset (Fin n)), T.card ≤ 4 → (∀ g ∈ s, S.wires g ⊆ T) →
-      (∀ g ∈ s', S.wires g ⊆ T) → s.length + s'.length ≤ 2 * L + 15 → wm s = wm s' → R s s')
+      (∀ g ∈ s', S.wires g ⊆ T) → s.length + s'.length ≤ 2 * L → wm s = wm s' → R s s')
     (hrefl : ∀ w, R w w) (hsymm : ∀ {w w'}, R w w' → R w' w)
     (htrans : ∀ {w w' w''}, R w w' → R w' w'' → R w w'')
     (hleft : ∀ (p : List γ) {w w'}, R w w' → R (p ++ w) (p ++ w'))
@@ -112,7 +113,7 @@ theorem relationsBounded (hL : GaussRat.Legendre) {L : ℕ} (hF : GaussRat.Four 
           S.wm_tr wm hnil hcons (fun G hG => (hy G hG).1), hp])
       have h1 := S.tr_length wm hnil hcons x
       have h2 := S.tr_length wm hnil hcons y
-      have : L' ≤ L + 3 := max_le (by omega) (by omega)
+      have : L' ≤ L := max_le le_rfl (by omega)
       omega
     | refl => exact hrefl _
     | symm _ ih => exact hsymm ih

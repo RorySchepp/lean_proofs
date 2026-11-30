@@ -32,8 +32,8 @@ lake build
     `ThreeWire.Circuits`.
   - `GateSys` — Theorems A and B (with `k` wires) for `GateSys`.
   - `Key` — KEY for complex matrices with Gaussian-rational entries.
-  - `Bounded` — relations on at most four wires of length at most `2 L + 15`, from
-    `GaussRat.Four L`.
+  - `Bounded` — relations on at most four wires of length at most `2 L`, from
+    `GaussRat.Four L` (`L ≥ 8`).
   - `QuasiReflection` — generation and the length-2 presentation by quasi-reflections, for
     the abstract system `QSys` (from `QuasiReflection/`).
 - The `GaussRat` development, over an explicit model of `ℚ(i)` (words are `List (Mat n)`
