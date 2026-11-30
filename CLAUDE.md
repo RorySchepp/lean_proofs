@@ -6,7 +6,8 @@ Lean 4 + Mathlib formalisation of "Two-level unitaries generate U_n(Q(i))".
 
 - `LeanProofs/MainTheorems.lean` is the statement file and is **locked**. It states and proves
   every main result with no hypothesis (`TwoLevel.generation`, `TwoLevel.relations`,
-  `TwoLevel.relations_four`, `TwoLevel.key`, `TwoLevel.relations_three_wires`,
+  `TwoLevel.relations_four`, `TwoLevel.relations_four_bounded`, `TwoLevel.key`,
+  `TwoLevel.relations_three_wires`,
   `TwoLevel.quasiRefl_generation`, `TwoLevel.quasiRefl_relations`,
   `TwoLevel.legendreThreeSquares`); `#print axioms` on each shows only `propext`,
   `Classical.choice` and `Quot.sound`. Do not change it (definitions, statements, docstrings,
@@ -31,6 +32,8 @@ lake build
     `ThreeWire.Circuits`.
   - `GateSys` — Theorems A and B (with `k` wires) for `GateSys`.
   - `Key` — KEY for complex matrices with Gaussian-rational entries.
+  - `Bounded` — relations on at most four wires of length at most `2 L`, from
+    `GaussRat.Four L` (`L ≥ 8`).
   - `QuasiReflection` — generation and the length-2 presentation by quasi-reflections, for
     the abstract system `QSys` (from `QuasiReflection/`).
 - The `GaussRat` development, over an explicit model of `ℚ(i)` (words are `List (Mat n)`
@@ -47,6 +50,12 @@ lake build
     step that needs KEY with four wires.
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
+- `LeanProofs/Bounded/` — four-wire relations of bounded length (`Bounded.four :
+  GaussRat.Four 287`): `Reduce` (from four wires to `n`), `Peak` (abstract peak reduction),
+  `Level`/`Short` (unitaries of 2-adic level `ℓ` are `≤ 5ℓ+16` two-level gates), `Lattice`
+  (`O2`, hermitian duals), `E0`/`Step` (the base lattice and the step lattice), `Codes`,
+  `Neighbours`, `NbrCert*`, `Realize` (every step lattice is `y E0`, by a kernel-checked
+  classification of 46 cases), `Local` (heights and the local peak lemma), `Gates` (assembly).
 - `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
   by its two-level elements), with no hypothesis:
   `Geometry` (good vectors, the path criterion), `Statement` (definitions, transport to

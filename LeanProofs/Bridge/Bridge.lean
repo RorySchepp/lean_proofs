@@ -1,4 +1,6 @@
 import LeanProofs.Bridge.GateSys
+import LeanProofs.Bridge.Bounded
+import LeanProofs.Bounded.Gates
 import LeanProofs.Bridge.Key
 import LeanProofs.Bridge.QuasiReflection
 import LeanProofs.ThreeWire.Circuits
@@ -14,5 +16,10 @@ there instantiate:
 * `Bridge.key` (`Bridge/Key.lean`), from `GaussRat.Key.keyStatement` (`Key/Main.lean`);
 * `GaussRat.legendre`, `GaussRat.legendreThreeSquares_nat` (`ThreeSquares/Legendre.lean`);
 * `ThreeWire.relations_three` (`ThreeWire/Circuits.lean`);
+* `Bridge.GateSys.relationsBounded` (`Bridge/Bounded.lean`): bounded four-wire relations on
+  any number of wires, from a bound on four wires (`GaussRat.Four`, `Bounded/Reduce.lean`);
+* `Bounded.four` (`Bounded/Gates.lean`): on four wires every relation follows from relations
+  of length at most `287` (`GaussRat.Four 287`), by peak reduction (`Bounded/Peak.lean`) on
+  the lattices `g E0` (`Bounded/Local.lean`);
 * `Bridge.QSys.generation`, `Bridge.QSys.relations` (`Bridge/QuasiReflection.lean`).
 -/
