@@ -1,15 +1,18 @@
 import LeanProofs.Bounded.ShortW
+import LeanProofs.Bounded.StepWords
 
 /-!
 # Integralizing rounds have level one
 
 The moves of one integralizing round (`round`) act on disjoint pairs of coordinates, so their
 product has level `1`, not one per move (`round_w`).  So `ℓ` rounds have level `ℓ`
-(`rounds_w`), a column of level `ℓ` is steered to `e₃` by a word of level `ℓ + 6`
-(`steer_level_w`), and the second column of the result has level `2 ℓ + 6` instead of `3 ℓ + 6`:
+(`rounds_w`).  The integral part of the steering has level `5`, since its sixth gate, when
+needed, is the integral swap of wires `2, 3` (`steer4_w`).  So a column of level `ℓ` is steered
+to `e₃` by a word of level `ℓ + 5` (`steer_level_w`), and the second column of the result has
+level `2 ℓ + 5` instead of `3 ℓ + 6`:
 
 * `short_level_w4`: a unitary on four wires with `πˡ g` integral has a word of weight at most
-  `4 ℓ + 17`.
+  `4 ℓ + 16`.
 -/
 
 namespace TwoLevel.Bounded
@@ -170,19 +173,90 @@ theorem rounds_w {S : Finset (Fin n)} : ∀ (ℓ : ℕ) {x : Fin n → GaussRat}
     · rw [List.prod_append]; exact h3'.mul h3
     · rw [List.prod_append, ← mulVec_mulVec, h4, h4']
 
+/-- The swap of wires `2, 3`: a reflection, so a single gate, and integral. -/
+def swap23 : Mat 4 :=
+  !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩;
+      ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩]
+
+theorem isGt_swap23 : IsGt swap23 := by
+  refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩], ⟨-1, 0⟩, by ext <;> simp,
+    card_supp_le_two 2 3 (by decide), ?_⟩
+  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩] : Fin 4 → GaussRat)
+      ![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩] = ⟨2, 0⟩ := by
+    ext <;> simp [GaussRat.inner, Fin.sum_univ_four]; norm_num
+  have hc : (⟨-1, 0⟩ - 1 : GaussRat) / ⟨2, 0⟩ = ⟨-1, 0⟩ := by
+    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
+    ext <;> simp; norm_num
+  ext i j <;> fin_cases i <;> fin_cases j <;>
+    simp only [quasiRefl_apply, hN, hc] <;> simp [swap23]
+
+theorem levLe_swap23 : LevLe 0 swap23 := by
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp [swap23, IsInt, IsIntQ]
+
+theorem swap23_mulVec : swap23 *ᵥ GaussRat.e 2 = GaussRat.e 3 := by
+  ext i <;> fin_cases i <;> simp [swap23, GaussRat.e, Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+
+/-- An integral unit vector with a zero coordinate is steered to `e₃` by at most four gates whose
+product has level at most `3` (the fourth gate, if any, is the integral swap of wires `2, 3`). -/
+theorem steer_zero_w {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt (x i))
+    {b : Fin 4} (hb : x b = 0) :
+    ∃ l : List (Mat 4), l.length ≤ 4 ∧
+      (∀ G ∈ l, TwoLevelUnitary G ∧ SupportedOn G Finset.univ ∧ IsGt G) ∧
+      LevLe 3 l.prod ∧ l.prod *ᵥ x = GaussRat.e 3 := by
+  obtain ⟨l, hl, hG, hw⟩ := ((steer_three hx hint hb).mono_set (Finset.subset_univ _)).wordG
+  have hlev : LevLe 3 l.prod :=
+    (levLe_list_prod fun G hG' => twoLevel_levLe (hG G hG').1).mono hl
+  by_cases hb3 : b = 3
+  · subst hb3
+    refine ⟨swap23 :: l, by simp; omega, fun G hG' => ?_, ?_, ?_⟩
+    · rcases List.mem_cons.mp hG' with rfl | hG'
+      · exact ⟨isGt_twoLevel isGt_swap23, supportedOn_univ _, isGt_swap23⟩
+      · exact hG G hG'
+    · rw [List.prod_cons]; simpa using levLe_swap23.mul hlev
+    · rw [List.prod_cons, ← mulVec_mulVec, hw]
+      exact swap23_mulVec
+  · rw [succAbove_two hb3] at hw
+    exact ⟨l, by omega, hG, hlev, hw⟩
+
+/-- **Steering on four wires, with levels.**  An integral unit vector is steered to `e₃` by at
+most six gates whose product has level at most `5`. -/
+theorem steer4_w {x : Fin 4 → GaussRat} (hx : IsUnitVec x) (hint : ∀ i, IsInt (x i)) :
+    ∃ l : List (Mat 4), l.length ≤ 6 ∧
+      (∀ G ∈ l, TwoLevelUnitary G ∧ SupportedOn G Finset.univ ∧ IsGt G) ∧
+      LevLe 5 l.prod ∧ l.prod *ᵥ x = GaussRat.e 3 := by
+  by_cases hz : ∃ b, x b = 0
+  · obtain ⟨b, hb⟩ := hz
+    obtain ⟨l, hl, hG, hlev, hw⟩ := steer_zero_w hx hint hb
+    exact ⟨l, by omega, hG, hlev.mono (by omega), hw⟩
+  push Not at hz
+  obtain ⟨b, x', h₁, hb, hint'⟩ := integral_mix hx hint hz
+  obtain ⟨l₁, hl₁, hG₁, hw₁⟩ := h₁.wordG
+  obtain ⟨l₂, hl₂, hG₂, hlev₂, hw₂⟩ := steer_zero_w (h₁.unit hx) hint' hb
+  refine ⟨l₂ ++ l₁, by simp; omega, fun G hG => ?_, ?_, ?_⟩
+  · rcases List.mem_append.mp hG with hG | hG
+    · exact hG₂ G hG
+    · exact hG₁ G hG
+  · rw [List.prod_append]
+    exact (hlev₂.mul ((levLe_list_prod fun G hG => twoLevel_levLe (hG₁ G hG).1).mono hl₁)).mono
+      (by omega)
+  · rw [List.prod_append, ← mulVec_mulVec, hw₁, hw₂]
+
 /-- A column of level `ℓ` is steered to `e₃` by at most `2 ℓ + 6` gates whose product has level
-at most `ℓ + 6`. -/
+at most `ℓ + 5`. -/
 theorem steer_level_w (ℓ : ℕ) {x : Fin 4 → GaussRat} (hx : IsUnitVec x)
     (hint : ∀ i, IsInt (piG ^ ℓ * x i)) :
     ∃ l : List (Mat 4), l.length ≤ 2 * ℓ + 6 ∧
       (∀ G ∈ l, TwoLevelUnitary G ∧ SupportedOn G Finset.univ ∧ IsGt G) ∧
-      LevLe (ℓ + 6) l.prod ∧ l.prod *ᵥ x = GaussRat.e 3 := by
+      LevLe (ℓ + 5) l.prod ∧ l.prod *ᵥ x = GaussRat.e 3 := by
   obtain ⟨x', l₁, h1, h2, h3, h4, -, hint'⟩ :=
     rounds_w (S := Finset.univ) ℓ hx (Finset.subset_univ _) hint
   have hu : IsUnitVec x' := by
     rw [← h4]
     exact isUnitVec_unitary (OnW.prod_mem fun G hG => ⟨(h2 G hG).1, (h2 G hG).2.1⟩) hx
-  obtain ⟨l₂, hl₂, hG₂, hw₂⟩ := (steer4 hu hint').wordG
+  obtain ⟨l₂, hl₂, hG₂, hlev₂, hw₂⟩ := steer4_w hu hint'
   refine ⟨l₂ ++ l₁, ?_, fun G hG => ?_, ?_, ?_⟩
   · simp only [Finset.card_univ, Fintype.card_fin] at h1
     simp only [List.length_append]; omega
@@ -190,15 +264,14 @@ theorem steer_level_w (ℓ : ℕ) {x : Fin 4 → GaussRat} (hx : IsUnitVec x)
     · exact hG₂ G hG
     · exact h2 G hG
   · rw [List.prod_append]
-    exact (((levLe_list_prod fun G hG => twoLevel_levLe (hG₂ G hG).1).mono hl₂).mul h3).mono
-      (by omega)
+    exact (hlev₂.mul h3).mono (by omega)
   · rw [List.prod_append, ← mulVec_mulVec, h4, hw₂]
 
 /-- **Short words, in gates, with level-one rounds.**  A unitary on four wires with `πˡ g`
-integral is a product of two-level unitaries of total weight at most `4 ℓ + 17`. -/
+integral is a product of two-level unitaries of total weight at most `4 ℓ + 16`. -/
 theorem short_level_w4 (ℓ : ℕ) {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) GaussRat)
     (hg : LevLe ℓ g) :
-    ∃ l : List (Mat 4), wlen l ≤ 4 * ℓ + 17 ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod = g := by
+    ∃ l : List (Mat 4), wlen l ≤ 4 * ℓ + 16 ∧ (∀ G ∈ l, TwoLevelUnitary G) ∧ l.prod = g := by
   -- column `3`
   have hx : IsUnitVec (g *ᵥ GaussRat.e 3) := isUnitVec_unitary hU (isUnitVec_single 3)
   obtain ⟨W₁, hl₁, hW₁, hlevW₁, hW₁x⟩ := steer_level_w ℓ hx fun i => by
@@ -208,13 +281,13 @@ theorem short_level_w4 (ℓ : ℕ) {g : Mat 4} (hU : g ∈ unitaryGroup (Fin 4) 
   set g₁ := W₁.prod * g
   have hg₁U : g₁ ∈ unitaryGroup (Fin 4) GaussRat := Submonoid.mul_mem _ hW₁U hU
   have hfix₁ : g₁ *ᵥ GaussRat.e 3 = GaussRat.e 3 := by rw [← mulVec_mulVec, hW₁x]
-  have hlev₁ : LevLe (ℓ + 6 + ℓ) g₁ := hlevW₁.mul hg
+  have hlev₁ : LevLe (ℓ + 5 + ℓ) g₁ := hlevW₁.mul hg
   have hS₁ := TwoLevel.Bridge.supportedOn_erase hg₁U (supportedOn_univ g₁) hfix₁
   -- column `2`, on wires `0, 1, 2`
   have hx₂ : IsUnitVec (g₁ *ᵥ GaussRat.e 2) := isUnitVec_unitary hg₁U (isUnitVec_single 2)
   have h3 : (g₁ *ᵥ GaussRat.e 2) 3 = 0 := by
     rw [TwoLevel.Bridge.mulVec_e_apply, hS₁ 3 2 (Or.inl (by simp))]; rfl
-  obtain ⟨W₂, hl₂, hW₂, hW₂x⟩ := (steer_three_wires (ℓ + 6 + ℓ) hx₂ h3 fun i => by
+  obtain ⟨W₂, hl₂, hW₂, hW₂x⟩ := (steer_three_wires (ℓ + 5 + ℓ) hx₂ h3 fun i => by
     rw [TwoLevel.Bridge.mulVec_e_apply]; exact hlev₁ i 2).wordG
   have hW₂' : OnW (Finset.univ.erase 3) W₂ := fun G hG => ⟨(hW₂ G hG).1, (hW₂ G hG).2.1⟩
   have hW₂U : W₂.prod ∈ unitaryGroup (Fin 4) GaussRat := OnW.prod_mem hW₂'
