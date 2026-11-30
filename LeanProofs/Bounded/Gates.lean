@@ -1,12 +1,21 @@
 import LeanProofs.Bounded.Local
-import LeanProofs.Bounded.Short
-import LeanProofs.Bounded.Reduce
+import LeanProofs.Bounded.ShortW
+import LeanProofs.Bounded.Weight
+import LeanProofs.Bounded.PeakSq
 
 /-!
-# Letters and gates
+# Letters, gates and the bounded four-wire relations
 
-Two-level unitaries are letters (`near_of_twoLevel`), and a letter has level at most `5`
-(`levLe_of_near`), so it is a product of at most `41` two-level unitaries.
+Two-level unitaries are letters (`near_of_twoLevel`: `Near 3`), and a letter of level `k`
+(`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is a word of weight at most
+`5 k + 27` (`cost_le`).  The *cost* of a letter is the least weight of a word for it.
+
+Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 148`:
+
+* a square `a → g → X g` versus `a → X a → X g` has letters of levels `3, 1, 1, 3`, so cost at
+  most `42 + 32 + 32 + 42 = 148`;
+* merging two letters at height `0` costs at most `3 · 27 = 81`;
+* inserting a step and its inverse costs at most `2 · 32 = 64`.
 -/
 
 namespace TwoLevel.Bounded
@@ -84,23 +93,70 @@ theorem levLe_of_near {y : U4} (h : Near 3 y) : LevLe 5 (y : Mat 4) := by
     _ ≤ sc 1 E0 := sc_mono h.1
     _ ≤ Lstd := sc_one_E0_le
 
-/-! ### Assembly -/
+theorem levLe_of_near_k {k : ℕ} {y : U4} (h : Near k y) : LevLe (k + 2) (y : Mat 4) := by
+  apply levLe_of_sc
+  rw [show k + 2 = 1 + (k + 1) by omega, sc_add 1, sc_add k 1, sc_actM 1]
+  calc sc 1 (sc k (actM (y : Mat 4) (sc 1 Lstd))) ≤ sc 1 (sc k (actM (y : Mat 4) E0)) :=
+        sc_mono (sc_mono (actM_mono sc_one_Lstd_le))
+    _ ≤ sc 1 E0 := sc_mono h.1
+    _ ≤ Lstd := sc_one_E0_le
+
+theorem near_H (y : U4) : Near (H y) y := H_spec y
+
+theorem Near.mono {k m : ℕ} {y : U4} (h : Near k y) (hkm : k ≤ m) : Near m y :=
+  Close.mono h hkm
+
+/-! ### Costs -/
 
 theorem coe_list_prod (l : List U4) : (l.prod : Mat 4) = (l.map (fun y : U4 => (y : Mat 4))).prod := by
   induction l with
   | nil => simp
   | cons y l ih => simp [ih]
 
-open Classical in
-/-- A letter as a short word in two-level unitaries. -/
-noncomputable def lift (y : U4) : List (Mat 4) :=
-  if h : Near 3 y then Classical.choose (short_level 5 y.2 (levLe_of_near h)) else []
+theorem exists_word (y : U4) : ∃ k, ∃ l : List (Mat 4), OnW Finset.univ l ∧ l.prod = y ∧ wlen l ≤ k := by
+  obtain ⟨l, hl, hT, hp⟩ := short_level_w (H y + 2) y.2 (levLe_of_near_k (near_H y))
+  exact ⟨_, l, fun G hG => ⟨hT G hG, supportedOn_univ G⟩, hp, hl⟩
 
-theorem lift_spec {y : U4} (h : Near 3 y) :
-    (lift y).length ≤ 41 ∧ (∀ G ∈ lift y, TwoLevelUnitary G) ∧ (lift y).prod = y := by
-  have := Classical.choose_spec (short_level 5 y.2 (levLe_of_near h))
-  simp only [lift, h, ↓reduceDIte]
-  exact ⟨by have := this.1; omega, this.2⟩
+open Classical in
+/-- The cost of a letter: the least weight of a word in two-level unitaries for it. -/
+noncomputable def cost (y : U4) : ℕ := Nat.find (exists_word y)
+
+open Classical in
+theorem cost_spec (y : U4) :
+    ∃ l : List (Mat 4), OnW Finset.univ l ∧ l.prod = y ∧ wlen l ≤ cost y :=
+  Nat.find_spec (exists_word y)
+
+open Classical in
+theorem cost_le_of {y : U4} {l : List (Mat 4)} (hl : OnW Finset.univ l) (hp : l.prod = y) :
+    cost y ≤ wlen l :=
+  Nat.find_min' (exists_word y) ⟨l, hl, hp, le_rfl⟩
+
+theorem cost_le {k : ℕ} {y : U4} (h : Near k y) : cost y ≤ 5 * k + 27 := by
+  obtain ⟨l, hl, hT, hp⟩ := short_level_w (k + 2) y.2 (levLe_of_near_k h)
+  have := cost_le_of (fun G hG => ⟨hT G hG, supportedOn_univ G⟩) hp
+  omega
+
+theorem cost_inv_le (y : U4) : cost y⁻¹ ≤ cost y := by
+  obtain ⟨l, hl, hp, hw⟩ := cost_spec y
+  have h1 : OnW Finset.univ ((l.map (·ᴴ)).reverse) := by
+    intro G hG
+    simp only [List.mem_reverse, List.mem_map] at hG
+    obtain ⟨G', hG', rfl⟩ := hG
+    exact ⟨twoLevel_conjTranspose (hl G' hG').1, supportedOn_univ _⟩
+  have := cost_le_of (y := y⁻¹) h1 (by rw [prod_ct, hp, coe_inv_U4])
+  rw [wlen_ct_rev] at this
+  omega
+
+theorem cost_inv (y : U4) : cost y⁻¹ = cost y :=
+  le_antisymm (cost_inv_le y) (by simpa using cost_inv_le y⁻¹)
+
+open Classical in
+/-- A letter as a word of least weight. -/
+noncomputable def lift (y : U4) : List (Mat 4) := Classical.choose (cost_spec y)
+
+theorem lift_spec (y : U4) :
+    OnW Finset.univ (lift y) ∧ (lift y).prod = y ∧ wlen (lift y) ≤ cost y :=
+  Classical.choose_spec (cost_spec y)
 
 /-- A word in the letters as a word in two-level unitaries. -/
 noncomputable def liftW (w : List U4) : List (Mat 4) := (w.map lift).flatten
@@ -108,36 +164,84 @@ noncomputable def liftW (w : List U4) : List (Mat 4) := (w.map lift).flatten
 theorem liftW_append (w w' : List U4) : liftW (w ++ w') = liftW w ++ liftW w' := by
   simp [liftW]
 
-theorem liftW_spec {w : List U4} (h : ∀ y ∈ w, Near 3 y) :
-    (liftW w).length ≤ 41 * w.length ∧ OnW Finset.univ (liftW w) ∧
+theorem liftW_spec (w : List U4) :
+    wlen (liftW w) ≤ (w.map cost).sum ∧ OnW Finset.univ (liftW w) ∧
       (liftW w).prod = (w.prod : Mat 4) := by
   induction w with
   | nil => simp [liftW, OnW]
   | cons y w ih =>
-    obtain ⟨h1, h2, h3⟩ := ih (fun z hz => h z (List.mem_cons_of_mem _ hz))
-    obtain ⟨l1, l2, l3⟩ := lift_spec (h y List.mem_cons_self)
+    obtain ⟨h1, h2, h3⟩ := ih
+    obtain ⟨l1, l2, l3⟩ := lift_spec y
     have e : liftW (y :: w) = lift y ++ liftW w := by simp [liftW]
-    rw [e, List.length_append, List.prod_append, l3, h3, List.length_cons, List.prod_cons,
+    rw [e, wlen_append, List.prod_append, l2, h3, List.map_cons, List.sum_cons, List.prod_cons,
       Submonoid.coe_mul]
     refine ⟨by omega, ?_, rfl⟩
     intro G hG
     rcases List.mem_append.1 hG with hG | hG
-    · exact ⟨l2 G hG, supportedOn_univ G⟩
+    · exact l1 G hG
     · exact h2 G hG
 
-theorem closed : PeakReduction.Closed (Near 3) (4 + 3)
-    (fun w w' => EquivKL 4 287 (liftW w) (liftW w')) where
-  rw s s' hs hs' hl hp := by
-    obtain ⟨a1, a2, a3⟩ := liftW_spec hs
-    obtain ⟨b1, b2, b3⟩ := liftW_spec hs'
-    refine .rel ⟨Finset.univ, by simp, a2, b2, by omega, by rw [a3, b3, hp]⟩
-  refl _ := .refl
-  symm h := .symm h
-  trans h h' := .trans h h'
-  left p _ _ h := by
-    simp only [liftW_append]; exact .append .refl h
-  right q _ _ h := by
-    simp only [liftW_append]; exact .append h .refl
+/-! ### Assembly -/
+
+theorem near_X1 (a : U4) : Near 1 (a⁻¹ * X a) := by
+  rw [near_iff, pt_X]; exact close_XL _
+
+theorem near_zero_of_H {g : U4} (h : H g = 0) : Near 0 g := h ▸ near_H g
+
+theorem near_zero_mul {a b : U4} (ha : H a = 0) (hb : H b = 0) : Near 0 (a⁻¹ * b) := by
+  have h1 : Close 0 (pt a) E0 := ha ▸ H_spec a
+  have h2 : Close 0 (pt b) E0 := hb ▸ H_spec b
+  rw [near_iff, eq_of_close_zero h1, eq_of_close_zero h2]
+  exact ⟨(sc_zero _).le, (sc_zero _).le⟩
+
+/-- The square hypotheses, with rewrites of total weight at most `148`. -/
+theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 148 X where
+  h1 := hyp.h1
+  one := by
+    have := near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1
+    simpa using this.mono (by norm_num)
+  c_one := by
+    have := cost_le (k := 0) (near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1)
+    simp at this; omega
+  inv _ h := near_inv h
+  c_inv := cost_inv
+  base g hg := (near_zero_of_H hg).mono (by norm_num)
+  base_cost y₁ y₂ _ _ h₁ h₂ := by
+    have c1 := cost_le (near_zero_of_H h₁)
+    have c2 := cost_le (k := 0) (by simpa using near_zero_mul h₁ h₂)
+    have c3 := cost_le (near_zero_of_H h₂)
+    omega
+  stepY g _ := (near_X1 g).mono (by norm_num)
+  stepH g hg := H_X_lt hg le_rfl
+  step_cost g _ := by have := cost_le (near_X1 g); omega
+  square a g hg hag ha := by
+    refine ⟨[a⁻¹ * X a, (X a)⁻¹ * X g], ?_, by simp [mul_assoc], ?_, ?_⟩
+    · intro y hy
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
+      rcases hy with rfl | rfl
+      · exact (near_X1 a).mono (by norm_num)
+      · exact near_XX hag
+    · intro p hp
+      simp [PeakReduction.pts] at hp
+      subst hp; exact H_X_lt hg ha
+    · have c1 := cost_le hag
+      have c2 := cost_le (near_X1 g)
+      have c3 := cost_le (near_X1 a)
+      have c4 := cost_le (near_XX hag)
+      simp; omega
+
+theorem costClosed : PeakReduction.CostClosed (Near 3) cost 148
+    (fun w w' => EquivKW 4 148 (liftW w) (liftW w')) where
+  cong :=
+    { refl := fun _ => .refl
+      symm := fun h => .symm h
+      trans := fun h h' => .trans h h'
+      left := fun p _ _ h => by simp only [liftW_append]; exact .append .refl h
+      right := fun q _ _ h => by simp only [liftW_append]; exact .append h .refl }
+  rw s s' _ _ hl hp := by
+    obtain ⟨a1, a2, a3⟩ := liftW_spec s
+    obtain ⟨b1, b2, b3⟩ := liftW_spec s'
+    exact .rel ⟨Finset.univ, by simp, a2, b2, by omega, by rw [a3, b3, hp]⟩
 
 open Classical in
 /-- A matrix as an element of `U4` (the identity if it is not unitary). -/
@@ -157,7 +261,7 @@ theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod
       ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)), toU_val (hx G List.mem_cons_self).1.1]
 
 theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
-    EquivKL 4 287 x (liftW (x.map toU)) := by
+    EquivKW 4 148 x (liftW (x.map toU)) := by
   induction x with
   | nil => exact .refl
   | cons G x ih =>
@@ -165,15 +269,18 @@ theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
     have e : liftW ((G :: x).map toU) = lift (toU G) ++ liftW (x.map toU) := by simp [liftW]
     rw [e, show G :: x = [G] ++ x from rfl]
     refine .append (.rel ?_) (ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)))
-    obtain ⟨l1, l2, l3⟩ := lift_spec (near_toU hG.1)
-    refine ⟨Finset.univ, by simp, fun H hH => ?_, fun H hH => ⟨l2 H hH, supportedOn_univ H⟩,
-      by simp; omega, ?_⟩
+    obtain ⟨l1, l2, l3⟩ := lift_spec (toU G)
+    have hc : cost (toU G) ≤ wlen [G] :=
+      cost_le_of (fun H hH => by simp only [List.mem_singleton] at hH; subst hH; exact hG)
+        (by rw [toU_val hG.1.1]; simp)
+    have h2 := wt_le_two G
+    refine ⟨Finset.univ, by simp, fun H hH => ?_, l1, by simp at hc ⊢; omega, ?_⟩
     · simp only [List.mem_singleton] at hH; subst hH; exact hG
-    · rw [l3, toU_val hG.1.1]; simp
+    · rw [l2, toU_val hG.1.1]; simp
 
-/-- **Bounded four-wire relations.**  On four wires, every relation follows from relations of
-length at most `287`. -/
-theorem four : GaussRat.Four 287 := by
+/-- **Bounded four-wire relations, counted in gates.**  On four wires, every relation follows
+from relations of weight at most `148`. -/
+theorem four : GaussRat.FourW 148 := by
   intro x y hx hy hp
   have hX : ∀ z ∈ x.map toU, Near 3 z := by
     intro z hz
@@ -183,7 +290,7 @@ theorem four : GaussRat.Four 287 := by
     intro z hz
     obtain ⟨G, hG, rfl⟩ := List.mem_map.1 hz
     exact near_toU (hy G hG).1
-  have hR := PeakReduction.relations hyp closed (fun z hz => near_inv hz) _ _ hX hY
+  have hR := (sqHyp.engine costClosed).relations (fun z hz => near_inv hz) _ _ hX hY
     (Subtype.ext (by rw [prod_toU hx, prod_toU hy, hp]))
   exact (equiv_liftW hx).trans (hR.trans (equiv_liftW hy).symm)
 
