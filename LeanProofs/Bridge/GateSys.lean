@@ -152,16 +152,6 @@ theorem asupp_subset {G : Mat n} {W : Finset (Fin n)} (h : SupportedOn G W) : as
   · exact hb (h a b (Or.inl haW))
   · exact hb (h b a (Or.inr haW))
 
-/-- A quasi-reflection along a vector on at most two wires is supported on that vector's
-support. -/
-theorem quasiRefl_supportedOn_supp (d : Fin n → GaussRat) (μ : GaussRat) :
-    SupportedOn (GaussRat.quasiRefl d μ) (GaussRat.supp d) := by
-  intro a b hab
-  rw [GaussRat.quasiRefl_apply]
-  rcases hab with ha | hb
-  · rw [GaussRat.not_mem_supp.mp ha]; simp
-  · rw [GaussRat.not_mem_supp.mp hb]; simp
-
 /-- A nontrivial quasi-reflection moves every coordinate of its vector. -/
 theorem supp_subset_asupp {d : Fin n → GaussRat} {μ : GaussRat}
     (h1 : GaussRat.quasiRefl d μ ≠ 1) : GaussRat.supp d ⊆ asupp (GaussRat.quasiRefl d μ) := by
@@ -433,7 +423,7 @@ theorem dec_wt {G : Mat n} (h : TwoLevelUnitary G) :
         (asupp_subset (fun a b _ => rfl))
       simp [this]
     have hsub := supp_subset_asupp h1
-    have hsub' := asupp_subset (quasiRefl_supportedOn_supp d μ)
+    have hsub' := asupp_subset (GaussRat.quasiRefl_supportedOn_supp d μ)
     have heq : GaussRat.supp d = asupp (GaussRat.quasiRefl d μ) := le_antisymm hsub hsub'
     have h2 : (GaussRat.supp d).card = 2 := by rw [heq] at hd ⊢; omega
     obtain ⟨j, k, hjk, hjk'⟩ := Finset.card_eq_two.mp h2

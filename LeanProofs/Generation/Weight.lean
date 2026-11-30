@@ -66,4 +66,26 @@ theorem wt_conjTranspose (G : Mat n) : wt Gᴴ = wt G := by
   · have h' : ¬ IsGt Gᴴ := fun h' => h (isGt_conjTranspose_iff.1 h')
     simp [wt, h, h']
 
+theorem isGt_mem_unitary {G : Mat n} (h : IsGt G) : G ∈ unitaryGroup (Fin n) GaussRat := by
+  obtain ⟨d, μ, hμ, -, rfl⟩ := h
+  exact quasiRefl_mem_unitaryGroup d hμ
+
+theorem isGt_prod_mem_unitary {l : List (Mat n)} (h : ∀ G ∈ l, IsGt G) :
+    l.prod ∈ unitaryGroup (Fin n) GaussRat :=
+  Submonoid.list_prod_mem _ fun G hG => isGt_mem_unitary (h G hG)
+
+/-- A quasi-reflection along a vector on at most two wires is supported on that vector's
+support. -/
+theorem quasiRefl_supportedOn_supp (d : Fin n → GaussRat) (μ : GaussRat) :
+    SupportedOn (quasiRefl d μ) (supp d) := by
+  intro a b hab
+  rw [quasiRefl_apply]
+  rcases hab with ha | hb
+  · rw [not_mem_supp.mp ha]; simp
+  · rw [not_mem_supp.mp hb]; simp
+
+theorem isGt_twoLevel {G : Mat n} (h : IsGt G) : TwoLevelUnitary G := by
+  obtain ⟨d, μ, hμ, hd, rfl⟩ := h
+  exact ⟨quasiRefl_mem_unitaryGroup d hμ, supp d, hd, quasiRefl_supportedOn_supp d μ⟩
+
 end GaussRat
