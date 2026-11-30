@@ -20,7 +20,7 @@ there instantiate:
   any number of wires, from a weighted bound on four wires (`GaussRat.FourW`,
   `Bounded/Weight.lean`);
 * `Bounded.four` (`Bounded/Gates.lean`): on four wires every relation follows from relations
-  of weight at most `92` gates (`GaussRat.FourW 92`), by square peak reduction
+  of weight at most `86` gates (`GaussRat.FourW 86`), by square peak reduction
   (`Bounded/PeakSq.lean`) on the lattices `g E0` (`Bounded/Local.lean`);
 * `Bridge.QSys.generation`, `Bridge.QSys.relations` (`Bridge/QuasiReflection.lean`).
 -/

@@ -10,10 +10,12 @@ Two-level unitaries are letters (`near_of_twoLevel`: `Near 3`), and a letter of 
 (`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is a word of weight at most
 `5 k + 27` (`cost_le`).  The *cost* of a letter is the least weight of a word for it.
 
-Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 92`:
+Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 86`:
 
-* a square `a → g → X g` versus `a → X a → X g` has two letters of level `3` (cost at most `42`
-  each) and two steps, each a word of at most four gates (`StepWords.lean`): `42+4+4+42 = 92`;
+* a step costs at most `4` (`StepWords.lean`) and lowers the height, so a letter of height `h`
+  costs at most `4 h + 27` (`cost_le_H`), and a `Near 3` letter at most `39`;
+* a square `a → g → X g` versus `a → X a → X g` has two `Near 3` letters and two steps:
+  `39+4+4+39 = 86`;
 * merging two letters at height `0` costs at most `3 · 27 = 81`;
 * inserting a step and its inverse costs at most `2 · 4 = 8`.
 -/
@@ -201,8 +203,40 @@ theorem cost_step (a : U4) : cost (a⁻¹ * X a) ≤ 4 := by
   refine (cost_le_of (fun G hG => ⟨isGt_twoLevel (hl G hG), supportedOn_univ G⟩) hp).trans ?_
   rw [wlen_of_isGt hl]; exact hl4
 
-/-- The square hypotheses, with rewrites of total weight at most `92`. -/
-theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 92 X where
+theorem cost_mul_le (a b : U4) : cost (a * b) ≤ cost a + cost b := by
+  obtain ⟨l, hl, hp, hw⟩ := cost_spec a
+  obtain ⟨l', hl', hp', hw'⟩ := cost_spec b
+  have := cost_le_of (y := a * b) (l := l ++ l')
+    (fun G hG => (List.mem_append.1 hG).elim (hl G) (hl' G))
+    (by rw [List.prod_append, hp, hp', Submonoid.coe_mul])
+  rw [wlen_append] at this; omega
+
+/-- **Descent by steps.**  Each step lowers the height and costs at most `4`, and a letter of
+height `0` costs at most `27`. -/
+theorem cost_le_H (n : ℕ) : ∀ g : U4, H g ≤ n → cost g ≤ 4 * H g + 27 := by
+  induction n with
+  | zero =>
+    intro g hg
+    have := cost_le (near_zero_of_H (show H g = 0 by omega)); omega
+  | succ n ih =>
+    intro g hg
+    rcases Nat.eq_zero_or_pos (H g) with h0 | hpos
+    · have := cost_le (near_zero_of_H h0); omega
+    · have hlt : H (X g) < H g := H_X_lt hpos le_rfl
+      have e : X g * (g⁻¹ * X g)⁻¹ = g := by group
+      have h1 := ih (X g) (by omega)
+      have h2 := cost_step g
+      have h3 := cost_mul_le (X g) (g⁻¹ * X g)⁻¹
+      rw [e, cost_inv] at h3
+      omega
+
+theorem cost_near3 {y : U4} (h : Near 3 y) : cost y ≤ 39 := by
+  have := cost_le_H _ y le_rfl
+  have : H y ≤ 3 := H_le h
+  omega
+
+/-- The square hypotheses, with rewrites of total weight at most `86`. -/
+theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 86 X where
   h1 := hyp.h1
   one := by
     have := near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1
@@ -231,14 +265,14 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 92 X where
     · intro p hp
       simp [PeakReduction.pts] at hp
       subst hp; exact H_X_lt hg ha
-    · have c1 := cost_le hag
+    · have c1 := cost_near3 hag
       have c2 := cost_step g
       have c3 := cost_step a
-      have c4 := cost_le (near_XX hag)
+      have c4 := cost_near3 (near_XX hag)
       simp; omega
 
-theorem costClosed : PeakReduction.CostClosed (Near 3) cost 92
-    (fun w w' => EquivKW 4 92 (liftW w) (liftW w')) where
+theorem costClosed : PeakReduction.CostClosed (Near 3) cost 86
+    (fun w w' => EquivKW 4 86 (liftW w) (liftW w')) where
   cong :=
     { refl := fun _ => .refl
       symm := fun h => .symm h
@@ -268,7 +302,7 @@ theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod
       ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)), toU_val (hx G List.mem_cons_self).1.1]
 
 theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
-    EquivKW 4 92 x (liftW (x.map toU)) := by
+    EquivKW 4 86 x (liftW (x.map toU)) := by
   induction x with
   | nil => exact .refl
   | cons G x ih =>
@@ -286,8 +320,8 @@ theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
     · rw [l2, toU_val hG.1.1]; simp
 
 /-- **Bounded four-wire relations, counted in gates.**  On four wires, every relation follows
-from relations of weight at most `92`. -/
-theorem four : GaussRat.FourW 92 := by
+from relations of weight at most `86`. -/
+theorem four : GaussRat.FourW 86 := by
   intro x y hx hy hp
   have hX : ∀ z ∈ x.map toU, Near 3 z := by
     intro z hz
