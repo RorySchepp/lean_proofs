@@ -17,11 +17,14 @@ namespace TwoLevel.Bounded
 
 open GaussRat TwoLevel.ThreeWire Matrix Codes
 
-/-- A word of at most four gates realizing the four codes `gens` from `Lstd`. -/
-def OddCert (gens : List ℕ) : Prop :=
-  ∃ l : List (Mat 4), ∃ CG W : Mat 4, (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧
+/-- The word `l` of at most four gates realizes the four codes `gens` from `Lstd`. -/
+def OddCertL (gens : List ℕ) (l : List (Mat 4)) : Prop :=
+  ∃ CG W : Mat 4, (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧
     (piG • eBinv) * l.prod = CG + (2 : GaussRat) • W ∧ IsIntMat4 W ∧
     ∀ k : Fin 4, CG *ᵥ Pi.single k 1 = cvec (gens.getD k 0)
+
+/-- A word of at most four gates realizing the four codes `gens` from `Lstd`. -/
+def OddCert (gens : List ℕ) : Prop := ∃ l, OddCertL gens l
 
 def og0 : Mat 4 :=
   !![⟨1/2, 1/2⟩, ⟨-1/2, 1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩;

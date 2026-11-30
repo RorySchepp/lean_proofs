@@ -6,8 +6,14 @@ namespace TwoLevel.Bounded
 
 open GaussRat TwoLevel.ThreeWire Matrix Codes
 
-theorem cert36 : NbrCert [63, 98, 145, 48] := by
-  refine NbrCert.mk'
+def nbrY36 : Mat 4 :=
+  !![⟨1/2, -1/2⟩, ⟨0, -1/2⟩, ⟨0, 0⟩, ⟨-1/2, 0⟩;
+      ⟨0, 0⟩, ⟨0, -1/2⟩, ⟨1/2, 1/2⟩, ⟨1/2, 0⟩;
+      ⟨0, 0⟩, ⟨0, -1/2⟩, ⟨-1/2, -1/2⟩, ⟨1/2, 0⟩;
+      ⟨1/2, -1/2⟩, ⟨0, 1/2⟩, ⟨0, 0⟩, ⟨1/2, 0⟩]
+
+theorem cert36 : NbrCertY [63, 98, 145, 48] nbrY36 := by
+  refine NbrCertY.mk'
     (!![⟨1/2, -1/2⟩, ⟨0, -1/2⟩, ⟨0, 0⟩, ⟨-1/2, 0⟩;
       ⟨0, 0⟩, ⟨0, -1/2⟩, ⟨1/2, 1/2⟩, ⟨1/2, 0⟩;
       ⟨0, 0⟩, ⟨0, -1/2⟩, ⟨-1/2, -1/2⟩, ⟨1/2, 0⟩;
@@ -27,8 +33,14 @@ theorem cert36 : NbrCert [63, 98, 145, 48] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert37 : NbrCert [47, 3, 241, 51] := by
-  refine NbrCert.mk'
+def nbrY37 : Mat 4 :=
+  !![⟨1/2, 0⟩, ⟨0, 1/2⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩;
+      ⟨0, 1/2⟩, ⟨1/2, 0⟩, ⟨1/2, 1/2⟩, ⟨0, 0⟩;
+      ⟨0, 1/2⟩, ⟨1/2, 0⟩, ⟨-1/2, -1/2⟩, ⟨0, 0⟩;
+      ⟨1/2, 0⟩, ⟨0, 1/2⟩, ⟨0, 0⟩, ⟨-1/2, 1/2⟩]
+
+theorem cert37 : NbrCertY [47, 3, 241, 51] nbrY37 := by
+  refine NbrCertY.mk'
     (!![⟨1/2, 0⟩, ⟨0, 1/2⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩;
       ⟨0, 1/2⟩, ⟨1/2, 0⟩, ⟨1/2, 1/2⟩, ⟨0, 0⟩;
       ⟨0, 1/2⟩, ⟨1/2, 0⟩, ⟨-1/2, -1/2⟩, ⟨0, 0⟩;
@@ -48,8 +60,14 @@ theorem cert37 : NbrCert [47, 3, 241, 51] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert38 : NbrCert [239, 178, 65, 48] := by
-  refine NbrCert.mk'
+def nbrY38 : Mat 4 :=
+  !![⟨1/2, -1/2⟩, ⟨0, 1/2⟩, ⟨0, 0⟩, ⟨1/2, 0⟩;
+      ⟨0, 0⟩, ⟨1/2, 0⟩, ⟨1/2, 1/2⟩, ⟨0, 1/2⟩;
+      ⟨0, 0⟩, ⟨1/2, 0⟩, ⟨-1/2, -1/2⟩, ⟨0, 1/2⟩;
+      ⟨1/2, -1/2⟩, ⟨0, -1/2⟩, ⟨0, 0⟩, ⟨-1/2, 0⟩]
+
+theorem cert38 : NbrCertY [239, 178, 65, 48] nbrY38 := by
+  refine NbrCertY.mk'
     (!![⟨1/2, -1/2⟩, ⟨0, 1/2⟩, ⟨0, 0⟩, ⟨1/2, 0⟩;
       ⟨0, 0⟩, ⟨1/2, 0⟩, ⟨1/2, 1/2⟩, ⟨0, 1/2⟩;
       ⟨0, 0⟩, ⟨1/2, 0⟩, ⟨-1/2, -1/2⟩, ⟨0, 1/2⟩;
@@ -69,8 +87,14 @@ theorem cert38 : NbrCert [239, 178, 65, 48] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert39 : NbrCert [204, 204, 145, 218] := by
-  refine NbrCert.mk'
+def nbrY39 : Mat 4 :=
+  !![⟨-1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩;
+      ⟨-1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩;
+      ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨3/4, 1/4⟩, ⟨-1/4, 1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, -3/4⟩]
+
+theorem cert39 : NbrCertY [204, 204, 145, 218] nbrY39 := by
+  refine NbrCertY.mk'
     (!![⟨-1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩;
       ⟨-1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩;
       ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨3/4, 1/4⟩, ⟨-1/4, 1/4⟩;
@@ -90,8 +114,14 @@ theorem cert39 : NbrCert [204, 204, 145, 218] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert40 : NbrCert [130, 65, 39, 90] := by
-  refine NbrCert.mk'
+def nbrY40 : Mat 4 :=
+  !![⟨-1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, -3/4⟩, ⟨1/4, 1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨1/4, -3/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, -1/4⟩;
+      ⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
+      ⟨-1/4, 1/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨3/4, 1/4⟩]
+
+theorem cert40 : NbrCertY [130, 65, 39, 90] nbrY40 := by
+  refine NbrCertY.mk'
     (!![⟨-1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, -3/4⟩, ⟨1/4, 1/4⟩;
       ⟨1/4, -1/4⟩, ⟨1/4, -3/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, -1/4⟩;
       ⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
@@ -111,8 +141,14 @@ theorem cert40 : NbrCert [130, 65, 39, 90] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert41 : NbrCert [102, 9, 15, 102] := by
-  refine NbrCert.mk'
+def nbrY41 : Mat 4 :=
+  !![⟨1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩;
+      ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨-1/4, -3/4⟩, ⟨1/4, 1/4⟩;
+      ⟨-1/4, 1/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨3/4, 1/4⟩]
+
+theorem cert41 : NbrCertY [102, 9, 15, 102] nbrY41 := by
+  refine NbrCertY.mk'
     (!![⟨1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 1/4⟩;
       ⟨1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩;
       ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨-1/4, -3/4⟩, ⟨1/4, 1/4⟩;
@@ -132,8 +168,14 @@ theorem cert41 : NbrCert [102, 9, 15, 102] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert42 : NbrCert [252, 109, 145, 250] := by
-  refine NbrCert.mk'
+def nbrY42 : Mat 4 :=
+  !![⟨-1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩;
+      ⟨1/4, 1/4⟩, ⟨3/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩;
+      ⟨-1/4, -3/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, -3/4⟩]
+
+theorem cert42 : NbrCertY [252, 109, 145, 250] nbrY42 := by
+  refine NbrCertY.mk'
     (!![⟨-1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩;
       ⟨1/4, 1/4⟩, ⟨3/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩;
       ⟨-1/4, -3/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
@@ -153,8 +195,14 @@ theorem cert42 : NbrCert [252, 109, 145, 250] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert43 : NbrCert [240, 41, 240, 118] := by
-  refine NbrCert.mk'
+def nbrY43 : Mat 4 :=
+  !![⟨1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
+      ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 3/4⟩, ⟨1/4, 1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, -1/4⟩;
+      ⟨-1/4, 1/4⟩, ⟨-1/4, -1/4⟩, ⟨-1/4, -1/4⟩, ⟨3/4, 1/4⟩]
+
+theorem cert43 : NbrCertY [240, 41, 240, 118] nbrY43 := by
+  refine NbrCertY.mk'
     (!![⟨1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
       ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 3/4⟩, ⟨1/4, 1/4⟩;
       ⟨1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, -1/4⟩;
@@ -174,8 +222,14 @@ theorem cert43 : NbrCert [240, 41, 240, 118] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert44 : NbrCert [51, 51, 151, 134] := by
-  refine NbrCert.mk'
+def nbrY44 : Mat 4 :=
+  !![⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨3/4, -1/4⟩;
+      ⟨1/4, -3/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, -1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, -3/4⟩, ⟨1/4, -1/4⟩;
+      ⟨1/4, -1/4⟩, ⟨3/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨-1/4, 1/4⟩]
+
+theorem cert44 : NbrCertY [51, 51, 151, 134] nbrY44 := by
+  refine NbrCertY.mk'
     (!![⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨3/4, -1/4⟩;
       ⟨1/4, -3/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, -1/4⟩;
       ⟨1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, -3/4⟩, ⟨1/4, -1/4⟩;
@@ -195,8 +249,14 @@ theorem cert44 : NbrCert [51, 51, 151, 134] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem cert45 : NbrCert [204, 204, 238, 90] := by
-  refine NbrCert.mk'
+def nbrY45 : Mat 4 :=
+  !![⟨1/4, -3/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩;
+      ⟨-1/4, 1/4⟩, ⟨3/4, 1/4⟩, ⟨-1/4, -1/4⟩, ⟨-1/4, -1/4⟩;
+      ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 3/4⟩;
+      ⟨1/4, -1/4⟩, ⟨1/4, -1/4⟩, ⟨3/4, -1/4⟩, ⟨-1/4, -1/4⟩]
+
+theorem cert45 : NbrCertY [204, 204, 238, 90] nbrY45 := by
+  refine NbrCertY.mk'
     (!![⟨1/4, -3/4⟩, ⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩;
       ⟨-1/4, 1/4⟩, ⟨3/4, 1/4⟩, ⟨-1/4, -1/4⟩, ⟨-1/4, -1/4⟩;
       ⟨1/4, 1/4⟩, ⟨1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 3/4⟩;

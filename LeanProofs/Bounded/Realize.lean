@@ -18,7 +18,7 @@ open GaussRat TwoLevel.ThreeWire Matrix Codes
 theorem nbrData_certs : ∀ p ∈ nbrData, NbrCert p.2 := by
   simp only [nbrData, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true]
-  exact ⟨cert0, cert1, cert2, cert3, cert4, cert5, cert6, cert7, cert8, cert9, cert10, cert11, cert12, cert13, cert14, cert15, cert16, cert17, cert18, cert19, cert20, cert21, cert22, cert23, cert24, cert25, cert26, cert27, cert28, cert29, cert30, cert31, cert32, cert33, cert34, cert35, cert36, cert37, cert38, cert39, cert40, cert41, cert42, cert43, cert44, cert45⟩
+  exact ⟨⟨_, cert0⟩, ⟨_, cert1⟩, ⟨_, cert2⟩, ⟨_, cert3⟩, ⟨_, cert4⟩, ⟨_, cert5⟩, ⟨_, cert6⟩, ⟨_, cert7⟩, ⟨_, cert8⟩, ⟨_, cert9⟩, ⟨_, cert10⟩, ⟨_, cert11⟩, ⟨_, cert12⟩, ⟨_, cert13⟩, ⟨_, cert14⟩, ⟨_, cert15⟩, ⟨_, cert16⟩, ⟨_, cert17⟩, ⟨_, cert18⟩, ⟨_, cert19⟩, ⟨_, cert20⟩, ⟨_, cert21⟩, ⟨_, cert22⟩, ⟨_, cert23⟩, ⟨_, cert24⟩, ⟨_, cert25⟩, ⟨_, cert26⟩, ⟨_, cert27⟩, ⟨_, cert28⟩, ⟨_, cert29⟩, ⟨_, cert30⟩, ⟨_, cert31⟩, ⟨_, cert32⟩, ⟨_, cert33⟩, ⟨_, cert34⟩, ⟨_, cert35⟩, ⟨_, cert36⟩, ⟨_, cert37⟩, ⟨_, cert38⟩, ⟨_, cert39⟩, ⟨_, cert40⟩, ⟨_, cert41⟩, ⟨_, cert42⟩, ⟨_, cert43⟩, ⟨_, cert44⟩, ⟨_, cert45⟩⟩
 
 theorem nbrData_length : ∀ p ∈ nbrData, p.2.length = 4 := by
   have : (nbrData.all fun p => p.2.length == 4) = true := by decide +kernel
@@ -43,11 +43,10 @@ theorem actM_eq_of_goodY {Y : Mat 4} (hY : Y ∈ unitaryGroup (Fin 4) GaussRat) 
   rw [← hdual_actM_E0 hY, ← hdual_actM_E0 hP]
   exact hdual_anti hle
 
-theorem realize_of_cert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ} (hc : NbrCert gens)
-    (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
-    ∃ y ∈ unitaryGroup (Fin 4) GaussRat, Z = actM y E0 ∧
-      ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ l.prod = y := by
-  obtain ⟨Y, CG, W, h1, h2, h3, h4, ⟨l, hl, hl4, hint⟩⟩ := hc.ex
+theorem realize_of_certY {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ} {Y : Mat 4}
+    (hc : NbrCertY gens Y) (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
+    Y ∈ unitaryGroup (Fin 4) GaussRat ∧ Z = actM Y E0 := by
+  obtain ⟨CG, W, h1, h2, h3, h4, -⟩ := hc
   have hY : Y ∈ unitaryGroup (Fin 4) GaussRat := Matrix.mem_unitaryGroup_iff.2 h1
   have hle : actM Y E0 ≤ Z := by
     rw [E0_eq_span, actM, Submodule.map_span, Submodule.span_le]
@@ -66,10 +65,17 @@ theorem realize_of_cert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ}
       rw [← hpi, mulVec_mulVec _ piIM piM, piIM_mul_piM, one_mulVec]
     rw [hx, mem_iff_of_cong hZ ⟨_, isInt_mulVec h3 (single_mem_Lstd k), rfl⟩]
     exact hSg.2
-  have hZY : Z = actM Y E0 := by
-    refine le_antisymm ?_ hle
-    rw [← hZ.sd, ← hdual_actM_E0 hY]
-    exact hdual_anti hle
+  refine ⟨hY, le_antisymm ?_ hle⟩
+  rw [← hZ.sd, ← hdual_actM_E0 hY]
+  exact hdual_anti hle
+
+theorem realize_of_cert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ} (hc : NbrCert gens)
+    (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
+    ∃ y ∈ unitaryGroup (Fin 4) GaussRat, Z = actM y E0 ∧
+      ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ l.prod = y := by
+  obtain ⟨Y, hcY⟩ := hc.ex
+  obtain ⟨hY, hZY⟩ := realize_of_certY hZ hcY hg hlen
+  obtain ⟨-, -, -, -, -, -, ⟨l, hl, hl4, hint⟩⟩ := hcY
   refine ⟨l.prod, isGt_prod_mem_unitary hl, ?_, l, hl, hl4, rfl⟩
   rw [hZY, actM_eq_of_goodY hY hl hint]
 

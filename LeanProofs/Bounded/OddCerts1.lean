@@ -8,8 +8,8 @@ namespace TwoLevel.Bounded
 
 open GaussRat TwoLevel.ThreeWire Matrix Codes
 
-theorem ocert0 : OddCert [1, 8, 14, 7] := by
-  refine ⟨[og33, og2, og4], !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+theorem ocert0 : OddCertL [1, 8, 14, 7] [og33, og2, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -57,8 +57,8 @@ theorem ocert0 : OddCert [1, 8, 14, 7] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert1 : OddCert [1, 50, 16, 35] := by
-  refine ⟨[og17, og10, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert1 : OddCertL [1, 50, 16, 35] [og17, og10, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -106,8 +106,8 @@ theorem ocert1 : OddCert [1, 50, 16, 35] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert2 : OddCert [1, 50, 29, 45] := by
-  refine ⟨[og17, og10, og30, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
+theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -166,8 +166,8 @@ theorem ocert2 : OddCert [1, 50, 29, 45] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert3 : OddCert [1, 58, 14, 54] := by
-  refine ⟨[og33, og2, og22, og4], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -226,8 +226,8 @@ theorem ocert3 : OddCert [1, 58, 14, 54] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert4 : OddCert [1, 62, 26, 38] := by
-  refine ⟨[og25, og6, og30, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
+theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -286,8 +286,8 @@ theorem ocert4 : OddCert [1, 62, 26, 38] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert5 : OddCert [1, 62, 40, 23] := by
-  refine ⟨[og25, og6, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert5 : OddCertL [1, 62, 40, 23] [og25, og6, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -335,8 +335,8 @@ theorem ocert5 : OddCert [1, 62, 40, 23] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert6 : OddCert [1, 62, 13, 50] := by
-  refine ⟨[og25, og6, og28, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
+theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -395,8 +395,8 @@ theorem ocert6 : OddCert [1, 62, 13, 50] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert7 : OddCert [200, 8, 124, 112] := by
-  refine ⟨[og2], !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+theorem ocert7 : OddCertL [200, 8, 124, 112] [og2] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩],
@@ -422,8 +422,8 @@ theorem ocert7 : OddCert [200, 8, 124, 112] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert8 : OddCert [200, 8, 187, 183] := by
-  refine ⟨[og28, og2], !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+theorem ocert8 : OddCertL [200, 8, 187, 183] [og28, og2] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩],
@@ -460,8 +460,8 @@ theorem ocert8 : OddCert [200, 8, 187, 183] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert9 : OddCert [64, 76, 203, 11] := by
-  refine ⟨[og30], !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+theorem ocert9 : OddCertL [64, 76, 203, 11] [og30] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩],
@@ -487,8 +487,8 @@ theorem ocert9 : OddCert [64, 76, 203, 11] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert10 : OddCert [132, 136, 203, 11] := by
-  refine ⟨[og30, og0], !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+theorem ocert10 : OddCertL [132, 136, 203, 11] [og30, og0] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩],
@@ -525,8 +525,8 @@ theorem ocert10 : OddCert [132, 136, 203, 11] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert11 : OddCert [202, 8, 201, 11] := by
-  refine ⟨[og30, og2, og4], !![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
+theorem ocert11 : OddCertL [202, 8, 201, 11] [og30, og2, og4] := by
+  refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩],
@@ -574,8 +574,8 @@ theorem ocert11 : OddCert [202, 8, 201, 11] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert12 : OddCert [66, 196, 141, 11] := by
-  refine ⟨[og30, og3, og4], !![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
+theorem ocert12 : OddCertL [66, 196, 141, 11] [og30, og3, og4] := by
+  refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩],
@@ -623,8 +623,8 @@ theorem ocert12 : OddCert [66, 196, 141, 11] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert13 : OddCert [137, 196, 74, 7] := by
-  refine ⟨[og33, og3, og4], !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+theorem ocert13 : OddCertL [137, 196, 74, 7] [og33, og3, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
       ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩],
@@ -672,8 +672,8 @@ theorem ocert13 : OddCert [137, 196, 74, 7] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert14 : OddCert [177, 8, 126, 199] := by
-  refine ⟨[og31, og2, og4], !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
+theorem ocert14 : OddCertL [177, 8, 126, 199] [og31, og2, og4] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨1, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩],
@@ -721,8 +721,8 @@ theorem ocert14 : OddCert [177, 8, 126, 199] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert15 : OddCert [186, 8, 121, 203] := by
-  refine ⟨[og32, og2, og4], !![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
+theorem ocert15 : OddCertL [186, 8, 121, 203] [og32, og2, og4] := by
+  refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩],
@@ -770,8 +770,8 @@ theorem ocert15 : OddCert [186, 8, 121, 203] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert16 : OddCert [200, 8, 203, 11] := by
-  refine ⟨[og30, og2], !![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
+theorem ocert16 : OddCertL [200, 8, 203, 11] [og30, og2] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩],
@@ -808,8 +808,8 @@ theorem ocert16 : OddCert [200, 8, 203, 11] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert17 : OddCert [234, 233, 13, 49] := by
-  refine ⟨[og22, og6, og30, og0], !![⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩;
+theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -868,8 +868,8 @@ theorem ocert17 : OddCert [234, 233, 13, 49] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert18 : OddCert [50, 13, 212, 235] := by
-  refine ⟨[og24, og7, og0], !![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert18 : OddCertL [50, 13, 212, 235] [og24, og7, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩],
@@ -917,8 +917,8 @@ theorem ocert18 : OddCert [50, 13, 212, 235] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert19 : OddCert [62, 13, 224, 211] := by
-  refine ⟨[og16, og11, og0], !![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert19 : OddCertL [62, 13, 224, 211] [og16, og11, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩],
@@ -966,8 +966,8 @@ theorem ocert19 : OddCert [62, 13, 224, 211] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert20 : OddCert [225, 226, 13, 61] := by
-  refine ⟨[og14, og10, og30, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
+theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩],
@@ -1026,8 +1026,8 @@ theorem ocert20 : OddCert [225, 226, 13, 61] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert21 : OddCert [64, 224, 32, 112] := by
-  refine ⟨[og14], !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
+theorem ocert21 : OddCertL [64, 224, 32, 112] [og14] := by
+  refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩],
@@ -1053,8 +1053,8 @@ theorem ocert21 : OddCert [64, 224, 32, 112] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert22 : OddCert [147, 224, 32, 163] := by
-  refine ⟨[og14, og8], !![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert22 : OddCertL [147, 224, 32, 163] [og14, og8] := by
+  refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 1⟩],
@@ -1091,8 +1091,8 @@ theorem ocert22 : OddCert [147, 224, 32, 163] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert23 : OddCert [227, 76, 124, 35] := by
-  refine ⟨[og10], !![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert23 : OddCertL [227, 76, 124, 35] [og10] := by
+  refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩],
@@ -1118,8 +1118,8 @@ theorem ocert23 : OddCert [227, 76, 124, 35] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert24 : OddCert [227, 156, 172, 35] := by
-  refine ⟨[og12, og10], !![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert24 : OddCertL [227, 156, 172, 35] [og12, og10] := by
+  refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 0⟩],
@@ -1156,8 +1156,8 @@ theorem ocert24 : OddCert [227, 156, 172, 35] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert25 : OddCert [182, 137, 156, 163] := by
-  refine ⟨[og13, og8, og0], !![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert25 : OddCertL [182, 137, 156, 163] [og13, og8, og0] := by
+  refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],
@@ -1205,8 +1205,8 @@ theorem ocert25 : OddCert [182, 137, 156, 163] := by
   · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
   · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
 
-theorem ocert26 : OddCert [133, 186, 172, 147] := by
-  refine ⟨[og12, og9, og0], !![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
+theorem ocert26 : OddCertL [133, 186, 172, 147] [og12, og9, og0] := by
+  refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨1, 0⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩],

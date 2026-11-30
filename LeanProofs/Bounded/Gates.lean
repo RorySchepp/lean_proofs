@@ -2,6 +2,7 @@ import LeanProofs.Bounded.Local
 import LeanProofs.Bounded.RoundW
 import LeanProofs.Bounded.Near1
 import LeanProofs.Bounded.OddRealize
+import LeanProofs.Bounded.PairRealize
 import LeanProofs.Bounded.Weight
 import LeanProofs.Bounded.PeakSq
 
@@ -13,14 +14,17 @@ of level `k` (`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is 
 at most `4 k + 18` (`cost_le`, from `short_level_w4`).  The *cost* of a letter is the least
 weight of a word for it.
 
-Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 44`:
+Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 42`:
 
 * a step costs at most `4` (`StepWords.lean`) and lowers the height, so a letter of height `h`
-  costs at most `4 h + 14` (`cost_le_H`), and a `Near 1` letter at most `18`: a letter of
-  height `0` is a word of at most four gates times an integral unitary (`OddRealize.lean`), so
-  it costs at most `4 + 10 = 14` (`cost_K`);
+  costs at most `4 h + 14` (`cost_le_H`): a letter of height `0` is a word of at most four
+  gates times an integral unitary (`OddRealize.lean`), so it costs at most `4 + 10 = 14`
+  (`cost_K`);
+* a `Near 1` letter is a word of at most six gates times an integral unitary, by `4830`
+  kernel-checked certificates (`PairRealize.lean`), so it costs at most `6 + 10 = 16`
+  (`cost_near1`);
 * a square `a → g → X g` versus `a → X a → X g` has two `Near 1` letters and two steps:
-  `18+4+4+18 = 44`;
+  `16+4+4+16 = 40`;
 * merging two letters at height `0` costs at most `3 · 14 = 42`;
 * inserting a step and its inverse costs at most `2 · 4 = 8`.
 -/
@@ -221,13 +225,24 @@ theorem cost_le_H (n : ℕ) : ∀ g : U4, H g ≤ n → cost g ≤ 4 * H g + 14 
       rw [e, cost_inv] at h3
       omega
 
-theorem cost_near1 {y : U4} (h : Near 1 y) : cost y ≤ 18 := by
-  have := cost_le_H _ y le_rfl
-  have : H y ≤ 1 := H_le h
+/-- **`Near 1` letters cost at most `16`**: six gates times an integral unitary
+(`near1_split`, `PairRealize.lean`), which is a word of weight at most `10`
+(`short_level_w4`). -/
+theorem cost_near1 {y : U4} (h : Near 1 y) : cost y ≤ 16 := by
+  obtain ⟨V, hV, hV6, hk⟩ := near1_split h
+  have hP := isGt_prod_mem_unitary hV
+  have hkU : (V.prod)ᴴ * (y : Mat 4)ᴴ ∈ unitaryGroup (Fin 4) GaussRat :=
+    Submonoid.mul_mem _ (unitary_ct_mem hP) (y⁻¹ : U4).2
+  obtain ⟨l₀, hw₀, hT₀, hp₀⟩ := short_level_w4 0 hkU hk
+  have hc := cost_le_of (y := y⁻¹) (l := V ++ l₀)
+    (fun G hG => (List.mem_append.1 hG).elim (fun hG => ⟨isGt_twoLevel (hV G hG), supportedOn_univ G⟩)
+      (fun hG => ⟨hT₀ G hG, supportedOn_univ G⟩))
+    (by rw [List.prod_append, hp₀, ← Matrix.mul_assoc, self_mul_ct hP, Matrix.one_mul]; rfl)
+  rw [wlen_append, wlen_of_isGt hV, cost_inv] at hc
   omega
 
-/-- The square hypotheses, with rewrites of total weight at most `44`. -/
-theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 44 X where
+/-- The square hypotheses, with rewrites of total weight at most `42`. -/
+theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 42 X where
   h1 := hyp.h1
   one := by
     have := near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1
@@ -262,8 +277,8 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 44 X where
       have c4 := cost_near1 (near_XX_k hag)
       simp; omega
 
-theorem costClosed : PeakReduction.CostClosed (Near 1) cost 44
-    (fun w w' => EquivKW 4 44 (liftW w) (liftW w')) where
+theorem costClosed : PeakReduction.CostClosed (Near 1) cost 42
+    (fun w w' => EquivKW 4 42 (liftW w) (liftW w')) where
   cong :=
     { refl := fun _ => .refl
       symm := fun h => .symm h
@@ -293,7 +308,7 @@ theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod
       ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)), toU_val (hx G List.mem_cons_self).1.1]
 
 theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
-    EquivKW 4 44 x (liftW (x.map toU)) := by
+    EquivKW 4 42 x (liftW (x.map toU)) := by
   induction x with
   | nil => exact .refl
   | cons G x ih =>
@@ -311,8 +326,8 @@ theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
     · rw [l2, toU_val hG.1.1]; simp
 
 /-- **Bounded four-wire relations, counted in gates.**  On four wires, every relation follows
-from relations of weight at most `44`. -/
-theorem four : GaussRat.FourW 44 := by
+from relations of weight at most `42`. -/
+theorem four : GaussRat.FourW 42 := by
   intro x y hx hy hp
   have hX : ∀ z ∈ x.map toU, Near 1 z := by
     intro z hz

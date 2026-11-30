@@ -52,7 +52,7 @@ theorem levLe_of_sc {ℓ : ℕ} {g : Mat 4} (h : sc ℓ (actM g Lstd) ≤ Lstd) 
 theorem oddData_certs : ∀ p ∈ oddData, OddCert p.2 := by
   simp only [oddData, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true]
-  exact ⟨ocert0, ocert1, ocert2, ocert3, ocert4, ocert5, ocert6, ocert7, ocert8, ocert9, ocert10, ocert11, ocert12, ocert13, ocert14, ocert15, ocert16, ocert17, ocert18, ocert19, ocert20, ocert21, ocert22, ocert23, ocert24, ocert25, ocert26, ocert27, ocert28, ocert29, ocert30, ocert31, ocert32, ocert33, ocert34, ocert35, ocert36, ocert37, ocert38, ocert39, ocert40, ocert41, ocert42, ocert43, ocert44, ocert45, ocert46, ocert47, ocert48, ocert49, ocert50, ocert51, ocert52, ocert53, ocert54, ocert55, ocert56, ocert57, ocert58, ocert59, ocert60, ocert61, ocert62, ocert63, ocert64, ocert65, ocert66, ocert67, ocert68, ocert69, ocert70, ocert71, ocert72, ocert73, ocert74, ocert75, ocert76, ocert77, ocert78, ocert79, ocert80, ocert81, ocert82, ocert83, ocert84, ocert85, ocert86, ocert87, ocert88, ocert89, ocert90, ocert91, ocert92, ocert93, ocert94, ocert95, ocert96, ocert97, ocert98, ocert99, ocert100, ocert101, ocert102, ocert103, ocert104⟩
+  exact ⟨⟨_, ocert0⟩, ⟨_, ocert1⟩, ⟨_, ocert2⟩, ⟨_, ocert3⟩, ⟨_, ocert4⟩, ⟨_, ocert5⟩, ⟨_, ocert6⟩, ⟨_, ocert7⟩, ⟨_, ocert8⟩, ⟨_, ocert9⟩, ⟨_, ocert10⟩, ⟨_, ocert11⟩, ⟨_, ocert12⟩, ⟨_, ocert13⟩, ⟨_, ocert14⟩, ⟨_, ocert15⟩, ⟨_, ocert16⟩, ⟨_, ocert17⟩, ⟨_, ocert18⟩, ⟨_, ocert19⟩, ⟨_, ocert20⟩, ⟨_, ocert21⟩, ⟨_, ocert22⟩, ⟨_, ocert23⟩, ⟨_, ocert24⟩, ⟨_, ocert25⟩, ⟨_, ocert26⟩, ⟨_, ocert27⟩, ⟨_, ocert28⟩, ⟨_, ocert29⟩, ⟨_, ocert30⟩, ⟨_, ocert31⟩, ⟨_, ocert32⟩, ⟨_, ocert33⟩, ⟨_, ocert34⟩, ⟨_, ocert35⟩, ⟨_, ocert36⟩, ⟨_, ocert37⟩, ⟨_, ocert38⟩, ⟨_, ocert39⟩, ⟨_, ocert40⟩, ⟨_, ocert41⟩, ⟨_, ocert42⟩, ⟨_, ocert43⟩, ⟨_, ocert44⟩, ⟨_, ocert45⟩, ⟨_, ocert46⟩, ⟨_, ocert47⟩, ⟨_, ocert48⟩, ⟨_, ocert49⟩, ⟨_, ocert50⟩, ⟨_, ocert51⟩, ⟨_, ocert52⟩, ⟨_, ocert53⟩, ⟨_, ocert54⟩, ⟨_, ocert55⟩, ⟨_, ocert56⟩, ⟨_, ocert57⟩, ⟨_, ocert58⟩, ⟨_, ocert59⟩, ⟨_, ocert60⟩, ⟨_, ocert61⟩, ⟨_, ocert62⟩, ⟨_, ocert63⟩, ⟨_, ocert64⟩, ⟨_, ocert65⟩, ⟨_, ocert66⟩, ⟨_, ocert67⟩, ⟨_, ocert68⟩, ⟨_, ocert69⟩, ⟨_, ocert70⟩, ⟨_, ocert71⟩, ⟨_, ocert72⟩, ⟨_, ocert73⟩, ⟨_, ocert74⟩, ⟨_, ocert75⟩, ⟨_, ocert76⟩, ⟨_, ocert77⟩, ⟨_, ocert78⟩, ⟨_, ocert79⟩, ⟨_, ocert80⟩, ⟨_, ocert81⟩, ⟨_, ocert82⟩, ⟨_, ocert83⟩, ⟨_, ocert84⟩, ⟨_, ocert85⟩, ⟨_, ocert86⟩, ⟨_, ocert87⟩, ⟨_, ocert88⟩, ⟨_, ocert89⟩, ⟨_, ocert90⟩, ⟨_, ocert91⟩, ⟨_, ocert92⟩, ⟨_, ocert93⟩, ⟨_, ocert94⟩, ⟨_, ocert95⟩, ⟨_, ocert96⟩, ⟨_, ocert97⟩, ⟨_, ocert98⟩, ⟨_, ocert99⟩, ⟨_, ocert100⟩, ⟨_, ocert101⟩, ⟨_, ocert102⟩, ⟨_, ocert103⟩, ⟨_, ocert104⟩⟩
 
 
 theorem oddData_length : ∀ p ∈ oddData, p.2.length = 4 := by
@@ -64,10 +64,10 @@ theorem hdual_actM_Lstd {g : Mat 4} (hg : g ∈ unitaryGroup (Fin 4) GaussRat) :
   rw [hdual_actM_unitary hg, hdual_Lstd]
 
 /-- A certificate gives `Z = w Lstd` for a word `w` of at most four gates. -/
-theorem realize_of_oddCert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ}
-    (hc : OddCert gens) (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
-    ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ Z = actM l.prod Lstd := by
-  obtain ⟨l, CG, W, hl, hl4, h2, h3, h4⟩ := hc
+theorem realize_of_oddCertL {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ}
+    {l : List (Mat 4)} (hc : OddCertL gens l) (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
+    (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ Z = actM l.prod Lstd := by
+  obtain ⟨CG, W, hl, hl4, h2, h3, h4⟩ := hc
   have hP := isGt_prod_mem_unitary hl
   have hM : piM * l.prod = eB * (CG + (2 : GaussRat) • W) := by
     rw [← h2, ← Matrix.mul_assoc, Matrix.mul_smul, eB_mul_eBinv, piM, sM]
@@ -87,9 +87,15 @@ theorem realize_of_oddCert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List �
       rw [← hpi, mulVec_mulVec _ piIM piM, piIM_mul_piM, one_mulVec]
     rw [hx, mem_iff_of_cong hZ ⟨_, isInt_mulVec h3 (single_mem_Lstd k), rfl⟩]
     exact hSg.2
-  refine ⟨l, hl, hl4, le_antisymm ?_ hle⟩
+  refine ⟨hl, hl4, le_antisymm ?_ hle⟩
   rw [← hZ.sd, ← hdual_actM_Lstd hP]
   exact hdual_anti hle
+
+theorem realize_of_oddCert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ}
+    (hc : OddCert gens) (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
+    ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ Z = actM l.prod Lstd := by
+  obtain ⟨l, hc⟩ := hc
+  exact ⟨l, realize_of_oddCertL hZ hc hg hlen⟩
 
 /-- **Odd self-dual neighbours of `E0` are reached from `Lstd` by at most four gates.** -/
 theorem odd_realized {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) (hodd : ¬ IsEvenL Z) :
