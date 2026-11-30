@@ -1,21 +1,23 @@
 import LeanProofs.Bounded.Local
 import LeanProofs.Bounded.RoundW
+import LeanProofs.Bounded.Near1
 import LeanProofs.Bounded.Weight
 import LeanProofs.Bounded.PeakSq
 
 /-!
 # Letters, gates and the bounded four-wire relations
 
-Two-level unitaries are letters (`near_of_twoLevel`: `Near 3`), and a letter of level `k`
-(`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is a word of weight at most
-`4 k + 25` (`cost_le`, from `short_level_w4`).  The *cost* of a letter is the least weight of a word for it.
+Two-level unitaries are letters `Near 1` (`near_one_of_twoLevel`, `Near1.lean`), and a letter
+of level `k` (`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is a word of weight
+at most `4 k + 25` (`cost_le`, from `short_level_w4`).  The *cost* of a letter is the least
+weight of a word for it.
 
-Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 82`:
+Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 75`:
 
 * a step costs at most `4` (`StepWords.lean`) and lowers the height, so a letter of height `h`
-  costs at most `4 h + 25` (`cost_le_H`), and a `Near 3` letter at most `37`;
-* a square `a → g → X g` versus `a → X a → X g` has two `Near 3` letters and two steps:
-  `37+4+4+37 = 82`;
+  costs at most `4 h + 25` (`cost_le_H`), and a `Near 1` letter at most `29`;
+* a square `a → g → X g` versus `a → X a → X g` has two `Near 1` letters and two steps:
+  `29+4+4+29 = 66`;
 * merging two letters at height `0` costs at most `3 · 25 = 75`;
 * inserting a step and its inverse costs at most `2 · 4 = 8`.
 -/
@@ -230,13 +232,13 @@ theorem cost_le_H (n : ℕ) : ∀ g : U4, H g ≤ n → cost g ≤ 4 * H g + 25 
       rw [e, cost_inv] at h3
       omega
 
-theorem cost_near3 {y : U4} (h : Near 3 y) : cost y ≤ 37 := by
+theorem cost_near1 {y : U4} (h : Near 1 y) : cost y ≤ 29 := by
   have := cost_le_H _ y le_rfl
-  have : H y ≤ 3 := H_le h
+  have : H y ≤ 1 := H_le h
   omega
 
-/-- The square hypotheses, with rewrites of total weight at most `82`. -/
-theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 82 X where
+/-- The square hypotheses, with rewrites of total weight at most `75`. -/
+theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 75 X where
   h1 := hyp.h1
   one := by
     have := near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1
@@ -252,7 +254,7 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 82 X where
     have c2 := cost_le (k := 0) (by simpa using near_zero_mul h₁ h₂)
     have c3 := cost_le (near_zero_of_H h₂)
     omega
-  stepY g _ := (near_X1 g).mono (by norm_num)
+  stepY g _ := near_X1 g
   stepH g hg := H_X_lt hg le_rfl
   step_cost g _ := by have := cost_step g; omega
   square a g hg hag ha := by
@@ -260,19 +262,19 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 3) cost 82 X where
     · intro y hy
       simp only [List.mem_cons, List.not_mem_nil, or_false] at hy
       rcases hy with rfl | rfl
-      · exact (near_X1 a).mono (by norm_num)
-      · exact near_XX hag
+      · exact near_X1 a
+      · exact near_XX_k hag
     · intro p hp
       simp [PeakReduction.pts] at hp
       subst hp; exact H_X_lt hg ha
-    · have c1 := cost_near3 hag
+    · have c1 := cost_near1 hag
       have c2 := cost_step g
       have c3 := cost_step a
-      have c4 := cost_near3 (near_XX hag)
+      have c4 := cost_near1 (near_XX_k hag)
       simp; omega
 
-theorem costClosed : PeakReduction.CostClosed (Near 3) cost 82
-    (fun w w' => EquivKW 4 82 (liftW w) (liftW w')) where
+theorem costClosed : PeakReduction.CostClosed (Near 1) cost 75
+    (fun w w' => EquivKW 4 75 (liftW w) (liftW w')) where
   cong :=
     { refl := fun _ => .refl
       symm := fun h => .symm h
@@ -291,8 +293,8 @@ noncomputable def toU (G : Mat 4) : U4 := if h : G ∈ unitaryGroup (Fin 4) Gaus
 theorem toU_val {G : Mat 4} (h : G ∈ unitaryGroup (Fin 4) GaussRat) : toU G = ⟨G, h⟩ := by
   simp only [toU, h, ↓reduceDIte]
 
-theorem near_toU {G : Mat 4} (h : TwoLevelUnitary G) : Near 3 (toU G) := by
-  rw [toU_val h.1]; exact near_of_twoLevel h
+theorem near_toU {G : Mat 4} (h : TwoLevelUnitary G) : Near 1 (toU G) := by
+  rw [toU_val h.1]; exact near_one_of_twoLevel h
 
 theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod : Mat 4) = x.prod := by
   induction x with
@@ -302,7 +304,7 @@ theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod
       ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)), toU_val (hx G List.mem_cons_self).1.1]
 
 theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
-    EquivKW 4 82 x (liftW (x.map toU)) := by
+    EquivKW 4 75 x (liftW (x.map toU)) := by
   induction x with
   | nil => exact .refl
   | cons G x ih =>
@@ -320,14 +322,14 @@ theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
     · rw [l2, toU_val hG.1.1]; simp
 
 /-- **Bounded four-wire relations, counted in gates.**  On four wires, every relation follows
-from relations of weight at most `82`. -/
-theorem four : GaussRat.FourW 82 := by
+from relations of weight at most `75`. -/
+theorem four : GaussRat.FourW 75 := by
   intro x y hx hy hp
-  have hX : ∀ z ∈ x.map toU, Near 3 z := by
+  have hX : ∀ z ∈ x.map toU, Near 1 z := by
     intro z hz
     obtain ⟨G, hG, rfl⟩ := List.mem_map.1 hz
     exact near_toU (hx G hG).1
-  have hY : ∀ z ∈ y.map toU, Near 3 z := by
+  have hY : ∀ z ∈ y.map toU, Near 1 z := by
     intro z hz
     obtain ⟨G, hG, rfl⟩ := List.mem_map.1 hz
     exact near_toU (hy G hG).1
