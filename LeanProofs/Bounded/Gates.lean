@@ -1,6 +1,7 @@
 import LeanProofs.Bounded.Local
 import LeanProofs.Bounded.RoundW
 import LeanProofs.Bounded.Near1
+import LeanProofs.Bounded.OddRealize
 import LeanProofs.Bounded.Weight
 import LeanProofs.Bounded.PeakSq
 
@@ -12,43 +13,21 @@ of level `k` (`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is 
 at most `4 k + 24` (`cost_le`, from `short_level_w4`).  The *cost* of a letter is the least
 weight of a word for it.
 
-Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 72`:
+Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 60`:
 
 * a step costs at most `4` (`StepWords.lean`) and lowers the height, so a letter of height `h`
-  costs at most `4 h + 24` (`cost_le_H`), and a `Near 1` letter at most `28`;
+  costs at most `4 h + 20` (`cost_le_H`), and a `Near 1` letter at most `24`: a letter of
+  height `0` is a word of at most four gates times an integral unitary (`OddRealize.lean`), so
+  it costs at most `4 + 16 = 20` (`cost_K`);
 * a square `a → g → X g` versus `a → X a → X g` has two `Near 1` letters and two steps:
-  `28+4+4+28 = 64`;
-* merging two letters at height `0` costs at most `3 · 24 = 72`;
+  `24+4+4+24 = 56`;
+* merging two letters at height `0` costs at most `3 · 20 = 60`;
 * inserting a step and its inverse costs at most `2 · 4 = 8`.
 -/
 
 namespace TwoLevel.Bounded
 
 open GaussRat TwoLevel.ThreeWire Matrix
-
-theorem piG_eB_int : IsIntMat4 (piG • eB) := by
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp [eB, piG, IsInt, IsIntQ] <;> norm_num
-
-theorem piG_eBinv_int : IsIntMat4 (piG • eBinv) := by
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp [eBinv, piG, IsInt, IsIntQ] <;> norm_num
-
-theorem sc_one_E0_le : sc 1 E0 ≤ Lstd := by
-  rintro _ ⟨y, hy, rfl⟩
-  have hy' := mem_E0.1 hy
-  have := isInt_mulVec piG_eB_int hy'
-  convert this using 1
-  show sM (piG ^ 1) *ᵥ y = _
-  rw [sM_mulVec, smul_mulVec, mulVec_mulVec, eB_mul_eBinv, one_mulVec, pow_one]
-
-theorem sc_one_Lstd_le : sc 1 Lstd ≤ E0 := by
-  rintro _ ⟨y, hy, rfl⟩
-  refine mem_E0.2 ?_
-  have := isInt_mulVec piG_eBinv_int hy
-  convert this using 1
-  show eBinv *ᵥ (sM (piG ^ 1) *ᵥ y) = _
-  rw [sM_mulVec, mulVec_smul, smul_mulVec, pow_one]
 
 theorem sc_Lstd_of_levLe {ℓ : ℕ} {g : Mat 4} (h : LevLe ℓ g) : sc ℓ (actM g Lstd) ≤ Lstd := by
   rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
@@ -57,13 +36,6 @@ theorem sc_Lstd_of_levLe {ℓ : ℕ} {g : Mat 4} (h : LevLe ℓ g) : sc ℓ (act
   convert this using 1
   show sM (piG ^ ℓ) *ᵥ (g *ᵥ y) = _
   rw [sM_mulVec, smul_mulVec]
-
-theorem levLe_of_sc {ℓ : ℕ} {g : Mat 4} (h : sc ℓ (actM g Lstd) ≤ Lstd) : LevLe ℓ g := by
-  intro i j
-  have hm : sM (piG ^ ℓ) *ᵥ (g *ᵥ Pi.single j 1) ∈ sc ℓ (actM g Lstd) :=
-    ⟨_, ⟨_, single_mem_Lstd j, rfl⟩, rfl⟩
-  have := h hm i
-  simpa [sM_mulVec, Matrix.mulVec_single_one] using this
 
 theorem near_of_levLe {ℓ : ℕ} {g : U4} (h : LevLe ℓ (g : Mat 4)) (h' : LevLe ℓ (g : Mat 4)ᴴ) :
     Near (ℓ + 2) g := by
@@ -213,17 +185,34 @@ theorem cost_mul_le (a b : U4) : cost (a * b) ≤ cost a + cost b := by
     (by rw [List.prod_append, hp, hp', Submonoid.coe_mul])
   rw [wlen_append] at this; omega
 
+/-- **Letters of height `0` cost at most `20`**: a word of at most four gates times an integral
+unitary (`K_split`), which is a word of weight at most `16` (`short_level_w4`). -/
+theorem cost_K {y : U4} (h : Near 0 y) : cost y ≤ 20 := by
+  have hE : actM (y : Mat 4) E0 = E0 := eq_of_close_zero h
+  obtain ⟨l, hl, hl4, hk⟩ := K_split y.2 hE
+  have hP := isGt_prod_mem_unitary hl
+  have hkU : (l.prod)ᴴ * (y : Mat 4) ∈ unitaryGroup (Fin 4) GaussRat :=
+    Submonoid.mul_mem _ (unitary_ct_mem hP) y.2
+  obtain ⟨l₀, hw₀, hT₀, hp₀⟩ := short_level_w4 0 hkU hk
+  have hc := cost_le_of (y := y) (l := l ++ l₀)
+    (fun G hG => (List.mem_append.1 hG).elim (fun hG => ⟨isGt_twoLevel (hl G hG), supportedOn_univ G⟩)
+      (fun hG => ⟨hT₀ G hG, supportedOn_univ G⟩))
+    (by rw [List.prod_append, hp₀, ← Matrix.mul_assoc, self_mul_ct hP,
+      Matrix.one_mul])
+  rw [wlen_append, wlen_of_isGt hl] at hc
+  omega
+
 /-- **Descent by steps.**  Each step lowers the height and costs at most `4`, and a letter of
-height `0` costs at most `24`. -/
-theorem cost_le_H (n : ℕ) : ∀ g : U4, H g ≤ n → cost g ≤ 4 * H g + 24 := by
+height `0` costs at most `20` (`cost_K`). -/
+theorem cost_le_H (n : ℕ) : ∀ g : U4, H g ≤ n → cost g ≤ 4 * H g + 20 := by
   induction n with
   | zero =>
     intro g hg
-    have := cost_le (near_zero_of_H (show H g = 0 by omega)); omega
+    have := cost_K (near_zero_of_H (show H g = 0 by omega)); omega
   | succ n ih =>
     intro g hg
     rcases Nat.eq_zero_or_pos (H g) with h0 | hpos
-    · have := cost_le (near_zero_of_H h0); omega
+    · have := cost_K (near_zero_of_H h0); omega
     · have hlt : H (X g) < H g := H_X_lt hpos le_rfl
       have e : X g * (g⁻¹ * X g)⁻¹ = g := by group
       have h1 := ih (X g) (by omega)
@@ -232,27 +221,27 @@ theorem cost_le_H (n : ℕ) : ∀ g : U4, H g ≤ n → cost g ≤ 4 * H g + 24 
       rw [e, cost_inv] at h3
       omega
 
-theorem cost_near1 {y : U4} (h : Near 1 y) : cost y ≤ 28 := by
+theorem cost_near1 {y : U4} (h : Near 1 y) : cost y ≤ 24 := by
   have := cost_le_H _ y le_rfl
   have : H y ≤ 1 := H_le h
   omega
 
-/-- The square hypotheses, with rewrites of total weight at most `72`. -/
-theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 72 X where
+/-- The square hypotheses, with rewrites of total weight at most `60`. -/
+theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 60 X where
   h1 := hyp.h1
   one := by
     have := near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1
     simpa using this.mono (by norm_num)
   c_one := by
-    have := cost_le (k := 0) (near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1)
+    have := cost_K (near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1)
     simp at this; omega
   inv _ h := near_inv h
   c_inv := cost_inv
   base g hg := (near_zero_of_H hg).mono (by norm_num)
   base_cost y₁ y₂ _ _ h₁ h₂ := by
-    have c1 := cost_le (near_zero_of_H h₁)
-    have c2 := cost_le (k := 0) (by simpa using near_zero_mul h₁ h₂)
-    have c3 := cost_le (near_zero_of_H h₂)
+    have c1 := cost_K (near_zero_of_H h₁)
+    have c2 := cost_K (by simpa using near_zero_mul h₁ h₂)
+    have c3 := cost_K (near_zero_of_H h₂)
     omega
   stepY g _ := near_X1 g
   stepH g hg := H_X_lt hg le_rfl
@@ -273,8 +262,8 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 72 X where
       have c4 := cost_near1 (near_XX_k hag)
       simp; omega
 
-theorem costClosed : PeakReduction.CostClosed (Near 1) cost 72
-    (fun w w' => EquivKW 4 72 (liftW w) (liftW w')) where
+theorem costClosed : PeakReduction.CostClosed (Near 1) cost 60
+    (fun w w' => EquivKW 4 60 (liftW w) (liftW w')) where
   cong :=
     { refl := fun _ => .refl
       symm := fun h => .symm h
@@ -304,7 +293,7 @@ theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod
       ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)), toU_val (hx G List.mem_cons_self).1.1]
 
 theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
-    EquivKW 4 72 x (liftW (x.map toU)) := by
+    EquivKW 4 60 x (liftW (x.map toU)) := by
   induction x with
   | nil => exact .refl
   | cons G x ih =>
@@ -322,8 +311,8 @@ theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
     · rw [l2, toU_val hG.1.1]; simp
 
 /-- **Bounded four-wire relations, counted in gates.**  On four wires, every relation follows
-from relations of weight at most `72`. -/
-theorem four : GaussRat.FourW 72 := by
+from relations of weight at most `60`. -/
+theorem four : GaussRat.FourW 60 := by
   intro x y hx hy hp
   have hX : ∀ z ∈ x.map toU, Near 1 z := by
     intro z hz

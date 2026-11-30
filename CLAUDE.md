@@ -51,13 +51,16 @@ lake build
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Bounded/` — four-wire relations of bounded length (`Bounded.four :
-  GaussRat.FourW 72`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
+  GaussRat.FourW 60`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
   counts a two-level unitary as 1 or 2 gates, `Generation/Weight` has `IsGt`, `wt`, `wlen`),
   `Peak` (abstract peak reduction), `PeakSq` (peak reduction with squares and letter costs),
   `Level`/`Short`/`ShortW`/`RoundW` (unitaries of 2-adic level `ℓ` are `≤ 5ℓ+16` two-level
   unitaries, `≤ 4ℓ+16` gates, since each integralizing round has level one), `Lattice`
   (`O2`, hermitian duals), `E0`/`Step` (the base lattice and the step lattice), `Codes`,
-  `Neighbours`, `NbrCert*`, `Near1` (two-level unitaries are 1-close to `E0`), `Realize` (every step lattice is `y E0`, by a kernel-checked
+  `Neighbours`, `NbrCert*`, `Near1` (two-level unitaries are 1-close to `E0`),
+  `CodesData`/`CodesAll`/`OddCert*`/`OddRealize` (the 105 odd self-dual neighbours of `E0` are
+  `w Lstd` for words `w` of at most 4 gates, so a height-0 letter is `≤ 4` gates times an
+  integral unitary), `Realize` (every step lattice is `y E0`, by a kernel-checked
   classification of 46 cases), `StepWords` (each of the 46 is reached by at most 4 gates), `Local` (heights, the step `X`), `Gates` (costs, squares, assembly).
 - `LeanProofs/Key/` — the lemma KEY (the `G`-unitary group for `G = diag(N,1,1)` is generated
   by its two-level elements), with no hypothesis:

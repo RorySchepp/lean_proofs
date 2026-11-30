@@ -43,7 +43,7 @@ theorem actM_eq_of_goodY {Y : Mat 4} (hY : Y ∈ unitaryGroup (Fin 4) GaussRat) 
   rw [← hdual_actM_E0 hY, ← hdual_actM_E0 hP]
   exact hdual_anti hle
 
-theorem realize_of_cert {Z : Submodule O2 V4} (hZ : NbrHyp Z) {gens : List ℕ} (hc : NbrCert gens)
+theorem realize_of_cert {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {gens : List ℕ} (hc : NbrCert gens)
     (hg : ∀ g ∈ gens, SZ Z g) (hlen : gens.length = 4) :
     ∃ y ∈ unitaryGroup (Fin 4) GaussRat, Z = actM y E0 ∧
       ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ l.prod = y := by
@@ -78,12 +78,12 @@ theorem nbr_realized {Z : Submodule O2 V4} (hZ : NbrHyp Z) :
     ∃ y ∈ unitaryGroup (Fin 4) GaussRat, Z = actM y E0 ∧
       ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ l.prod = y := by
   obtain ⟨p, hp, hg⟩ := exists_nbrData hZ
-  exact realize_of_cert hZ (nbrData_certs p hp) hg (nbrData_length p hp)
+  exact realize_of_cert hZ.1 (nbrData_certs p hp) hg (nbrData_length p hp)
 
 /-- The step lattice `Zg g` is `y E0` for a unitary `y`. -/
 theorem Zg_realized {g : Mat 4} (hg : g ∈ unitaryGroup (Fin 4) GaussRat) :
     ∃ y ∈ unitaryGroup (Fin 4) GaussRat, Zg g = actM y E0 ∧
       ∃ l : List (Mat 4), (∀ G ∈ l, IsGt G) ∧ l.length ≤ 4 ∧ l.prod = y :=
-  nbr_realized ⟨piE0_le_Zg g, Zg_le_piIE0 g, hdual_Zg hg, isEvenL_Zg hg⟩
+  nbr_realized ⟨⟨piE0_le_Zg g, Zg_le_piIE0 g, hdual_Zg hg⟩, isEvenL_Zg hg⟩
 
 end TwoLevel.Bounded
