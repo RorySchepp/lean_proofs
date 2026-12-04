@@ -26,12 +26,10 @@ theorem cert24 : NbrCertY [12, 12, 245, 205] nbrY24 := by
       ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩]) goodY24 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY25 : Mat 4 :=
   !![⟨1/4, 1/4⟩, ⟨-3/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, -1/4⟩;
@@ -53,12 +51,10 @@ theorem cert25 : NbrCertY [125, 12, 69, 125] nbrY25 := by
       ⟨1, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩;
       ⟨-2, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩]) goodY25 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY26 : Mat 4 :=
   !![⟨3/4, -1/4⟩, ⟨1/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
@@ -80,12 +76,10 @@ theorem cert26 : NbrCertY [120, 21, 120, 230] nbrY26 := by
       ⟨0, -1⟩, ⟨-2, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩;
       ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩;
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 0⟩, ⟨1, 0⟩]) goodY26 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY27 : Mat 4 :=
   !![⟨1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨-3/4, 1/4⟩, ⟨-1/4, 1/4⟩;
@@ -107,12 +101,10 @@ theorem cert27 : NbrCertY [60, 217, 229, 253] nbrY27 := by
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
       ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩]) goodY27 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY28 : Mat 4 :=
   !![⟨3/4, -1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, -1/4⟩, ⟨1/4, 1/4⟩;
@@ -134,12 +126,10 @@ theorem cert28 : NbrCertY [88, 93, 88, 246] nbrY28 := by
       ⟨0, -1⟩, ⟨-1, 0⟩, ⟨-1, -1⟩, ⟨-1, -1⟩;
       ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨-1, -1⟩;
       ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨1, 0⟩]) goodY28 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY29 : Mat 4 :=
   !![⟨1/4, 1/4⟩, ⟨-3/4, 1/4⟩, ⟨-1/4, -1/4⟩, ⟨1/4, 1/4⟩;
@@ -161,12 +151,10 @@ theorem cert29 : NbrCertY [118, 12, 244, 122] nbrY29 := by
       ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨-1, 2⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-2, 0⟩]) goodY29 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY30 : Mat 4 :=
   !![⟨1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
@@ -188,12 +176,10 @@ theorem cert30 : NbrCertY [240, 85, 240, 102] nbrY30 := by
       ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩;
       ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 0⟩, ⟨0, -1⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨1, 0⟩]) goodY30 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY31 : Mat 4 :=
   !![⟨0, -1/2⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩, ⟨0, -1/2⟩;
@@ -215,12 +201,10 @@ theorem cert31 : NbrCertY [85, 77, 195, 255] nbrY31 := by
       ⟨0, 0⟩, ⟨-2, -1⟩, ⟨0, 0⟩, ⟨-1, -2⟩;
       ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩;
       ⟨-1, 0⟩, ⟨1, -1⟩, ⟨-1, 0⟩, ⟨1, 0⟩]) goodY31 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY32 : Mat 4 :=
   !![⟨1/4, -3/4⟩, ⟨-1/4, 1/4⟩, ⟨-1/4, 1/4⟩, ⟨1/4, 1/4⟩;
@@ -242,12 +226,10 @@ theorem cert32 : NbrCertY [240, 181, 240, 118] nbrY32 := by
       ⟨-1, 0⟩, ⟨-1, 1⟩, ⟨0, -1⟩, ⟨-1, -1⟩;
       ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, -1⟩, ⟨-1, -1⟩;
       ⟨0, -1⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨1, 0⟩]) goodY32 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY33 : Mat 4 :=
   !![⟨0, -1/2⟩, ⟨0, -1/2⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩;
@@ -269,12 +251,10 @@ theorem cert33 : NbrCertY [206, 48, 17, 3] nbrY33 := by
       ⟨-1, -1⟩, ⟨-1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, 0⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩]) goodY33 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY34 : Mat 4 :=
   !![⟨0, -1/2⟩, ⟨1/2, 0⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩;
@@ -296,12 +276,10 @@ theorem cert34 : NbrCertY [252, 51, 18, 3] nbrY34 := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, 0⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩;
       ⟨-1, -1⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩]) goodY34 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 def nbrY35 : Mat 4 :=
   !![⟨0, -1/2⟩, ⟨0, 0⟩, ⟨0, -1/2⟩, ⟨1/2, -1/2⟩;
@@ -323,11 +301,9 @@ theorem cert35 : NbrCertY [82, 77, 125, 243] nbrY35 := by
       ⟨-1, 0⟩, ⟨1, -1⟩, ⟨-2, 0⟩, ⟨1, 0⟩;
       ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 0⟩;
       ⟨0, -1⟩, ⟨-1, 1⟩, ⟨0, -1⟩, ⟨-1, 0⟩]) goodY35 ?_ ?_ ?_ ?_
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, conjTranspose_apply] <;> norm_num
-  · ext i j <;> fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_four, sM, eB, piG] <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+  · decide +kernel
+  · decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 end TwoLevel.Bounded

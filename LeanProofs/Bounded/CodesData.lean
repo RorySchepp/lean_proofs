@@ -128,57 +128,70 @@ theorem goodAll_eq : goodAll = (List.range 256).filter fun u => bar u != 0 && BZ
   decide +kernel
 
 
-theorem check_c1A : (goodAll.all fun u => (allData.map Prod.fst).contains (maskOf (T1 u))) = true := by
-  decide +kernel
+/-- The hash table of all the neighbours. -/
+def allTab : ℕ := htab 2929 (allData.map Prod.fst)
+
+theorem allTab_ok : HTabOK allTab 2929 (allData.map Prod.fst) := ⟨by decide, by decide +kernel⟩
+
+theorem check_c1A : (goodAll.all fun u => (allData.map Prod.fst).contains (maskOf (T1 u))) = true :=
+  all_mono (fun _ => contains_of_hmem allTab_ok)
+    (by decide +kernel : (goodAll.all fun u => hmem allTab 2929 (maskOf (T1 u))) = true)
 
 /-- The plane check for one code `u`. -/
 def c2f (u : ℕ) : Bool := goodAll.all fun v =>
     !(bar v != bar u && BZ u v) || (allData.map Prod.fst).contains (maskOf (T2 u v))
 
-theorem check_c2A_0 : ([1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 19] : List ℕ).all c2f = true := by
-  decide +kernel
+/-- `c2f`, with the hash table. -/
+def c2h (u : ℕ) : Bool := goodAll.all fun v =>
+    !(bar v != bar u && BZ u v) || hmem allTab 2929 (maskOf (T2' u v))
 
-theorem check_c2A_1 : ([20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem all_c2f {l : List ℕ} (h : l.all c2h = true) : l.all c2f = true :=
+  all_mono (fun _ => all_mono fun _ => or_contains_of_hmem allTab_ok) h
 
-theorem check_c2A_2 : ([36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_0 : ([1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 17, 18, 19] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_3 : ([54, 55, 56, 57, 58, 59, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_1 : ([20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_4 : ([72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_2 : ([36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 52, 53] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_5 : ([88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_3 : ([54, 55, 56, 57, 58, 59, 61, 62, 64, 65, 66, 67, 68, 69, 70, 71] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_6 : ([104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_4 : ([72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_7 : ([120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_5 : ([88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_8 : ([136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_6 : ([104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_9 : ([152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_7 : ([120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_10 : ([168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_8 : ([136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_11 : ([184, 185, 186, 187, 188, 189, 190, 191, 193, 194, 196, 197, 198, 199, 200, 201] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_9 : ([152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_12 : ([202, 203, 205, 206, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_10 : ([168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_13 : ([220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_11 : ([184, 185, 186, 187, 188, 189, 190, 191, 193, 194, 196, 197, 198, 199, 200, 201] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
-theorem check_c2A_14 : ([236, 237, 238, 239, 241, 242, 244, 245, 246, 247, 248, 249, 250, 251, 253, 254] : List ℕ).all c2f = true := by
-  decide +kernel
+theorem check_c2A_12 : ([202, 203, 205, 206, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
+
+theorem check_c2A_13 : ([220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
+
+theorem check_c2A_14 : ([236, 237, 238, 239, 241, 242, 244, 245, 246, 247, 248, 249, 250, 251, 253, 254] : List ℕ).all c2f = true :=
+  all_c2f (by decide +kernel)
 
 theorem all_of_chunks {l : List ℕ} {f : ℕ → Bool} (ls : List (List ℕ)) (he : l = ls.flatten)
     (h : ∀ c ∈ ls, c.all f = true) : l.all f = true := by

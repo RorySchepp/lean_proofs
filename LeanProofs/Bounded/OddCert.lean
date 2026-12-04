@@ -34,13 +34,7 @@ def og0 : Mat 4 :=
 
 theorem isGt_og0 : IsGt og0 := by
   refine ⟨![⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 0 1 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, 1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og0] <;> norm_num
+  decide +kernel
 
 def og1 : Mat 4 :=
   !![⟨1/2, -1/2⟩, ⟨-1/2, -1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -50,13 +44,7 @@ def og1 : Mat 4 :=
 
 theorem isGt_og1 : IsGt og1 := by
   refine ⟨![⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 0 1 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, -1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og1] <;> norm_num
+  decide +kernel
 
 def og2 : Mat 4 :=
   !![⟨1/2, 1/2⟩, ⟨-1/2, -1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -66,13 +54,7 @@ def og2 : Mat 4 :=
 
 theorem isGt_og2 : IsGt og2 := by
   refine ⟨![⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 0 1 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og2] <;> norm_num
+  decide +kernel
 
 def og3 : Mat 4 :=
   !![⟨1/2, -1/2⟩, ⟨1/2, -1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -82,13 +64,7 @@ def og3 : Mat 4 :=
 
 theorem isGt_og3 : IsGt og3 := by
   refine ⟨![⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 0 1 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og3] <;> norm_num
+  decide +kernel
 
 def og4 : Mat 4 :=
   !![⟨1/2, 1/2⟩, ⟨0, 0⟩, ⟨-1/2, 1/2⟩, ⟨0, 0⟩;
@@ -98,13 +74,7 @@ def og4 : Mat 4 :=
 
 theorem isGt_og4 : IsGt og4 := by
   refine ⟨![⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 0 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, 1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og4] <;> norm_num
+  decide +kernel
 
 def og5 : Mat 4 :=
   !![⟨1/2, -1/2⟩, ⟨0, 0⟩, ⟨-1/2, -1/2⟩, ⟨0, 0⟩;
@@ -114,13 +84,7 @@ def og5 : Mat 4 :=
 
 theorem isGt_og5 : IsGt og5 := by
   refine ⟨![⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 0 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, -1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og5] <;> norm_num
+  decide +kernel
 
 def og6 : Mat 4 :=
   !![⟨1/2, 1/2⟩, ⟨0, 0⟩, ⟨-1/2, -1/2⟩, ⟨0, 0⟩;
@@ -130,13 +94,7 @@ def og6 : Mat 4 :=
 
 theorem isGt_og6 : IsGt og6 := by
   refine ⟨![⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 0 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og6] <;> norm_num
+  decide +kernel
 
 def og7 : Mat 4 :=
   !![⟨1/2, -1/2⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩, ⟨0, 0⟩;
@@ -146,13 +104,7 @@ def og7 : Mat 4 :=
 
 theorem isGt_og7 : IsGt og7 := by
   refine ⟨![⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 0 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og7] <;> norm_num
+  decide +kernel
 
 def og8 : Mat 4 :=
   !![⟨1/2, 1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1/2, 1/2⟩;
@@ -162,13 +114,7 @@ def og8 : Mat 4 :=
 
 theorem isGt_og8 : IsGt og8 := by
   refine ⟨![⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 0 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩] : Fin 4 → GaussRat) ![⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, 1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og8] <;> norm_num
+  decide +kernel
 
 def og9 : Mat 4 :=
   !![⟨1/2, -1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1/2, -1/2⟩;
@@ -178,13 +124,7 @@ def og9 : Mat 4 :=
 
 theorem isGt_og9 : IsGt og9 := by
   refine ⟨![⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 0 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩] : Fin 4 → GaussRat) ![⟨2, 2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, -1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og9] <;> norm_num
+  decide +kernel
 
 def og10 : Mat 4 :=
   !![⟨1/2, 1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1/2, -1/2⟩;
@@ -194,13 +134,7 @@ def og10 : Mat 4 :=
 
 theorem isGt_og10 : IsGt og10 := by
   refine ⟨![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 0 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩] : Fin 4 → GaussRat) ![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og10] <;> norm_num
+  decide +kernel
 
 def og11 : Mat 4 :=
   !![⟨1/2, -1/2⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1/2, -1/2⟩;
@@ -210,13 +144,7 @@ def og11 : Mat 4 :=
 
 theorem isGt_og11 : IsGt og11 := by
   refine ⟨![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 0 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩] : Fin 4 → GaussRat) ![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og11] <;> norm_num
+  decide +kernel
 
 def og12 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -226,13 +154,7 @@ def og12 : Mat 4 :=
 
 theorem isGt_og12 : IsGt og12 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, 1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og12] <;> norm_num
+  decide +kernel
 
 def og13 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -242,13 +164,7 @@ def og13 : Mat 4 :=
 
 theorem isGt_og13 : IsGt og13 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩, ⟨0, 0⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, -1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og13] <;> norm_num
+  decide +kernel
 
 def og14 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -258,13 +174,7 @@ def og14 : Mat 4 :=
 
 theorem isGt_og14 : IsGt og14 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og14] <;> norm_num
+  decide +kernel
 
 def og15 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -274,13 +184,7 @@ def og15 : Mat 4 :=
 
 theorem isGt_og15 : IsGt og15 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og15] <;> norm_num
+  decide +kernel
 
 def og16 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -290,13 +194,7 @@ def og16 : Mat 4 :=
 
 theorem isGt_og16 : IsGt og16 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩, ⟨0, 0⟩] = ⟨8, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨8, 0⟩ = ⟨-1/8, 1/8⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og16] <;> norm_num
+  decide +kernel
 
 def og17 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -306,13 +204,7 @@ def og17 : Mat 4 :=
 
 theorem isGt_og17 : IsGt og17 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩, ⟨0, 0⟩] = ⟨8, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨8, 0⟩ = ⟨-1/8, -1/8⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og17] <;> norm_num
+  decide +kernel
 
 def og18 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -322,13 +214,7 @@ def og18 : Mat 4 :=
 
 theorem isGt_og18 : IsGt og18 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og18] <;> norm_num
+  decide +kernel
 
 def og19 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -338,13 +224,7 @@ def og19 : Mat 4 :=
 
 theorem isGt_og19 : IsGt og19 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 2 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og19] <;> norm_num
+  decide +kernel
 
 def og20 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -354,13 +234,7 @@ def og20 : Mat 4 :=
 
 theorem isGt_og20 : IsGt og20 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, 1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og20] <;> norm_num
+  decide +kernel
 
 def og21 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -370,13 +244,7 @@ def og21 : Mat 4 :=
 
 theorem isGt_og21 : IsGt og21 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 2⟩, ⟨0, 0⟩, ⟨2, 2⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, -1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og21] <;> norm_num
+  decide +kernel
 
 def og22 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -386,13 +254,7 @@ def og22 : Mat 4 :=
 
 theorem isGt_og22 : IsGt og22 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og22] <;> norm_num
+  decide +kernel
 
 def og23 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -402,13 +264,7 @@ def og23 : Mat 4 :=
 
 theorem isGt_og23 : IsGt og23 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og23] <;> norm_num
+  decide +kernel
 
 def og24 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -418,13 +274,7 @@ def og24 : Mat 4 :=
 
 theorem isGt_og24 : IsGt og24 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩] = ⟨8, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨8, 0⟩ = ⟨-1/8, 1/8⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og24] <;> norm_num
+  decide +kernel
 
 def og25 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -434,13 +284,7 @@ def og25 : Mat 4 :=
 
 theorem isGt_og25 : IsGt og25 := by
   refine ⟨![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩] = ⟨8, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨8, 0⟩ = ⟨-1/8, -1/8⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og25] <;> norm_num
+  decide +kernel
 
 def og26 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -450,13 +294,7 @@ def og26 : Mat 4 :=
 
 theorem isGt_og26 : IsGt og26 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og26] <;> norm_num
+  decide +kernel
 
 def og27 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -466,13 +304,7 @@ def og27 : Mat 4 :=
 
 theorem isGt_og27 : IsGt og27 := by
   refine ⟨![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 1 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og27] <;> norm_num
+  decide +kernel
 
 def og28 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -482,13 +314,7 @@ def og28 : Mat 4 :=
 
 theorem isGt_og28 : IsGt og28 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, 1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og28] <;> norm_num
+  decide +kernel
 
 def og29 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -498,13 +324,7 @@ def og29 : Mat 4 :=
 
 theorem isGt_og29 : IsGt og29 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨2, 2⟩] = ⟨16, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨16, 0⟩ = ⟨-1/16, -1/16⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og29] <;> norm_num
+  decide +kernel
 
 def og30 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -514,13 +334,7 @@ def og30 : Mat 4 :=
 
 theorem isGt_og30 : IsGt og30 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og30] <;> norm_num
+  decide +kernel
 
 def og31 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -530,13 +344,7 @@ def og31 : Mat 4 :=
 
 theorem isGt_og31 : IsGt og31 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og31] <;> norm_num
+  decide +kernel
 
 def og32 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -546,13 +354,7 @@ def og32 : Mat 4 :=
 
 theorem isGt_og32 : IsGt og32 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] = ⟨8, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨8, 0⟩ = ⟨-1/8, 1/8⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og32] <;> norm_num
+  decide +kernel
 
 def og33 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -562,13 +364,7 @@ def og33 : Mat 4 :=
 
 theorem isGt_og33 : IsGt og33 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 2⟩] = ⟨8, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨8, 0⟩ = ⟨-1/8, -1/8⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og33] <;> norm_num
+  decide +kernel
 
 def og34 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -578,13 +374,7 @@ def og34 : Mat 4 :=
 
 theorem isGt_og34 : IsGt og34 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩], ⟨0, 1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, 1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, 1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og34] <;> norm_num
+  decide +kernel
 
 def og35 : Mat 4 :=
   !![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -594,13 +384,7 @@ def og35 : Mat 4 :=
 
 theorem isGt_og35 : IsGt og35 := by
   refine ⟨![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩], ⟨0, -1⟩, by ext <;> simp, card_supp_le_two 2 3 (by decide), ?_⟩
-  have hN : GaussRat.inner (![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩] : Fin 4 → GaussRat) ![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, -1⟩] = ⟨4, 0⟩ := by
-    ext <;> simp [GaussRat.inner, Fin.sum_univ_four] <;> norm_num
-  have hc : (⟨0, -1⟩ - 1 : GaussRat) / ⟨4, 0⟩ = ⟨-1/4, -1/4⟩ := by
-    rw [div_eq_iff (by intro h; have := congrArg GaussRat.re h; norm_num at this)]
-    ext <;> simp <;> norm_num
-  ext i j <;> fin_cases i <;> fin_cases j <;>
-    simp only [quasiRefl_apply, hN, hc] <;> simp [og35] <;> norm_num
+  decide +kernel
 
 theorem piG_eBinv : piG • eBinv =
     !![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
