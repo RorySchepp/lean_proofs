@@ -195,7 +195,7 @@ theorem SZ_iso {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {c d : ℕ} (hc : SZ Z c) 
   simp only [re_mul, re_ratCast, im_ratCast, zero_mul, sub_zero, im_mul, add_zero] at h1 h2
   rw [show (1 / 2 : ℚ) * (bfRe c d : ℚ) = (bfRe c d : ℚ) / 2 by ring] at h1
   rw [show (1 / 2 : ℚ) * (bfIm c d : ℚ) = (bfIm c d : ℚ) / 2 by ring] at h2
-  simp only [BZ, Bool.and_eq_true, beq_iff_eq]
+  simp only [BZ_spec, Bool.and_eq_true, beq_iff_eq]
   exact ⟨int_even_of_half h1, int_even_of_half h2⟩
 
 theorem SZ_sing {Z : Submodule O2 V4} (hZ : NbrHyp Z) {c : ℕ} (hc : SZ Z c) : Q c = true := by
@@ -235,7 +235,7 @@ theorem SZ_max {Z : Submodule O2 V4} (hZ : NbrHyp0 Z) {c : ℕ} (hc : c < 256)
   rw [hzs, dotProduct_add]
   refine IsInt.add ?_ ?_
   · rw [dot_lift]
-    simp only [BZ, Bool.and_eq_true, beq_iff_eq] at hb
+    simp only [BZ_spec, Bool.and_eq_true, beq_iff_eq] at hb
     obtain ⟨m, hm⟩ : ∃ m, bfRe c s = 2 * m := ⟨bfRe c s / 2, by omega⟩
     obtain ⟨m', hm'⟩ : ∃ m, bfIm c s = 2 * m := ⟨bfIm c s / 2, by omega⟩
     rw [hm, hm']

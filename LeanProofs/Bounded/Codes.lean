@@ -50,8 +50,46 @@ def bfRe (c d : ℕ) : ℤ := sum4 fun j => sum4 fun k => termRe c d j k
 /-- Imaginary part of the inner product of the lifts of `c` and `d`. -/
 def bfIm (c d : ℕ) : ℤ := sum4 fun j => sum4 fun k => termIm c d j k
 
-/-- The inner product of the lifts is divisible by 2. -/
-def BZ (c d : ℕ) : Bool := bfRe c d % 2 == 0 && bfIm c d % 2 == 0
+/-- Bit `k` of `c`, as a natural number. -/
+def bitN (c k : ℕ) : ℕ := (c >>> k) % 2
+
+/-- The monomials of `bfRe` with odd coefficient. -/
+def bfReO (c d : ℕ) : ℕ :=
+  bitN c 0 * bitN d 7 + bitN c 1 * bitN d 6 + bitN c 2 * bitN d 4 + bitN c 2 * bitN d 6 + bitN c 2 * bitN d 7 + bitN c 3 * bitN d 5 + bitN c 3 * bitN d 6 + bitN c 3 * bitN d 7 + bitN c 4 * bitN d 2 + bitN c 5 * bitN d 3 + bitN c 6 * bitN d 1 + bitN c 6 * bitN d 2 + bitN c 6 * bitN d 3 + bitN c 7 * bitN d 0 + bitN c 7 * bitN d 2 + bitN c 7 * bitN d 3
+
+/-- `(bfRe - bfReO) / 2`. -/
+def bfReH (c d : ℕ) : ℤ :=
+  ((bitN c 0 * bitN d 0 : ℕ) : ℤ) + (-1) * ((bitN c 0 * bitN d 7 : ℕ) : ℤ) + ((bitN c 1 * bitN d 1 : ℕ) : ℤ) + ((bitN c 2 * bitN d 2 : ℕ) : ℤ) + (-1) * ((bitN c 2 * bitN d 4 : ℕ) : ℤ) + (-1) * ((bitN c 2 * bitN d 7 : ℕ) : ℤ) + ((bitN c 3 * bitN d 3 : ℕ) : ℤ) + (-1) * ((bitN c 3 * bitN d 5 : ℕ) : ℤ) + (-1) * ((bitN c 4 * bitN d 2 : ℕ) : ℤ) + ((bitN c 4 * bitN d 4 : ℕ) : ℤ) + (-1) * ((bitN c 5 * bitN d 3 : ℕ) : ℤ) + ((bitN c 5 * bitN d 5 : ℕ) : ℤ) + ((bitN c 6 * bitN d 6 : ℕ) : ℤ) + (-1) * ((bitN c 7 * bitN d 0 : ℕ) : ℤ) + (-1) * ((bitN c 7 * bitN d 2 : ℕ) : ℤ) + ((bitN c 7 * bitN d 7 : ℕ) : ℤ)
+
+/-- The monomials of `bfIm` with odd coefficient. -/
+def bfImO (c d : ℕ) : ℕ :=
+  bitN c 0 * bitN d 6 + bitN c 1 * bitN d 7 + bitN c 2 * bitN d 5 + bitN c 2 * bitN d 6 + bitN c 2 * bitN d 7 + bitN c 3 * bitN d 4 + bitN c 3 * bitN d 6 + bitN c 3 * bitN d 7 + bitN c 4 * bitN d 3 + bitN c 5 * bitN d 2 + bitN c 6 * bitN d 0 + bitN c 6 * bitN d 2 + bitN c 6 * bitN d 3 + bitN c 7 * bitN d 1 + bitN c 7 * bitN d 2 + bitN c 7 * bitN d 3
+
+/-- `(bfIm - bfImO) / 2`. -/
+def bfImH (c d : ℕ) : ℤ :=
+  ((bitN c 0 * bitN d 1 : ℕ) : ℤ) + (-1) * ((bitN c 1 * bitN d 0 : ℕ) : ℤ) + ((bitN c 2 * bitN d 3 : ℕ) : ℤ) + (-1) * ((bitN c 2 * bitN d 5 : ℕ) : ℤ) + (-1) * ((bitN c 3 * bitN d 2 : ℕ) : ℤ) + (-1) * ((bitN c 3 * bitN d 6 : ℕ) : ℤ) + (-1) * ((bitN c 4 * bitN d 3 : ℕ) : ℤ) + ((bitN c 4 * bitN d 5 : ℕ) : ℤ) + (-1) * ((bitN c 5 * bitN d 4 : ℕ) : ℤ) + (-1) * ((bitN c 6 * bitN d 0 : ℕ) : ℤ) + (-1) * ((bitN c 6 * bitN d 2 : ℕ) : ℤ) + ((bitN c 6 * bitN d 7 : ℕ) : ℤ) + (-1) * ((bitN c 7 * bitN d 1 : ℕ) : ℤ) + (-1) * ((bitN c 7 * bitN d 2 : ℕ) : ℤ) + (-1) * ((bitN c 7 * bitN d 3 : ℕ) : ℤ) + (-1) * ((bitN c 7 * bitN d 6 : ℕ) : ℤ)
+
+theorem bit_eq_bitN (c k : ℕ) : bit c k = (bitN c k : ℤ) := by
+  unfold bit bitN
+  rw [Nat.testBit_eq_decide_div_mod_eq, Nat.shiftRight_eq_div_pow]
+  rcases Nat.mod_two_eq_zero_or_one (c / 2 ^ k) with h | h <;> simp [h]
+
+theorem bfRe_eq (c d : ℕ) : bfRe c d = (bfReO c d : ℤ) + 2 * bfReH c d := by
+  simp only [bfRe, bfReO, bfReH, sum4, termRe, bit_eq_bitN, gr, gi]
+  push_cast; ring
+
+theorem bfIm_eq (c d : ℕ) : bfIm c d = (bfImO c d : ℤ) + 2 * bfImH c d := by
+  simp only [bfIm, bfImO, bfImH, sum4, termIm, bit_eq_bitN, gr, gi]
+  push_cast; ring
+
+/-- The inner product of the lifts is divisible by 2 (`BZ_spec`).  It is computed from the
+monomials with odd coefficient, in natural numbers, so that the kernel evaluates it quickly. -/
+def BZ (c d : ℕ) : Bool := bfReO c d % 2 == 0 && bfImO c d % 2 == 0
+
+theorem BZ_spec (c d : ℕ) : BZ c d = (bfRe c d % 2 == 0 && bfIm c d % 2 == 0) := by
+  have h1 : bfReO c d % 2 = 0 ↔ bfRe c d % 2 = 0 := by rw [bfRe_eq]; omega
+  have h2 : bfImO c d % 2 = 0 ↔ bfIm c d % 2 = 0 := by rw [bfIm_eq]; omega
+  rw [Bool.eq_iff_iff]; simp only [BZ, Bool.and_eq_true, beq_iff_eq, h1, h2]
 
 /-- The norm of the lift is divisible by 4. -/
 def Q (c : ℕ) : Bool := bfRe c c % 4 == 0
@@ -145,12 +183,63 @@ theorem check_bb0 : ((List.range 16).all fun w => bb w 0) = true := by decide +k
 theorem check_good : ((List.range 256).all fun u =>
     !(bar u != 0 && Q u && BZ u u) || goodList.contains u) = true := by decide +kernel
 
-theorem check_c1 : (goodList.all fun u => (nbrData.map Prod.fst).contains (maskOf (T1 u))) = true := by
-  decide +kernel
+/-! ### Fast membership
+
+A linear scan of a list is slow in the kernel.  `hmem t p k` looks `k` up in a hash table `t`
+(one 256-bit slot per residue mod `p`, `htab`), and `contains_of_hmem` turns a successful
+lookup into list membership, given one kernel check of the table (`HTabOK`). -/
+
+/-- Slot `r` of a hash table: bits `[256 r, 256 r + 256)` of `t`. -/
+def slot (t r : ℕ) : ℕ := (t >>> (256 * r)) % 2 ^ 256
+
+/-- The hash table of the codes `l`, with buckets `x % p`. -/
+def htab (p : ℕ) (l : List ℕ) : ℕ := l.foldr (fun x t => t ||| x <<< (256 * (x % p))) 0
+
+/-- Membership of `k` through the hash table `t`. -/
+def hmem (t p k : ℕ) : Bool := k != 0 && slot t (k % p) == k
+
+/-- Every nonzero slot of `t` is in `l`. -/
+def HTabOK (t p : ℕ) (l : List ℕ) : Prop :=
+  0 < p ∧ (List.range p).all (fun r => slot t r == 0 || l.contains (slot t r)) = true
+
+theorem contains_of_hmem {l : List ℕ} {t p k : ℕ} (ht : HTabOK t p l) (h : hmem t p k = true) :
+    l.contains k = true := by
+  simp only [hmem, Bool.and_eq_true, bne_iff_ne, ne_eq, beq_iff_eq] at h
+  have := List.all_eq_true.1 ht.2 (k % p) (List.mem_range.2 (Nat.mod_lt _ ht.1))
+  rw [h.2] at this
+  simpa [h.1] using this
+
+theorem or_contains_of_hmem {l : List ℕ} {t p k : ℕ} (ht : HTabOK t p l) {b : Bool}
+    (h : (b || hmem t p k) = true) : (b || l.contains k) = true := by
+  rcases Bool.or_eq_true_iff.1 h with h | h
+  · simp [h]
+  · rw [contains_of_hmem ht h, Bool.or_true]
+
+theorem all_mono {l : List ℕ} {f g : ℕ → Bool} (hfg : ∀ u, f u = true → g u = true)
+    (h : l.all f = true) : l.all g = true := by
+  simp only [List.all_eq_true] at h ⊢
+  exact fun u hu => hfg u (h u hu)
+
+/-- `T2 u v`, written out. -/
+def T2' (u v : ℕ) : List ℕ := [0 ^^^ 0, 0 ^^^ v, 0 ^^^ (ti v), 0 ^^^ (v ^^^ ti v), u ^^^ 0, u ^^^ v, u ^^^ (ti v), u ^^^ (v ^^^ ti v), (ti u) ^^^ 0, (ti u) ^^^ v, (ti u) ^^^ (ti v), (ti u) ^^^ (v ^^^ ti v), (u ^^^ ti u) ^^^ 0, (u ^^^ ti u) ^^^ v, (u ^^^ ti u) ^^^ (ti v), (u ^^^ ti u) ^^^ (v ^^^ ti v)]
+
+theorem T2_eq (u v : ℕ) : T2 u v = T2' u v := rfl
+
+/-- The hash table of the even neighbours. -/
+def nbrTab : ℕ := htab 517 (nbrData.map Prod.fst)
+
+theorem nbrTab_ok : HTabOK nbrTab 517 (nbrData.map Prod.fst) := ⟨by decide, by decide +kernel⟩
+
+theorem check_c1 : (goodList.all fun u => (nbrData.map Prod.fst).contains (maskOf (T1 u))) = true :=
+  all_mono (fun _ => contains_of_hmem nbrTab_ok)
+    (by decide +kernel : (goodList.all fun u => hmem nbrTab 517 (maskOf (T1 u))) = true)
 
 theorem check_c2 : (goodList.all fun u => goodList.all fun v =>
     !(bar v != bar u && BZ u v) || (nbrData.map Prod.fst).contains (maskOf (T2 u v))) = true := by
-  decide +kernel
+  rw [show T2 = T2' from rfl]
+  exact all_mono (fun _ => all_mono fun _ => or_contains_of_hmem nbrTab_ok)
+    (by decide +kernel : (goodList.all fun u => goodList.all fun v =>
+      !(bar v != bar u && BZ u v) || hmem nbrTab 517 (maskOf (T2' u v))) = true)
 
 theorem check_gens : (nbrData.all fun p => p.2.all fun g => p.1.testBit g) = true := by
   decide +kernel

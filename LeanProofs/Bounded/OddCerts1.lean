@@ -28,8 +28,7 @@ theorem ocert0 : OddCertL [1, 8, 14, 7] [og33, og2, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og33] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
@@ -39,8 +38,7 @@ theorem ocert0 : OddCertL [1, 8, 14, 7] [og33, og2, og4] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
@@ -50,12 +48,11 @@ theorem ocert0 : OddCertL [1, 8, 14, 7] [og33, og2, og4] := by
       ⟨0, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert1 : OddCertL [1, 50, 16, 35] [og17, og10, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -77,8 +74,7 @@ theorem ocert1 : OddCertL [1, 50, 16, 35] [og17, og10, og0] := by
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og17] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
@@ -88,8 +84,7 @@ theorem ocert1 : OddCertL [1, 50, 16, 35] [og17, og10, og0] := by
       ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
@@ -99,12 +94,11 @@ theorem ocert1 : OddCertL [1, 50, 16, 35] [og17, og10, og0] := by
       ⟨0, 0⟩, ⟨-2, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
@@ -126,8 +120,7 @@ theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og17] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨2, 2⟩;
@@ -137,8 +130,7 @@ theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
       ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨0, 2⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
@@ -148,8 +140,7 @@ theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
       ⟨0, 2⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h3]
     have h4 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
       ⟨0, 2⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
@@ -159,12 +150,11 @@ theorem ocert2 : OddCertL [1, 50, 29, 45] [og17, og10, og30, og0] := by
       ⟨0, 0⟩, ⟨-2, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨2, 0⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h4]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
@@ -186,8 +176,7 @@ theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og33] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
@@ -197,8 +186,7 @@ theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
@@ -208,8 +196,7 @@ theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
       ⟨0, -1⟩, ⟨2, 1⟩, ⟨1, 0⟩, ⟨1, 2⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-2, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og22] <;> norm_num
+      decide +kernel
     rw [h3]
     have h4 : (!![⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩, ⟨0, 1⟩;
       ⟨0, -1⟩, ⟨2, 1⟩, ⟨1, 0⟩, ⟨1, 2⟩;
@@ -219,12 +206,11 @@ theorem ocert3 : OddCertL [1, 58, 14, 54] [og33, og2, og22, og4] := by
       ⟨0, 0⟩, ⟨2, 1⟩, ⟨1, 1⟩, ⟨1, 2⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h4]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
@@ -246,8 +232,7 @@ theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
       ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og25] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
@@ -257,8 +242,7 @@ theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
@@ -268,8 +252,7 @@ theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, 2⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨-1, 1⟩, ⟨-2, 0⟩, ⟨-2, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h3]
     have h4 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, 2⟩;
@@ -279,12 +262,11 @@ theorem ocert4 : OddCertL [1, 62, 26, 38] [og25, og6, og30, og0] := by
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨2, 1⟩, ⟨1, 2⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩, ⟨-2, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h4]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert5 : OddCertL [1, 62, 40, 23] [og25, og6, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -306,8 +288,7 @@ theorem ocert5 : OddCertL [1, 62, 40, 23] [og25, og6, og0] := by
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
       ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og25] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
@@ -317,8 +298,7 @@ theorem ocert5 : OddCertL [1, 62, 40, 23] [og25, og6, og0] := by
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
@@ -328,12 +308,11 @@ theorem ocert5 : OddCertL [1, 62, 40, 23] [og25, og6, og0] := by
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, -1⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 1⟩;
@@ -355,8 +334,7 @@ theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
       ⟨1, 0⟩, ⟨-1, 1⟩, ⟨1, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og25] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨3, 0⟩;
@@ -366,8 +344,7 @@ theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨3, 0⟩;
@@ -377,8 +354,7 @@ theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨-1, 1⟩, ⟨0, -2⟩, ⟨-2, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og28] <;> norm_num
+      decide +kernel
     rw [h3]
     have h4 : (!![⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
@@ -388,12 +364,11 @@ theorem ocert6 : OddCertL [1, 62, 13, 50] [og25, og6, og28, og0] := by
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, -2⟩, ⟨-2, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h4]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert7 : OddCertL [200, 8, 124, 112] [og2] := by
   refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -415,12 +390,11 @@ theorem ocert7 : OddCertL [200, 8, 124, 112] [og2] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h1]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert8 : OddCertL [200, 8, 187, 183] [og28, og2] := by
   refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
@@ -442,8 +416,7 @@ theorem ocert8 : OddCertL [200, 8, 187, 183] [og28, og2] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -1⟩, ⟨1, 2⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, -1⟩, ⟨-2, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og28] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -1⟩, ⟨1, 2⟩;
@@ -453,12 +426,11 @@ theorem ocert8 : OddCertL [200, 8, 187, 183] [og28, og2] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨-2, -1⟩, ⟨1, 2⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, -1⟩, ⟨-2, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert9 : OddCertL [64, 76, 203, 11] [og30] := by
   refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
@@ -480,12 +452,11 @@ theorem ocert9 : OddCertL [64, 76, 203, 11] [og30] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h1]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert10 : OddCertL [132, 136, 203, 11] [og30, og0] := by
   refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
@@ -507,8 +478,7 @@ theorem ocert10 : OddCertL [132, 136, 203, 11] [og30, og0] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
@@ -518,12 +488,11 @@ theorem ocert10 : OddCertL [132, 136, 203, 11] [og30, og0] := by
       ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 1⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h2]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert11 : OddCertL [202, 8, 201, 11] [og30, og2, og4] := by
   refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
@@ -545,8 +514,7 @@ theorem ocert11 : OddCertL [202, 8, 201, 11] [og30, og2, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
@@ -556,8 +524,7 @@ theorem ocert11 : OddCertL [202, 8, 201, 11] [og30, og2, og4] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
@@ -567,12 +534,11 @@ theorem ocert11 : OddCertL [202, 8, 201, 11] [og30, og2, og4] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert12 : OddCertL [66, 196, 141, 11] [og30, og3, og4] := by
   refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
@@ -594,8 +560,7 @@ theorem ocert12 : OddCertL [66, 196, 141, 11] [og30, og3, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
@@ -605,8 +570,7 @@ theorem ocert12 : OddCertL [66, 196, 141, 11] [og30, og3, og4] := by
       ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og3] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨1, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, 3⟩;
@@ -616,12 +580,11 @@ theorem ocert12 : OddCertL [66, 196, 141, 11] [og30, og3, og4] := by
       ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 0⟩, ⟨1, -1⟩, ⟨0, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert13 : OddCertL [137, 196, 74, 7] [og33, og3, og4] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
@@ -643,8 +606,7 @@ theorem ocert13 : OddCertL [137, 196, 74, 7] [og33, og3, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og33] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨3, 0⟩;
@@ -654,8 +616,7 @@ theorem ocert13 : OddCertL [137, 196, 74, 7] [og33, og3, og4] := by
       ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og3] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩;
@@ -665,12 +626,11 @@ theorem ocert13 : OddCertL [137, 196, 74, 7] [og33, og3, og4] := by
       ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩, ⟨3, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨2, 0⟩;
       ⟨0, -1⟩, ⟨1, -1⟩, ⟨-1, 0⟩, ⟨-2, 2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert14 : OddCertL [177, 8, 126, 199] [og31, og2, og4] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 0⟩, ⟨0, 1⟩, ⟨1, 1⟩;
@@ -692,8 +652,7 @@ theorem ocert14 : OddCertL [177, 8, 126, 199] [og31, og2, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, -2⟩, ⟨-1, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og31] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
@@ -703,8 +662,7 @@ theorem ocert14 : OddCertL [177, 8, 126, 199] [og31, og2, og4] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨-2, 0⟩, ⟨0, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, -2⟩, ⟨-1, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨1, 1⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩, ⟨1, 0⟩;
@@ -714,12 +672,11 @@ theorem ocert14 : OddCertL [177, 8, 126, 199] [og31, og2, og4] := by
       ⟨2, -2⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨1, 0⟩;
       ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 0⟩;
       ⟨0, 3⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-1, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert15 : OddCertL [186, 8, 121, 203] [og32, og2, og4] := by
   refine ⟨!![⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨1, 1⟩;
@@ -741,8 +698,7 @@ theorem ocert15 : OddCertL [186, 8, 121, 203] [og32, og2, og4] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨2, 2⟩, ⟨-1, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og32] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
@@ -752,8 +708,7 @@ theorem ocert15 : OddCertL [186, 8, 121, 203] [og32, og2, og4] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨2, 2⟩, ⟨-1, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨-1, 1⟩;
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, -3⟩, ⟨0, 1⟩;
@@ -763,12 +718,11 @@ theorem ocert15 : OddCertL [186, 8, 121, 203] [og32, og2, og4] := by
       ⟨2, 1⟩, ⟨0, -1⟩, ⟨2, -1⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩;
       ⟨-2, 1⟩, ⟨0, 0⟩, ⟨-1, 2⟩, ⟨-1, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og4] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert16 : OddCertL [200, 8, 203, 11] [og30, og2] := by
   refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨1, 1⟩;
@@ -790,8 +744,7 @@ theorem ocert16 : OddCertL [200, 8, 203, 11] [og30, og2] := by
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 0⟩, ⟨1, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
@@ -801,12 +754,11 @@ theorem ocert16 : OddCertL [200, 8, 203, 11] [og30, og2] := by
       ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og2] <;> norm_num
+      decide +kernel
     rw [h2]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
   refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩;
@@ -828,8 +780,7 @@ theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 3⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
       ⟨1, 0⟩, ⟨-1, -1⟩, ⟨1, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og22] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, -1⟩, ⟨0, 3⟩;
@@ -839,8 +790,7 @@ theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 3⟩;
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og6] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 3⟩;
@@ -850,8 +800,7 @@ theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩;
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h3]
     have h4 : (!![⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩;
@@ -861,12 +810,11 @@ theorem ocert17 : OddCertL [234, 233, 13, 49] [og22, og6, og30, og0] := by
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨-1, 1⟩, ⟨-2, 2⟩;
       ⟨0, -1⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨1, 1⟩, ⟨-1, -1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h4]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert18 : OddCertL [50, 13, 212, 235] [og24, og7, og0] := by
   refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -888,8 +836,7 @@ theorem ocert18 : OddCertL [50, 13, 212, 235] [og24, og7, og0] := by
       ⟨0, 0⟩, ⟨0, -3⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨0, -1⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
       ⟨1, 0⟩, ⟨2, 2⟩, ⟨1, 0⟩, ⟨-1, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og24] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨0, 0⟩, ⟨0, -3⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
@@ -899,8 +846,7 @@ theorem ocert18 : OddCertL [50, 13, 212, 235] [og24, og7, og0] := by
       ⟨1, 0⟩, ⟨0, -3⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨1, 0⟩, ⟨0, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨0, 0⟩, ⟨2, 2⟩, ⟨1, -1⟩, ⟨-1, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og7] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨0, 0⟩, ⟨1, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨1, 0⟩, ⟨0, -3⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
@@ -910,12 +856,11 @@ theorem ocert18 : OddCertL [50, 13, 212, 235] [og24, og7, og0] := by
       ⟨2, 2⟩, ⟨1, -1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨-2, 0⟩, ⟨0, 2⟩, ⟨1, -1⟩, ⟨-1, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert19 : OddCertL [62, 13, 224, 211] [og16, og11, og0] := by
   refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -937,8 +882,7 @@ theorem ocert19 : OddCertL [62, 13, 224, 211] [og16, og11, og0] := by
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og16] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 2⟩;
@@ -948,8 +892,7 @@ theorem ocert19 : OddCertL [62, 13, 224, 211] [og16, og11, og0] := by
       ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 0⟩;
       ⟨-1, 0⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨2, -2⟩, ⟨0, 0⟩, ⟨1, 1⟩, ⟨-1, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og11] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨-2, 0⟩, ⟨0, 0⟩, ⟨0, -2⟩, ⟨2, 0⟩;
@@ -959,12 +902,11 @@ theorem ocert19 : OddCertL [62, 13, 224, 211] [og16, og11, og0] := by
       ⟨-1, -1⟩, ⟨1, -1⟩, ⟨0, -2⟩, ⟨2, 0⟩;
       ⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨2, 0⟩, ⟨0, 2⟩, ⟨1, 1⟩, ⟨-1, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨1, 0⟩, ⟨1, 0⟩;
@@ -986,8 +928,7 @@ theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
       ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og14] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
@@ -997,8 +938,7 @@ theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
       ⟨0, 2⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
       ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨0, 2⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
@@ -1008,8 +948,7 @@ theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
       ⟨0, 2⟩, ⟨0, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og30] <;> norm_num
+      decide +kernel
     rw [h3]
     have h4 : (!![⟨-1, 1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨-1, 0⟩;
       ⟨0, 2⟩, ⟨0, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
@@ -1019,12 +958,11 @@ theorem ocert20 : OddCertL [225, 226, 13, 61] [og14, og10, og30, og0] := by
       ⟨0, 2⟩, ⟨0, -2⟩, ⟨-1, 1⟩, ⟨-1, 1⟩;
       ⟨0, 1⟩, ⟨0, -1⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨-1, -1⟩, ⟨1, 1⟩, ⟨0, -2⟩, ⟨0, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h4]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert21 : OddCertL [64, 224, 32, 112] [og14] := by
   refine ⟨!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩;
@@ -1046,12 +984,11 @@ theorem ocert21 : OddCertL [64, 224, 32, 112] [og14] := by
       ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og14] <;> norm_num
+      decide +kernel
     rw [h1]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert22 : OddCertL [147, 224, 32, 163] [og14, og8] := by
   refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -1073,8 +1010,7 @@ theorem ocert22 : OddCertL [147, 224, 32, 163] [og14, og8] := by
       ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og14] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨2, 2⟩;
@@ -1084,12 +1020,11 @@ theorem ocert22 : OddCertL [147, 224, 32, 163] [og14, og8] := by
       ⟨-2, 0⟩, ⟨0, -2⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨-1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨0, 1⟩;
       ⟨2, -1⟩, ⟨1, 1⟩, ⟨0, 0⟩, ⟨-2, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og8] <;> norm_num
+      decide +kernel
     rw [h2]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert23 : OddCertL [227, 76, 124, 35] [og10] := by
   refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -1111,12 +1046,11 @@ theorem ocert23 : OddCertL [227, 76, 124, 35] [og10] := by
       ⟨0, 2⟩, ⟨-1, -1⟩, ⟨-1, -1⟩, ⟨0, 2⟩;
       ⟨0, 1⟩, ⟨0, 0⟩, ⟨-1, -1⟩, ⟨0, 1⟩;
       ⟨-1, -1⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+      decide +kernel
     rw [h1]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert24 : OddCertL [227, 156, 172, 35] [og12, og10] := by
   refine ⟨!![⟨1, 1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -1138,8 +1072,7 @@ theorem ocert24 : OddCertL [227, 156, 172, 35] [og12, og10] := by
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og12] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
@@ -1149,12 +1082,11 @@ theorem ocert24 : OddCertL [227, 156, 172, 35] [og12, og10] := by
       ⟨0, 2⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨0, 2⟩;
       ⟨0, 1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, 1⟩;
       ⟨-1, -1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-2, -2⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og10] <;> norm_num
+      decide +kernel
     rw [h2]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert25 : OddCertL [182, 137, 156, 163] [og13, og8, og0] := by
   refine ⟨!![⟨0, 1⟩, ⟨1, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -1176,8 +1108,7 @@ theorem ocert25 : OddCertL [182, 137, 156, 163] [og13, og8, og0] := by
       ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og13] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨2, 2⟩;
@@ -1187,8 +1118,7 @@ theorem ocert25 : OddCertL [182, 137, 156, 163] [og13, og8, og0] := by
       ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨0, 2⟩;
       ⟨-1, 0⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨2, -1⟩, ⟨0, -1⟩, ⟨0, -1⟩, ⟨-2, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og8] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨-1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨-1, 1⟩;
       ⟨-2, 0⟩, ⟨-1, 1⟩, ⟨-1, 1⟩, ⟨0, 2⟩;
@@ -1198,12 +1128,11 @@ theorem ocert25 : OddCertL [182, 137, 156, 163] [og13, og8, og0] := by
       ⟨-1, -2⟩, ⟨0, -1⟩, ⟨-1, 1⟩, ⟨0, 2⟩;
       ⟨-1, -1⟩, ⟨0, 0⟩, ⟨-1, 0⟩, ⟨0, 1⟩;
       ⟨2, 1⟩, ⟨0, 1⟩, ⟨0, -1⟩, ⟨-2, -1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 theorem ocert26 : OddCertL [133, 186, 172, 147] [og12, og9, og0] := by
   refine ⟨!![⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 0⟩, ⟨1, 1⟩;
@@ -1225,8 +1154,7 @@ theorem ocert26 : OddCertL [133, 186, 172, 147] [og12, og9, og0] := by
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
       ⟨0, 0⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 1⟩;
       ⟨1, 0⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-3, 0⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og12] <;> norm_num
+      decide +kernel
     rw [h1]
     have h2 : (!![⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 2⟩;
       ⟨0, 0⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 2⟩;
@@ -1236,8 +1164,7 @@ theorem ocert26 : OddCertL [133, 186, 172, 147] [og12, og9, og0] := by
       ⟨0, -2⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 0⟩;
       ⟨0, -1⟩, ⟨1, 0⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨2, 1⟩, ⟨0, 1⟩, ⟨0, 1⟩, ⟨-2, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og9] <;> norm_num
+      decide +kernel
     rw [h2]
     have h3 : (!![⟨1, -1⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 1⟩;
       ⟨0, -2⟩, ⟨1, -1⟩, ⟨1, -1⟩, ⟨2, 0⟩;
@@ -1247,11 +1174,10 @@ theorem ocert26 : OddCertL [133, 186, 172, 147] [og12, og9, og0] := by
       ⟨1, 0⟩, ⟨2, 1⟩, ⟨1, -1⟩, ⟨2, 0⟩;
       ⟨0, 0⟩, ⟨1, 1⟩, ⟨0, -1⟩, ⟨1, 0⟩;
       ⟨0, 1⟩, ⟨-2, 1⟩, ⟨0, 1⟩, ⟨-2, 1⟩] := by
-      ext i j <;> fin_cases i <;> fin_cases j <;>
-        simp [Matrix.mul_apply, Fin.sum_univ_four, og0] <;> norm_num
+      decide +kernel
     rw [h3]
-    ext i j <;> fin_cases i <;> fin_cases j <;> simp <;> norm_num
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [IsInt, IsIntQ]
-  · intro k; funext j; fin_cases k <;> fin_cases j <;> simp [cvec, bit, mulVec, dotProduct, Pi.single_apply] <;> decide
+    decide +kernel
+  · unfold IsIntMat4 IsInt IsIntQ; decide +kernel
+  · decide +kernel
 
 end TwoLevel.Bounded
