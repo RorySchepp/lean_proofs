@@ -51,7 +51,7 @@ lake build
   - `LeanProofs/QuasiReflection/` — quasi-reflections generate and are presented by the
     length-2 relations `Table1` (`Main.tequiv_of_prod_eq`).
 - `LeanProofs/Bounded/` — four-wire relations of bounded length (`Bounded.four :
-  GaussRat.FourW 42`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
+  GaussRat.FourW 34`, counted in gates): `Reduce`/`Weight` (from four wires to `n`; `Weight`
   counts a two-level unitary as 1 or 2 gates, `Generation/Weight` has `IsGt`, `wt`, `wlen`),
   `Peak` (abstract peak reduction), `PeakSq` (peak reduction with squares and letter costs),
   `Level`/`Short`/`ShortW`/`RoundW` (unitaries of 2-adic level `ℓ` are `≤ 5ℓ+16` two-level

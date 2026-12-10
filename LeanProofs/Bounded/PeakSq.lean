@@ -1,11 +1,10 @@
 import LeanProofs.Bounded.Peak
 
 /-!
-# Peak reduction with squares and letter costs
+# Peak reduction with squares
 
-A refinement of `Peak.lean`.  Letters carry a *cost* `c : G → ℕ` (later: the number of gates
-of a fixed short word for the letter), and a rewrite is allowed when the total cost of both
-sides is at most `L`.
+A refinement of `Peak.lean`.  The rewrites are a congruence `R` on words in the letters (later:
+rewrites of bounded weight between the words in gates for the letters, see `CostClosed`).
 
 Instead of a detour of `T` letters around a peak, the hypothesis is a **square**: there is a
 step `X g` below every point `g` of positive height, and for every point `a` one letter away
@@ -15,8 +14,8 @@ than `g`.  Around a peak `a, g, b` the rewrites are
 `a g b  →  a g (X g) g b  →  a ⋯ (X g) g b  →  a ⋯ (X g) ⋯ b`
 
 (insert the step and its inverse; the square at `a`; the inverse square at `b`).  So the only
-rewrites used are the squares, the insertion of a step and its inverse, and the merging of two
-letters at height `0` (`SqHyp`); the theorem is `SqHyp.relations`.
+relations used are the squares, the insertion of a step and its inverse, and the merging of two
+letters at height `0` (`SqHyp`); each is asked of `R`, so it may be a chain of short rewrites.
 
 The engine (`Engine`, `Engine.relations`) is the same peak reduction as in `Peak.lean`, with the
 rewrite around a peak given as a hypothesis.
@@ -252,32 +251,28 @@ theorem mem_mid_append {a p : G} {u v : List G} (h : p ∈ (pts a (u ++ v)).tail
   simp only [List.mem_append, List.mem_singleton] at h
   tauto
 
-/-- The hypotheses of square peak reduction, with letter costs `c` and rewrites of total cost at
-most `L`. -/
-structure SqHyp (H : G → ℕ) (Y : G → Prop) (c : G → ℕ) (L : ℕ) (X : G → G) : Prop where
+/-- The hypotheses of square peak reduction, with the rewrites given as a relation `R`: the
+merges at height `0`, the insertion of a step and its inverse, and the squares (and their
+inverses) are related by `R`, which may relate them by chains of short rewrites. -/
+structure SqHyp (H : G → ℕ) (Y : G → Prop) (R : List G → List G → Prop) (X : G → G) : Prop where
   h1 : H 1 = 0
   one : Y 1
-  c_one : c 1 ≤ L
+  unit : R [1] []
   inv : ∀ y, Y y → Y y⁻¹
-  c_inv : ∀ y, c y⁻¹ = c y
   base : ∀ g, H g = 0 → Y g
-  base_cost : ∀ y₁ y₂, Y y₁ → Y y₂ → H y₁ = 0 → H (y₁ * y₂) = 0 → c y₁ + c y₂ + c (y₁ * y₂) ≤ L
+  merge : ∀ y₁ y₂, Y y₁ → Y y₂ → H y₁ = 0 → H (y₁ * y₂) = 0 → R [y₁, y₂] [y₁ * y₂]
   stepY : ∀ g, 0 < H g → Y (g⁻¹ * X g)
   stepH : ∀ g, 0 < H g → H (X g) < H g
-  step_cost : ∀ g, 0 < H g → 2 * c (g⁻¹ * X g) ≤ L
+  insert : ∀ g, 0 < H g → R [] [g⁻¹ * X g, (g⁻¹ * X g)⁻¹]
   square : ∀ a g, 0 < H g → Y (a⁻¹ * g) → H a ≤ H g →
     ∃ l : List G, (∀ y ∈ l, Y y) ∧ a * l.prod = X g ∧ (∀ p ∈ (pts a l).tail.dropLast, H p < H g) ∧
-      c (a⁻¹ * g) + c (g⁻¹ * X g) + (l.map c).sum ≤ L
+      R [a⁻¹ * g, g⁻¹ * X g] l ∧ R [(g⁻¹ * X g)⁻¹, g⁻¹ * a] (irev l)
 
 /-- Rewrites of total cost at most `L`, closed under congruence. -/
 structure CostClosed (Y : G → Prop) (c : G → ℕ) (L : ℕ) (R : List G → List G → Prop) : Prop where
   cong : Cong R
   rw : ∀ s s' : List G, (∀ y ∈ s, Y y) → (∀ y ∈ s', Y y) → (s.map c).sum + (s'.map c).sum ≤ L →
     s.prod = s'.prod → R s s'
-
-theorem sum_irev {c : G → ℕ} (hc : ∀ y, c y⁻¹ = c y) (l : List G) :
-    ((irev l).map c).sum = (l.map c).sum := by
-  simp [irev, List.sum_reverse, Function.comp_def, hc]
 
 theorem mem_irev {Y : G → Prop} (hinv : ∀ y, Y y → Y y⁻¹) {l : List G} (hl : ∀ y ∈ l, Y y) :
     ∀ y ∈ irev l, Y y := by
@@ -288,61 +283,36 @@ theorem mem_irev {Y : G → Prop} (hinv : ∀ y, Y y → Y y⁻¹) {l : List G} 
 
 namespace SqHyp
 
-variable {H : G → ℕ} {Y : G → Prop} {c : G → ℕ} {L : ℕ} {X : G → G} {R : List G → List G → Prop}
+variable {H : G → ℕ} {Y : G → Prop} {X : G → G} {R : List G → List G → Prop}
 
-theorem engine (hS : SqHyp H Y c L X) (hR : CostClosed Y c L R) : Engine H Y R where
-  cong := hR.cong
+theorem engine (hS : SqHyp H Y R X) (hC : Cong R) : Engine H Y R where
+  cong := hC
   h1 := hS.h1
   one := hS.one
-  unit := hR.rw [1] [] (by simp [hS.one]) (by simp) (by simpa using hS.c_one) (by simp)
-  merge y₁ y₂ hy₁ hy₂ h₁ h₂ := by
-    have hY12 : Y (y₁ * y₂) := hS.base _ h₂
-    refine ⟨hY12, hR.rw _ _ (by simp [hy₁, hy₂]) (by simp [hY12]) ?_ (by simp)⟩
-    have := hS.base_cost y₁ y₂ hy₁ hy₂ h₁ h₂
-    simp; omega
+  unit := hS.unit
+  merge y₁ y₂ hy₁ hy₂ h₁ h₂ := ⟨hS.base _ h₂, hS.merge y₁ y₂ hy₁ hy₂ h₁ h₂⟩
   peak a g b hg hag hgb ha hb := by
-    obtain ⟨la, hYa, hpa, hlowa, hca⟩ := hS.square a g hg hag ha
+    obtain ⟨la, hYa, hpa, hlowa, hRa, -⟩ := hS.square a g hg hag ha
     have hbg : Y (b⁻¹ * g) := by simpa using hS.inv _ hgb
-    obtain ⟨lb, hYb, hpb, hlowb, hcb⟩ := hS.square b g hg hbg hb
+    obtain ⟨lb, hYb, hpb, hlowb, -, hRb⟩ := hS.square b g hg hbg hb
     set s := g⁻¹ * X g
-    have hs : Y s := hS.stepY g hg
-    have hsi : Y s⁻¹ := hS.inv _ hs
     have hYlb' := mem_irev hS.inv hYb
-    -- the combined detour
     set l := la ++ irev lb
     have hpl : a * l.prod = b := by
       rw [List.prod_append, irev_prod, ← mul_assoc, hpa, ← hpb]; group
     have hXg : H (X g) < H g := hS.stepH g hg
-    -- step 1: insert `s s⁻¹`
     have r1 : R [a⁻¹ * g, g⁻¹ * b] [a⁻¹ * g, s, s⁻¹, g⁻¹ * b] := by
-      have := hR.cong.mid [a⁻¹ * g] [g⁻¹ * b]
-        (hR.rw [] [s, s⁻¹] (by simp) (by simp [hs, hsi])
-          (by have h2 : 2 * c s ≤ L := hS.step_cost g hg
-              simp [hS.c_inv]; omega) (by simp))
-      simpa using this
-    -- step 2: the square at `a`
+      exact hC.mid [a⁻¹ * g] [g⁻¹ * b] (hS.insert g hg)
     have r2 : R [a⁻¹ * g, s, s⁻¹, g⁻¹ * b] (la ++ [s⁻¹, g⁻¹ * b]) := by
-      have := hR.cong.right [s⁻¹, g⁻¹ * b]
-        (hR.rw [a⁻¹ * g, s] la (by simp [hag, hs]) hYa (by simpa [add_assoc] using hca)
-          (by rw [← mul_left_cancel_iff (a := a)]; simp [hpa, s, mul_assoc]))
-      simpa using this
-    -- step 3: the inverse square at `b`
-    have r3 : R (la ++ [s⁻¹, g⁻¹ * b]) (la ++ irev lb) := by
-      refine hR.cong.left la (hR.rw _ _ (by simp [hsi, hgb]) hYlb' ?_ ?_)
-      · rw [sum_irev hS.c_inv]
-        have : c s⁻¹ = c s := hS.c_inv _
-        have h2 : c (g⁻¹ * b) = c (b⁻¹ * g) := by rw [← hS.c_inv]; simp
-        simp [this, h2]; omega
-      · rw [irev_prod, ← mul_left_cancel_iff (a := b * lb.prod)]
-        rw [hpb]; simp [s, mul_assoc, ← hpb]
-    have hR' : R [a⁻¹ * g, g⁻¹ * b] l := hR.cong.trans r1 (hR.cong.trans r2 r3)
+      exact hC.right [s⁻¹, g⁻¹ * b] hRa
+    have r3 : R (la ++ [s⁻¹, g⁻¹ * b]) (la ++ irev lb) := hC.left la hRb
+    have hR' : R [a⁻¹ * g, g⁻¹ * b] l := hC.trans r1 (hC.trans r2 r3)
     by_cases hl0 : l = []
     · refine ⟨[1], by simp, by simp [hS.one], ?_, by simp [pts], ?_⟩
       · rw [← hpl, hl0]; simp
-      · refine hR.cong.trans hR' ?_
+      · refine hC.trans hR' ?_
         rw [hl0]
-        exact hR.cong.symm (hR.rw [1] [] (by simp [hS.one]) (by simp) (by simpa using hS.c_one)
-          (by simp))
+        exact hC.symm hS.unit
     refine ⟨l, hl0, ?_, hpl, ?_, hR'⟩
     · intro y hy
       rcases List.mem_append.mp hy with hy | hy
