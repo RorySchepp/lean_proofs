@@ -32,7 +32,7 @@ have length at most 12" (see that paper's Remarks):
 On four wires the relations are bounded too, so on any number of wires:
 
 * `TwoLevel.relations_four_bounded`: any two words with the same matrix are related by
-  rewrites on at most four wires of total length at most 40 (`EquivKLen 4 40`).
+  rewrites on at most four wires of total length at most 34 (`EquivKLen 4 34`).
 
 The quasi-reflections over `ℚ(i)` on any number of wires present `U_n(ℚ(i))` with relations of
 length at most 2:
@@ -379,10 +379,10 @@ inductive EquivKLen {n : ℕ} (k L : ℕ) : Word n → Word n → Prop
 
 /-- **Theorem B with four wires and bounded length.**  On any number of wires, two words that
 are equal as matrices are related by rewrites on at most four wires of total length at most
-`40` gates.  (Over `ℚ(i)`, four-wire relations follow from relations of total weight at most
-`40`, where a two-level unitary weighs `1` if it is a single gate and `2` otherwise.) -/
+`34` gates.  (Over `ℚ(i)`, four-wire relations follow from relations of total weight at most
+`34`, where a two-level unitary weighs `1` if it is a single gate and `2` otherwise.) -/
 theorem relations_four_bounded {n : ℕ} (w w' : Word n) (h : ⟦w⟧ₘ = ⟦w'⟧ₘ) :
-    EquivKLen 4 40 w w' := by
+    EquivKLen 4 34 w w' := by
   exact Bridge.GateSys.relationsBounded
     (⟨Gate.mat, Gate.wires, Gate.map, by intros; rfl, by intros; rfl, Gate.phase, by intros; rfl,
       by intros; rfl⟩ : Bridge.GateSys n (Gate n))
@@ -392,7 +392,7 @@ theorem relations_four_bounded {n : ℕ} (w w' : Word n) (h : ⟦w⟧ₘ = ⟦w'
       | map j k hjk a b hab ha hb μ hμ hμ1 =>
         exact Or.inl ⟨j, k, hjk, a, b, hab, ha, hb, μ, hμ, hμ1, rfl⟩
       | phase j c hc hc1 => exact Or.inr ⟨j, c, hc, hc1, rfl⟩)
-    (EquivKLen 4 40) (fun _ _ T hT hs hs' hl hm => EquivKLen.rewrite T hT hs hs' hl hm)
+    (EquivKLen 4 34) (fun _ _ T hT hs hs' hl hm => EquivKLen.rewrite T hT hs hs' hl hm)
     EquivKLen.refl (fun h => EquivKLen.symm h) (fun h h' => EquivKLen.trans h h')
     (fun p _ _ h => EquivKLen.append_left p h) (fun q _ _ h => EquivKLen.append_right q h) w w' h
 
