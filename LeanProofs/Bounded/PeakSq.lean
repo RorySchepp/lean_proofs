@@ -15,8 +15,9 @@ than `g`.  Around a peak `a, g, b` the rewrites are
 `a g b  →  a g (X g) g b  →  a ⋯ (X g) g b  →  a ⋯ (X g) ⋯ b`
 
 (insert the step and its inverse; the square at `a`; the inverse square at `b`).  So the only
-rewrites used are the squares, the insertion of a step and its inverse, and the merging of two
-letters at height `0` (`SqHyp`); the theorem is `SqHyp.relations`.
+rewrites used are the squares and the insertion of a step and its inverse (`SqHyp`), and the
+merging of two letters at height `0`, which is a hypothesis of `SqHyp.engine` given as a relation
+(so it may be a chain of rewrites).
 
 The engine (`Engine`, `Engine.relations`) is the same peak reduction as in `Peak.lean`, with the
 rewrite around a peak given as a hypothesis.
@@ -261,7 +262,6 @@ structure SqHyp (H : G → ℕ) (Y : G → Prop) (c : G → ℕ) (L : ℕ) (X : 
   inv : ∀ y, Y y → Y y⁻¹
   c_inv : ∀ y, c y⁻¹ = c y
   base : ∀ g, H g = 0 → Y g
-  base_cost : ∀ y₁ y₂, Y y₁ → Y y₂ → H y₁ = 0 → H (y₁ * y₂) = 0 → c y₁ + c y₂ + c (y₁ * y₂) ≤ L
   stepY : ∀ g, 0 < H g → Y (g⁻¹ * X g)
   stepH : ∀ g, 0 < H g → H (X g) < H g
   step_cost : ∀ g, 0 < H g → 2 * c (g⁻¹ * X g) ≤ L
@@ -290,16 +290,16 @@ namespace SqHyp
 
 variable {H : G → ℕ} {Y : G → Prop} {c : G → ℕ} {L : ℕ} {X : G → G} {R : List G → List G → Prop}
 
-theorem engine (hS : SqHyp H Y c L X) (hR : CostClosed Y c L R) : Engine H Y R where
+/-- The engine, given the merges at height `0` as relations (`hB`), which may be chains of
+rewrites rather than a single one. -/
+theorem engine (hS : SqHyp H Y c L X) (hR : CostClosed Y c L R)
+    (hB : ∀ y₁ y₂, Y y₁ → Y y₂ → H y₁ = 0 → H (y₁ * y₂) = 0 → R [y₁, y₂] [y₁ * y₂]) :
+    Engine H Y R where
   cong := hR.cong
   h1 := hS.h1
   one := hS.one
   unit := hR.rw [1] [] (by simp [hS.one]) (by simp) (by simpa using hS.c_one) (by simp)
-  merge y₁ y₂ hy₁ hy₂ h₁ h₂ := by
-    have hY12 : Y (y₁ * y₂) := hS.base _ h₂
-    refine ⟨hY12, hR.rw _ _ (by simp [hy₁, hy₂]) (by simp [hY12]) ?_ (by simp)⟩
-    have := hS.base_cost y₁ y₂ hy₁ hy₂ h₁ h₂
-    simp; omega
+  merge y₁ y₂ hy₁ hy₂ h₁ h₂ := ⟨hS.base _ h₂, hB y₁ y₂ hy₁ hy₂ h₁ h₂⟩
   peak a g b hg hag hgb ha hb := by
     obtain ⟨la, hYa, hpa, hlowa, hca⟩ := hS.square a g hg hag ha
     have hbg : Y (b⁻¹ * g) := by simpa using hS.inv _ hgb

@@ -14,7 +14,7 @@ of level `k` (`Near k`) has level at most `k + 2` (`levLe_of_near_k`), so it is 
 at most `4 k + 18` (`cost_le`, from `short_level_w4`).  The *cost* of a letter is the least
 weight of a word for it.
 
-Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 42`:
+Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `FourW 40`:
 
 * a step costs at most `4` (`StepWords.lean`) and lowers the height, so a letter of height `h`
   costs at most `4 h + 14` (`cost_le_H`): a letter of height `0` is a word of at most four
@@ -24,8 +24,10 @@ Square peak reduction (`PeakSq.lean`) with the step `X` of `Local.lean` gives `F
   kernel-checked certificates (`PairRealize.lean`), so it costs at most `6 + 10 = 16`
   (`cost_near1`);
 * a square `a → g → X g` versus `a → X a → X g` has two `Near 1` letters and two steps:
-  `16+4+4+16 = 40`;
-* merging two letters at height `0` costs at most `3 · 14 = 42`;
+  `16+4+4+16 = 40`, and this sets the bound;
+* merging two letters at height `0` is a chain of rewrites of weight at most `32` (`base_rel`):
+  a letter of height `0` is `w κ` and `κ' w'` with `w, w'` of at most four gates and `κ, κ'`
+  integral, and the integral unitaries in the middle merge in weight `3 · 10 = 30`;
 * inserting a step and its inverse costs at most `2 · 4 = 8`.
 -/
 
@@ -241,8 +243,105 @@ theorem cost_near1 {y : U4} (h : Near 1 y) : cost y ≤ 16 := by
   rw [wlen_append, wlen_of_isGt hV, cost_inv] at hc
   omega
 
-/-- The square hypotheses, with rewrites of total weight at most `42`. -/
-theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 42 X where
+/-! ### Merges at height `0`
+
+A letter of height `0` is `w κ` and also `κ' w'`, with `w, w'` words of at most four gates and
+`κ, κ'` integral (`split_R`, `split_L`).  So a merge `y₁ y₂ = y₃` at height `0` is a chain of
+short rewrites: split `y₁ = w₁ κ₁` and `y₂ = κ₂' w₂'` (`14 + 4 + 10 = 28`), merge the integral
+unitaries `κ₁ κ₂'` (`3 · 10 = 30`), and compare `w₁ (κ₁ κ₂') w₂'` with `y₃`
+(`4 + 10 + 4 + 14 = 32`). -/
+
+/-- A rewrite of total weight at most `40`. -/
+theorem rel40 {s s' : List (Mat 4)} (hs : OnW Finset.univ s) (hs' : OnW Finset.univ s')
+    (hl : wlen s + wlen s' ≤ 40) (hp : s.prod = s'.prod) : EquivKW 4 40 s s' :=
+  .rel ⟨Finset.univ, by simp, hs, hs', hl, hp⟩
+
+theorem onW_append {s s' : List (Mat 4)} (hs : OnW Finset.univ s) (hs' : OnW Finset.univ s') :
+    OnW Finset.univ (s ++ s') :=
+  fun G hG => (List.mem_append.1 hG).elim (hs G) (hs' G)
+
+theorem onW_ctrev {l : List (Mat 4)} (hl : OnW Finset.univ l) :
+    OnW Finset.univ ((l.map (·ᴴ)).reverse) := by
+  intro G hG
+  simp only [List.mem_reverse, List.mem_map] at hG
+  obtain ⟨G', hG', rfl⟩ := hG
+  exact ⟨twoLevel_conjTranspose (hl G' hG').1, supportedOn_univ _⟩
+
+theorem levLe_zero_ct {A : Mat 4} (h : LevLe 0 A) : LevLe 0 Aᴴ := fun i j => by
+  have := (h j i).star
+  simp only [pow_zero, one_mul] at this ⊢
+  simpa [conjTranspose_apply] using this
+
+/-- An integral unitary is a word of weight at most `10`. -/
+theorem int_word {m : Mat 4} (hU : m ∈ unitaryGroup (Fin 4) GaussRat) (h : LevLe 0 m) :
+    ∃ l : List (Mat 4), OnW Finset.univ l ∧ wlen l ≤ 10 ∧ l.prod = m := by
+  obtain ⟨l, hw, hT, hp⟩ := short_level_w4 0 hU h
+  exact ⟨l, fun G hG => ⟨hT G hG, supportedOn_univ G⟩, by simpa using hw, hp⟩
+
+/-- A letter of height `0` is a word of at most four gates times an integral unitary. -/
+theorem split_R {y : U4} (h : Near 0 y) :
+    ∃ a b : List (Mat 4), OnW Finset.univ a ∧ OnW Finset.univ b ∧ wlen a ≤ 4 ∧ wlen b ≤ 10 ∧
+      LevLe 0 b.prod ∧ a.prod * b.prod = y := by
+  have hE : actM (y : Mat 4) E0 = E0 := eq_of_close_zero h
+  obtain ⟨l, hl, hl4, hk⟩ := K_split y.2 hE
+  have hP := isGt_prod_mem_unitary hl
+  have hkU : (l.prod)ᴴ * (y : Mat 4) ∈ unitaryGroup (Fin 4) GaussRat :=
+    Submonoid.mul_mem _ (unitary_ct_mem hP) y.2
+  obtain ⟨b, hb, hbw, hbp⟩ := int_word hkU hk
+  refine ⟨l, b, fun G hG => ⟨isGt_twoLevel (hl G hG), supportedOn_univ G⟩, hb,
+    by rw [wlen_of_isGt hl]; exact hl4, hbw, hbp ▸ hk, ?_⟩
+  rw [hbp, ← Matrix.mul_assoc, self_mul_ct hP, Matrix.one_mul]
+
+/-- A letter of height `0` is an integral unitary times a word of at most four gates. -/
+theorem split_L {y : U4} (h : Near 0 y) :
+    ∃ a b : List (Mat 4), OnW Finset.univ a ∧ OnW Finset.univ b ∧ wlen a ≤ 10 ∧ wlen b ≤ 4 ∧
+      LevLe 0 a.prod ∧ a.prod * b.prod = y := by
+  obtain ⟨a, b, ha, hb, ha4, hb10, hbl, hp⟩ := split_R (near_inv h)
+  refine ⟨(b.map (·ᴴ)).reverse, (a.map (·ᴴ)).reverse, onW_ctrev hb, onW_ctrev ha,
+    by rw [wlen_ct_rev]; exact hb10, by rw [wlen_ct_rev]; exact ha4,
+    by rw [prod_ct]; exact levLe_zero_ct hbl, ?_⟩
+  rw [prod_ct, prod_ct, ← conjTranspose_mul, hp, coe_inv_U4, conjTranspose_conjTranspose]
+
+theorem lift_rel {y : U4} {s : List (Mat 4)} (hs : OnW Finset.univ s)
+    (hw : cost y + wlen s ≤ 40) (hp : s.prod = y) : EquivKW 4 40 (lift y) s := by
+  obtain ⟨l1, l2, l3⟩ := lift_spec y
+  exact rel40 l1 hs (by omega) (by rw [l2, hp])
+
+/-- **Merges at height `0`** are chains of rewrites of weight at most `32`. -/
+theorem base_rel {y₁ y₂ : U4} (h₁ : H y₁ = 0) (h₁₂ : H (y₁ * y₂) = 0) :
+    EquivKW 4 40 (liftW [y₁, y₂]) (liftW [y₁ * y₂]) := by
+  have n1 := near_zero_of_H h₁
+  have n12 := near_zero_of_H h₁₂
+  have n2 : Near 0 y₂ := by simpa using near_zero_mul h₁ h₁₂
+  obtain ⟨a1, b1, ha1, hb1, wa1, wb1, lb1, p1⟩ := split_R n1
+  obtain ⟨a2, b2, ha2, hb2, wa2, wb2, la2, p2⟩ := split_L n2
+  have hmU : b1.prod * a2.prod ∈ unitaryGroup (Fin 4) GaussRat :=
+    Submonoid.mul_mem _ (OnW.prod_mem hb1) (OnW.prod_mem ha2)
+  obtain ⟨m, hm, wm, pm⟩ := int_word hmU (by simpa using lb1.mul la2)
+  have c1 := cost_K n1
+  have c2 := cost_K n2
+  have c12 := cost_K n12
+  have e : liftW [y₁, y₂] = lift y₁ ++ lift y₂ := by simp [liftW]
+  have e' : liftW [y₁ * y₂] = lift (y₁ * y₂) := by simp [liftW]
+  rw [e, e']
+  have s1 : EquivKW 4 40 (lift y₁ ++ lift y₂) ((a1 ++ b1) ++ (a2 ++ b2)) :=
+    .append (lift_rel (onW_append ha1 hb1) (by rw [wlen_append]; omega)
+        (by rw [List.prod_append, p1]))
+      (lift_rel (onW_append ha2 hb2) (by rw [wlen_append]; omega)
+        (by rw [List.prod_append, p2]))
+  have s2 : EquivKW 4 40 ((a1 ++ b1) ++ (a2 ++ b2)) (a1 ++ m ++ b2) := by
+    rw [show (a1 ++ b1) ++ (a2 ++ b2) = a1 ++ (b1 ++ a2) ++ b2 by simp]
+    exact .append (.append .refl (rel40 (onW_append hb1 ha2) hm
+      (by rw [wlen_append]; omega) (by rw [List.prod_append, pm]))) .refl
+  have s3 : EquivKW 4 40 (lift (y₁ * y₂)) (a1 ++ m ++ b2) :=
+    lift_rel (onW_append (onW_append ha1 hm) hb2) (by simp only [wlen_append]; omega)
+      (by
+        rw [List.prod_append, List.prod_append, pm, Submonoid.coe_mul, ← p1, ← p2]
+        simp only [Matrix.mul_assoc])
+  exact WordEquiv.trans s1 (WordEquiv.trans s2 (WordEquiv.symm s3))
+
+/-- The square hypotheses, with rewrites of total weight at most `40`. -/
+theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 40 X where
   h1 := hyp.h1
   one := by
     have := near_zero_mul (a := 1) (b := 1) hyp.h1 hyp.h1
@@ -253,11 +352,6 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 42 X where
   inv _ h := near_inv h
   c_inv := cost_inv
   base g hg := (near_zero_of_H hg).mono (by norm_num)
-  base_cost y₁ y₂ _ _ h₁ h₂ := by
-    have c1 := cost_K (near_zero_of_H h₁)
-    have c2 := cost_K (by simpa using near_zero_mul h₁ h₂)
-    have c3 := cost_K (near_zero_of_H h₂)
-    omega
   stepY g _ := near_X1 g
   stepH g hg := H_X_lt hg le_rfl
   step_cost g _ := by have := cost_step g; omega
@@ -277,8 +371,8 @@ theorem sqHyp : PeakReduction.SqHyp H (Near 1) cost 42 X where
       have c4 := cost_near1 (near_XX_k hag)
       simp; omega
 
-theorem costClosed : PeakReduction.CostClosed (Near 1) cost 42
-    (fun w w' => EquivKW 4 42 (liftW w) (liftW w')) where
+theorem costClosed : PeakReduction.CostClosed (Near 1) cost 40
+    (fun w w' => EquivKW 4 40 (liftW w) (liftW w')) where
   cong :=
     { refl := fun _ => .refl
       symm := fun h => .symm h
@@ -308,7 +402,7 @@ theorem prod_toU {x : List (Mat 4)} (hx : OnW Finset.univ x) : ((x.map toU).prod
       ih (fun H hH => hx H (List.mem_cons_of_mem _ hH)), toU_val (hx G List.mem_cons_self).1.1]
 
 theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
-    EquivKW 4 42 x (liftW (x.map toU)) := by
+    EquivKW 4 40 x (liftW (x.map toU)) := by
   induction x with
   | nil => exact .refl
   | cons G x ih =>
@@ -326,8 +420,8 @@ theorem equiv_liftW {x : List (Mat 4)} (hx : OnW Finset.univ x) :
     · rw [l2, toU_val hG.1.1]; simp
 
 /-- **Bounded four-wire relations, counted in gates.**  On four wires, every relation follows
-from relations of weight at most `42`. -/
-theorem four : GaussRat.FourW 42 := by
+from relations of weight at most `40`. -/
+theorem four : GaussRat.FourW 40 := by
   intro x y hx hy hp
   have hX : ∀ z ∈ x.map toU, Near 1 z := by
     intro z hz
@@ -337,7 +431,7 @@ theorem four : GaussRat.FourW 42 := by
     intro z hz
     obtain ⟨G, hG, rfl⟩ := List.mem_map.1 hz
     exact near_toU (hy G hG).1
-  have hR := (sqHyp.engine costClosed).relations (fun z hz => near_inv hz) _ _ hX hY
+  have hR := (sqHyp.engine costClosed (fun _ _ _ _ h₁ h₂ => base_rel h₁ h₂)).relations (fun z hz => near_inv hz) _ _ hX hY
     (Subtype.ext (by rw [prod_toU hx, prod_toU hy, hp]))
   exact (equiv_liftW hx).trans (hR.trans (equiv_liftW hy).symm)
 
